@@ -1,6 +1,10 @@
 #pragma once
 #include "../StandardWindow.h"
 
+class QTableWidget;
+class QPushButton;
+class QVBoxLayout;
+
 class Database;
 
 class Reminders : public StandardWindow {
@@ -11,6 +15,25 @@ public:
 protected:
     QString settingsGroup() const override;
 
+private slots:
+    void add();
+    void edit();
+    void deleteRemind();
+
 private:
+    enum class Column {
+        Id,
+        Name,
+        Mode,
+        Enabled,
+    };
+
+    QTableWidget* createTable();
+    QVBoxLayout* createButtons();
+
     Database* m_database = nullptr;
+
+    QTableWidget* m_table = nullptr;
+    QPushButton* m_editButton = nullptr;
+    QPushButton* m_deleteButton = nullptr;
 };
