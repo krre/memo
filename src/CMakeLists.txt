@@ -34,9 +34,9 @@ qt_add_library(common STATIC
     settings/Settings.cpp
     settings/Settings.h
     ui/window/Birthdays.h ui/window/Birthdays.cpp
-    ui/Editor.h ui/Editor.cpp
+    ui/editor/Editor.h ui/editor/Editor.cpp
     ui/MainWindow.h ui/MainWindow.cpp
-    ui/Navigation.h ui/Navigation.cpp
+    ui/editor/Navigation.h ui/editor/Navigation.cpp
     ui/RecentFilesMenu.h ui/RecentFilesMenu.cpp
     ui/TrayIcon.h ui/TrayIcon.cpp
     ui/dialog/BrowseLayout.cpp ui/dialog/BrowseLayout.h
@@ -49,7 +49,7 @@ qt_add_library(common STATIC
     ui/outliner/Outliner.h ui/outliner/Outliner.cpp
     ui/outliner/TreeItem.h ui/outliner/TreeItem.cpp
     ui/outliner/TreeModel.h ui/outliner/TreeModel.cpp
-    ui/EditorToolBar.h ui/EditorToolBar.cpp
+    ui/editor/EditorToolBar.h ui/editor/EditorToolBar.cpp
     ui/FindText.h ui/FindText.cpp
     ui/window/tasks/Tasks.h ui/window/tasks/Tasks.cpp
     ui/window/StandardWindow.h ui/window/StandardWindow.cpp

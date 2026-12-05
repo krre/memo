@@ -1,5 +1,5 @@
 #include "FindText.h"
-#include "Editor.h"
+#include "editor/Editor.h"
 #include "core/Application.h"
 #include <QInputDialog>
 #include <QLineEdit>
