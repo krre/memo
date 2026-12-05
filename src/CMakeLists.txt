@@ -53,6 +53,7 @@ qt_add_library(common STATIC
     ui/FindText.h ui/FindText.cpp
     ui/window/tasks/Tasks.h ui/window/tasks/Tasks.cpp
     ui/window/StandardWindow.h ui/window/StandardWindow.cpp
+    ui/window/reminders/Reminders.h ui/window/reminders/Reminders.cpp
 )
 
 # For visibility in IDE (e.g., Qt Creator)

@@ -44,6 +44,7 @@ private slots:
     void openPreferences();
     void openBirthdays();
     void openTasks();
+    void openReminders();
     void openAbout();
 
     void onEditorFocusLost();

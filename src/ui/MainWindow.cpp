@@ -13,6 +13,7 @@
 #include "dialog/FindAllNotesDialog.h"
 #include "window/Birthdays.h"
 #include "window/tasks/Tasks.h"
+#include "window/reminders/Reminders.h"
 #include "outliner/Outliner.h"
 #include "database/Database.h"
 #include "hotkey/GlobalHotkey.h"
@@ -215,6 +216,7 @@ void MainWindow::createActions() {
 
 #ifdef QT_DEBUG
     eventsMenu->addAction(tr("Tasks..."), Qt::CTRL | Qt::Key_T, this, &MainWindow::openTasks);
+    eventsMenu->addAction(tr("Reminders..."), Qt::CTRL | Qt::Key_R, this, &MainWindow::openReminders);
 #endif
 
     eventsMenu->menuAction()->setVisible(false);
@@ -407,6 +409,11 @@ void MainWindow::openBirthdays() {
 void MainWindow::openTasks() {
     auto tasks = new Tasks(m_database, m_fileSettings);
     tasks->show();
+}
+
+void MainWindow::openReminders() {
+    auto reminders = new Reminders(m_database, m_fileSettings);
+    reminders->show();
 }
 
 void MainWindow::openAbout() {
