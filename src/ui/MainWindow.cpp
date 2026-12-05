@@ -393,7 +393,7 @@ void MainWindow::findInAllNotes() {
 }
 
 void MainWindow::openPreferences() {
-    Preferences preferences(m_fileSettings);
+    Preferences preferences(m_fileSettings, this);
 
     if (preferences.exec() == QDialog::Accepted) {
         applyHotSettings();
