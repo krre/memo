@@ -40,7 +40,7 @@ qt_add_library(common STATIC
     ui/RecentFilesMenu.h ui/RecentFilesMenu.cpp
     ui/TrayIcon.h ui/TrayIcon.cpp
     ui/dialog/BrowseLayout.cpp ui/dialog/BrowseLayout.h
-    ui/dialog/FindAllNotesDialog.h ui/dialog/FindAllNotesDialog.cpp
+    ui/dialog/FindAllNotes.h ui/dialog/FindAllNotes.cpp
     ui/dialog/Preferences.h ui/dialog/Preferences.cpp
     ui/dialog/StandardDialog.h ui/dialog/StandardDialog.cpp
     ui/hotkey/GlobalHotkey.h ui/hotkey/GlobalHotkey.cpp

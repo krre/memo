@@ -8,10 +8,10 @@ class QLineEdit;
 class QListWidget;
 class QPlainTextEdit;
 
-class FindAllNotesDialog : public StandardDialog {
+class FindAllNotes : public StandardDialog {
     Q_OBJECT
 public:
-    FindAllNotesDialog(Database* database);
+    FindAllNotes(Database* database);
     Id noteId() const;
 
 private slots:

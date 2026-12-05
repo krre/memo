@@ -10,7 +10,7 @@
 #include "core/Exporter.h"
 #include "settings/FileSettings.h"
 #include "dialog/Preferences.h"
-#include "dialog/FindAllNotesDialog.h"
+#include "dialog/FindAllNotes.h"
 #include "window/Birthdays.h"
 #include "window/tasks/Tasks.h"
 #include "window/reminders/Reminders.h"
@@ -385,7 +385,7 @@ void MainWindow::pasteDate() {
 }
 
 void MainWindow::findInAllNotes() {
-    FindAllNotesDialog findAllNotesDialog(m_database);
+    FindAllNotes findAllNotesDialog(m_database);
 
     if (findAllNotesDialog.exec() == QDialog::Accepted) {
         m_outliner->setCurrentId(findAllNotesDialog.noteId());

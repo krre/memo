@@ -1,4 +1,4 @@
-#include "FindAllNotesDialog.h"
+#include "FindAllNotes.h"
 #include "database/Database.h"
 #include <QLineEdit>
 #include <QListWidget>
@@ -8,7 +8,7 @@
 #include <QDialogButtonBox>
 #include <QFormLayout>
 
-FindAllNotesDialog::FindAllNotesDialog(Database* database) : m_database(database) {
+FindAllNotes::FindAllNotes(Database* database) : m_database(database) {
     setWindowTitle(tr("Find in All Notes"));
 
     m_lineEdit = new QLineEdit;
@@ -30,7 +30,7 @@ FindAllNotesDialog::FindAllNotesDialog(Database* database) : m_database(database
     auto findButton = new QPushButton(tr("Find"));
     findButton->setEnabled(false);
     findButton->setDefault(true);
-    connect(findButton, &QPushButton::clicked, this, &FindAllNotesDialog::find);
+    connect(findButton, &QPushButton::clicked, this, &FindAllNotes::find);
 
     buttonBox()->addButton(findButton, QDialogButtonBox::ActionRole);
     buttonBox()->button(QDialogButtonBox::Ok)->setEnabled(false);
@@ -40,17 +40,17 @@ FindAllNotesDialog::FindAllNotesDialog(Database* database) : m_database(database
         findButton->setEnabled(!text.isEmpty());
     });
 
-    connect(m_listWidget, &QListWidget::currentRowChanged, this, &FindAllNotesDialog::onCurrentRowChanged);
-    connect(m_listWidget, &QListWidget::doubleClicked, this, &FindAllNotesDialog::accept);
+    connect(m_listWidget, &QListWidget::currentRowChanged, this, &FindAllNotes::onCurrentRowChanged);
+    connect(m_listWidget, &QListWidget::doubleClicked, this, &FindAllNotes::accept);
 
     m_lineEdit->setFocus();
 }
 
-Id FindAllNotesDialog::noteId() const {
+Id FindAllNotes::noteId() const {
     return m_listWidget->currentItem()->data(Qt::UserRole).toInt();
 }
 
-void FindAllNotesDialog::find() {
+void FindAllNotes::find() {
     m_listWidget->clear();
     const QVector<FindNote> findNotes = m_database->find(m_lineEdit->text());
 
@@ -64,7 +64,7 @@ void FindAllNotesDialog::find() {
     }
 }
 
-void FindAllNotesDialog::onCurrentRowChanged(int currentRow) {
+void FindAllNotes::onCurrentRowChanged(int currentRow) {
     buttonBox()->button(QDialogButtonBox::Ok)->setEnabled(currentRow >= 0);
     m_listWidget->setFocus();
     m_textEdit->clear();
@@ -75,7 +75,7 @@ void FindAllNotesDialog::onCurrentRowChanged(int currentRow) {
     highlightWord();
 }
 
-void FindAllNotesDialog::highlightWord() {
+void FindAllNotes::highlightWord() {
     m_textEdit->setExtraSelections({});
     if (m_lineEdit->text().isEmpty())  return;
 
