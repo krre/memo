@@ -1,35 +1,17 @@
 #include "Tasks.h"
-#include <QToolBar>
+#include <QPushButton>
 #include <QTableWidget>
+#include <QHeaderView>
 #include <QVBoxLayout>
 
 Tasks::Tasks(Database* database, Settings* settings) : StandardWindow(settings), m_database(database) {
     setWindowTitle(tr("Tasks"));
 
-    auto toolBar = new QToolBar;
+    auto horizontalLayout = new QHBoxLayout;
+    horizontalLayout->addWidget(createTable());
+    horizontalLayout->addLayout(createButtons());
 
-    auto addAction = toolBar->addAction(tr("Add"));
-    connect(addAction, &QAction::triggered, this, &Tasks::add);
-
-    auto editAction = toolBar->addAction(tr("Edit"));
-    connect(editAction, &QAction::triggered, this, &Tasks::edit);
-
-    auto removeAction = toolBar->addAction(tr("Remove"));
-    connect(removeAction, &QAction::triggered, this, &Tasks::remove);
-
-    auto tagsAction = toolBar->addAction(tr("Tags"));
-    connect(tagsAction, &QAction::triggered, this, &Tasks::openTags);
-
-    auto table = new QTableWidget;
-
-    auto verticalLayout = new QVBoxLayout;
-    setLayout(verticalLayout);
-
-    auto margins = verticalLayout->contentsMargins();
-    verticalLayout->setContentsMargins(margins.left(), 0, margins.right(), margins.bottom());
-
-    verticalLayout->addWidget(toolBar);
-    verticalLayout->addWidget(table);
+    setLayout(horizontalLayout);
 }
 
 QString Tasks::settingsGroup() const {
@@ -44,10 +26,42 @@ void Tasks::edit() {
 
 }
 
-void Tasks::remove() {
+void Tasks::deleteTask() {
 
 }
 
 void Tasks::openTags() {
 
+}
+
+QTableWidget* Tasks::createTable() {
+    QStringList labels = { "Id", tr("Date"), tr("Initiator"), tr("Name") };
+    m_table = new QTableWidget(0, labels.count());
+    m_table->setHorizontalHeaderLabels(labels);
+    m_table->setSelectionBehavior(QAbstractItemView::SelectRows);
+    m_table->horizontalHeader()->setSectionResizeMode(int(Column::Name), QHeaderView::ResizeMode::Stretch);
+    m_table->setColumnHidden(int(Column::Id), true);
+
+    return m_table;
+}
+
+QVBoxLayout* Tasks::createButtons() {
+    auto addButton = new QPushButton(tr("Add..."));
+    connect(addButton, &QPushButton::clicked, this, &Tasks::add);
+
+    m_editButton = new QPushButton(tr("Edit..."));
+    m_editButton->setEnabled(false);
+    connect(m_editButton, &QPushButton::clicked, this, &Tasks::edit);
+
+    m_deleteButton = new QPushButton(tr("Delete..."));
+    m_deleteButton->setEnabled(false);
+    connect(m_deleteButton, &QPushButton::clicked, this, &Tasks::deleteTask);
+
+    auto buttonLayout = new QVBoxLayout;
+    buttonLayout->addWidget(addButton);
+    buttonLayout->addWidget(m_editButton);
+    buttonLayout->addWidget(m_deleteButton);
+    buttonLayout->addStretch();
+
+    return buttonLayout;
 }

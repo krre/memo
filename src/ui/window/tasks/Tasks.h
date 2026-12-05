@@ -1,6 +1,10 @@
 #pragma once
 #include "../StandardWindow.h"
 
+class QTableWidget;
+class QPushButton;
+class QVBoxLayout;
+
 class Database;
 
 class Tasks : public StandardWindow {
@@ -14,10 +18,24 @@ protected:
 private slots:
     void add();
     void edit();
-    void remove();
+    void deleteTask();
 
     void openTags();
 
 private:
+    enum class Column {
+        Id,
+        Date,
+        Initiator,
+        Name,
+    };
+
+    QTableWidget* createTable();
+    QVBoxLayout* createButtons();
+
     Database* m_database = nullptr;
+
+    QTableWidget* m_table = nullptr;
+    QPushButton* m_editButton = nullptr;
+    QPushButton* m_deleteButton = nullptr;
 };
