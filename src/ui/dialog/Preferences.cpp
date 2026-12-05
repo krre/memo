@@ -56,7 +56,7 @@ void Preferences::accept() {
     m_settings->setServerCertificate(m_certificateBrowseLayout->text());
     m_settings->setServerPrivateKey(m_privateKeyBrowseLayout->text());
 
-    QDialog::accept();
+    StandardDialog::accept();
 }
 
 void Preferences::onOpenFontButtonClicked() {
