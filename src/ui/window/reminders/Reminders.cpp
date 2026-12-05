@@ -1,4 +1,5 @@
 #include "Reminders.h"
+#include "ReminderEditor.h"
 #include <QPushButton>
 #include <QTableWidget>
 #include <QHeaderView>
@@ -19,7 +20,9 @@ QString Reminders::settingsGroup() const {
 }
 
 void Reminders::add() {
+    ReminderEditor reminderEditor({}, this);
 
+    if (reminderEditor.exec() == QDialog::Rejected) return;
 }
 
 void Reminders::edit() {

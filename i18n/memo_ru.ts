@@ -553,6 +553,16 @@ Copyright © %7, Владимир Зарыпов</translation>
         <source>Absent any system tray on this system</source>
         <translation>На этой системе отсутствует системный трей</translation>
     </message>
+    <message>
+        <location filename="../src/ui/window/reminders/ReminderTypes.h" line="9"/>
+        <source>Once</source>
+        <translation>Один раз</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/reminders/ReminderTypes.h" line="10"/>
+        <source>Repeat</source>
+        <translation>Повторять</translation>
+    </message>
 </context>
 <context>
     <name>RecentFilesMenu</name>
@@ -568,39 +578,82 @@ Copyright © %7, Владимир Зарыпов</translation>
     </message>
 </context>
 <context>
-    <name>Reminders</name>
+    <name>ReminderEditor</name>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="8"/>
-        <source>Reminders</source>
-        <translation>Напоминания</translation>
+        <location filename="../src/ui/window/reminders/ReminderEditor.cpp" line="10"/>
+        <source>Reminder</source>
+        <translation>Напоминание</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="34"/>
-        <source>Name</source>
-        <translation>Имя</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="34"/>
-        <source>Mode</source>
-        <translation>Режим</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="34"/>
+        <location filename="../src/ui/window/reminders/ReminderEditor.cpp" line="13"/>
         <source>Enabled</source>
         <translation>Включено</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="45"/>
+        <location filename="../src/ui/window/reminders/ReminderEditor.cpp" line="24"/>
+        <source>day</source>
+        <translation>день</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/reminders/ReminderEditor.cpp" line="27"/>
+        <source>day of week</source>
+        <translation>день недели</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/reminders/ReminderEditor.cpp" line="35"/>
+        <source>Name:</source>
+        <translation>Название:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/reminders/ReminderEditor.cpp" line="36"/>
+        <source>Mode:</source>
+        <translation>Режим:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/reminders/ReminderEditor.cpp" line="37"/>
+        <source>Term:</source>
+        <translation>Срок:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/reminders/ReminderEditor.cpp" line="38"/>
+        <source>Period:</source>
+        <translation>Период:</translation>
+    </message>
+</context>
+<context>
+    <name>Reminders</name>
+    <message>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="9"/>
+        <source>Reminders</source>
+        <translation>Напоминания</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="37"/>
+        <source>Name</source>
+        <translation>Имя</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="37"/>
+        <source>Mode</source>
+        <translation>Режим</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="37"/>
+        <source>Enabled</source>
+        <translation>Включено</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="48"/>
         <source>Add...</source>
         <translation>Добавить...</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="48"/>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="51"/>
         <source>Edit...</source>
         <translation>Изменить...</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="52"/>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="55"/>
         <source>Delete...</source>
         <translation>Удалить...</translation>
     </message>
