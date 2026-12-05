@@ -1,54 +1,56 @@
 #include "ReminderEditor.h"
-#include "ReminderTypes.h"
+#include "database/Database.h"
+#include "core/Model.h"
 #include <QLineEdit>
 #include <QCheckBox>
 #include <QComboBox>
 #include <QDateTimeEdit>
 #include <QFormLayout>
 
-ReminderEditor::ReminderEditor(Id id, QWidget* parent) : StandardDialog(parent), m_id(id) {
+ReminderEditor::ReminderEditor(Id id, Database* database, QWidget* parent)
+    : StandardDialog(parent), m_id(id), m_database(database) {
     setWindowTitle(tr("Reminder"));
 
-    auto nameLineEdit = new QLineEdit;
-    auto enabledCheckBox = new QCheckBox(tr("Enabled"));
-    enabledCheckBox->setChecked(true);
+    m_nameLineEdit = new QLineEdit;
+    m_enabledCheckBox = new QCheckBox(tr("Enabled"));
+    m_enabledCheckBox->setChecked(true);
 
-    auto modeComboBox = new QComboBox;
-    modeComboBox->addItem(modeToString(Mode::Once), int(Mode::Once));
-    modeComboBox->addItem(modeToString(Mode::Repeat), int(Mode::Repeat));
+    m_modeComboBox = new QComboBox;
+    m_modeComboBox->addItem(Reminder::modeToString(Reminder::Mode::Once), int(Reminder::Mode::Once));
+    m_modeComboBox->addItem(Reminder::modeToString(Reminder::Mode::Repeat), int(Reminder::Mode::Repeat));
 
-    auto termDateTimeEdit = new QDateTimeEdit;
-    termDateTimeEdit->setDate(QDateTime::currentDateTime().date());
+    m_termDateTimeEdit = new QDateTimeEdit;
+    m_termDateTimeEdit->setDate(QDateTime::currentDateTime().date());
 
-    auto dayLineEdit = new QLineEdit;
-    dayLineEdit->setPlaceholderText(tr("day"));
-    dayLineEdit->setValidator(new QIntValidator());
+    m_daysOfMonthLineEdit = new QLineEdit;
+    m_daysOfMonthLineEdit->setPlaceholderText(tr("days of month"));
+    m_daysOfMonthLineEdit->setValidator(new QIntValidator());
 
-    auto dayOfWeekLineEdit = new QLineEdit;
-    dayOfWeekLineEdit->setPlaceholderText(tr("day of week"));
+    m_daysOfWeekLineEdit = new QLineEdit;
+    m_daysOfWeekLineEdit->setPlaceholderText(tr("days of week"));
 
     auto periodLayout = new QHBoxLayout;
-    periodLayout->addWidget(dayLineEdit);
-    periodLayout->addWidget(dayOfWeekLineEdit);
+    periodLayout->addWidget(m_daysOfMonthLineEdit);
+    periodLayout->addWidget(m_daysOfWeekLineEdit);
     periodLayout->addStretch(1);
 
     auto layout = new QFormLayout;
-    layout->addRow(tr("Name:"), nameLineEdit);
-    layout->addRow(tr("Mode:"), modeComboBox);
-    layout->addRow(tr("Term:"), termDateTimeEdit);
+    layout->addRow(tr("Name:"), m_nameLineEdit);
+    layout->addRow(tr("Mode:"), m_modeComboBox);
+    layout->addRow(tr("Term:"), m_termDateTimeEdit);
     layout->addRow(tr("Period:"), periodLayout);
-    layout->addRow(enabledCheckBox);
+    layout->addRow(m_enabledCheckBox);
 
-    layout->itemAt(layout->indexOf(modeComboBox))->setAlignment(Qt::AlignLeft);
-    layout->itemAt(layout->indexOf(termDateTimeEdit))->setAlignment(Qt::AlignLeft);
+    layout->itemAt(layout->indexOf(m_modeComboBox))->setAlignment(Qt::AlignLeft);
+    layout->itemAt(layout->indexOf(m_termDateTimeEdit))->setAlignment(Qt::AlignLeft);
 
-    auto setMode = [=] (int index) {
-        Mode mode = static_cast<Mode>(index);
-        layout->setRowVisible(termDateTimeEdit, mode == Mode::Once);
-        layout->setRowVisible(periodLayout, mode == Mode::Repeat);
+    auto setMode = [=, this] (int index) {
+        Reminder::Mode mode = static_cast<Reminder::Mode>(index);
+        layout->setRowVisible(m_termDateTimeEdit, mode == Reminder::Mode::Once);
+        layout->setRowVisible(periodLayout, mode == Reminder::Mode::Repeat);
     };
 
-    connect(modeComboBox, &QComboBox::currentIndexChanged, this, setMode);
+    connect(m_modeComboBox, &QComboBox::currentIndexChanged, this, setMode);
     setMode(0);
 
     setContentLayout(layout);
@@ -56,5 +58,30 @@ ReminderEditor::ReminderEditor(Id id, QWidget* parent) : StandardDialog(parent),
 }
 
 void ReminderEditor::accept() {
+    Reminder reminder;
+    reminder.id = m_id;
+    reminder.name = m_nameLineEdit->text();
+    reminder.mode = static_cast<Reminder::Mode>(m_modeComboBox->currentIndex());
+    reminder.term = m_termDateTimeEdit->dateTime();
+    reminder.daysOfMonth = daysToList(m_daysOfMonthLineEdit->text(), 2);
+    reminder.daysOfWeek = daysToList(m_daysOfWeekLineEdit->text(), 1);
+    reminder.enabled = m_enabledCheckBox->isChecked();
+
+    if (m_id.isValid()) {
+        m_database->updateReminder(reminder);
+    } else {
+        m_database->insertReminder(reminder);
+    }
+
     StandardDialog::accept();
+}
+
+QVector<int> ReminderEditor::daysToList(const QString& days, int digits) const {
+    QVector<int> result;
+
+    for (int i = 0; i < days.length() / digits; i++) {
+        result.append(days.mid(i * digits, digits).toInt());
+    }
+
+    return result;
 }

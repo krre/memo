@@ -554,12 +554,12 @@ Copyright © %7, Владимир Зарыпов</translation>
         <translation>На этой системе отсутствует системный трей</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/ReminderTypes.h" line="9"/>
+        <location filename="../src/core/Model.h" line="44"/>
         <source>Once</source>
         <translation>Один раз</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/ReminderTypes.h" line="10"/>
+        <location filename="../src/core/Model.h" line="45"/>
         <source>Repeat</source>
         <translation>Повторять</translation>
     </message>
@@ -580,42 +580,50 @@ Copyright © %7, Владимир Зарыпов</translation>
 <context>
     <name>ReminderEditor</name>
     <message>
-        <location filename="../src/ui/window/reminders/ReminderEditor.cpp" line="10"/>
+        <location filename="../src/ui/window/reminders/ReminderEditor.cpp" line="12"/>
         <source>Reminder</source>
         <translation>Напоминание</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/ReminderEditor.cpp" line="13"/>
+        <location filename="../src/ui/window/reminders/ReminderEditor.cpp" line="15"/>
         <source>Enabled</source>
         <translation>Включено</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/ReminderEditor.cpp" line="24"/>
         <source>day</source>
-        <translation>день</translation>
+        <translation type="vanished">день</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/ReminderEditor.cpp" line="27"/>
         <source>day of week</source>
-        <translation>день недели</translation>
+        <translation type="vanished">день недели</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/ReminderEditor.cpp" line="35"/>
+        <location filename="../src/ui/window/reminders/ReminderEditor.cpp" line="26"/>
+        <source>days of month</source>
+        <translation>дни месяца</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/reminders/ReminderEditor.cpp" line="30"/>
+        <source>days of week</source>
+        <translation>дни недели</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/reminders/ReminderEditor.cpp" line="38"/>
         <source>Name:</source>
         <translation>Название:</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/ReminderEditor.cpp" line="36"/>
+        <location filename="../src/ui/window/reminders/ReminderEditor.cpp" line="39"/>
         <source>Mode:</source>
         <translation>Режим:</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/ReminderEditor.cpp" line="37"/>
+        <location filename="../src/ui/window/reminders/ReminderEditor.cpp" line="40"/>
         <source>Term:</source>
         <translation>Срок:</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/ReminderEditor.cpp" line="38"/>
+        <location filename="../src/ui/window/reminders/ReminderEditor.cpp" line="41"/>
         <source>Period:</source>
         <translation>Период:</translation>
     </message>

@@ -20,6 +20,7 @@ private:
     void migration20191214() const;
     void migration20231209() const;
     void migration20241024() const;
+    void migration20261205() const;
 
     Database* m_db = nullptr;
     QVector<Migration> m_migrations;

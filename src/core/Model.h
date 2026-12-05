@@ -25,3 +25,27 @@ struct Birthday {
     QDate date;
     QString name;
 };
+
+struct Reminder {
+    enum class Mode {
+        Once,
+        Repeat
+    };
+
+    Id id;
+    QString name;
+    Mode mode;
+    QDateTime term;
+    QVector<int> daysOfMonth;
+    QVector<int> daysOfWeek;
+    bool enabled;
+
+    static QString modeToString(Mode mode) {
+        switch (mode) {
+            case Mode::Once:   return QObject::tr("Once");
+            case Mode::Repeat: return QObject::tr("Repeat");
+        }
+
+        return {};
+    }
+};

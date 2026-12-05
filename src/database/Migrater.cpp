@@ -10,6 +10,7 @@ Migrater::Migrater(Database* db) : m_db(db) {
     MIGRATION(20191214);
     MIGRATION(20231209);
     MIGRATION(20241024);
+    MIGRATION(20261205);
 }
 
 void Migrater::run() const {
@@ -77,4 +78,18 @@ void Migrater::migration20231209() const {
 
 void Migrater::migration20241024() const {
     m_db->exec("ALTER TABLE notes ADD COLUMN markdown BOOLEAN NOT NULL DEFAULT 0");
+}
+
+void Migrater::migration20261205() const {
+    m_db->exec(R"(
+        CREATE TABLE reminders(
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT,
+            mode INTEGER NOT NULL DEFAULT 0,
+            term TIMESTAMP,
+            dom TEXT,
+            dow TEXT,
+            enabled BOOLEAN NOT NULL DEFAULT 1
+        ))"
+    );
 }

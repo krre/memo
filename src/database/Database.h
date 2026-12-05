@@ -29,6 +29,11 @@ public:
     QVector<Birthday> birthdays(const QDate& date = QDate()) const;
     bool isBirthdayToday() const;
 
+    Id insertReminder(const Reminder& reminder) const;
+    void updateReminder(const Reminder& reminder) const;
+    void removeReminder(Id id) const;
+    QVector<Reminder> reminders() const;
+
     void updateMetaValue(const QString& name, const QVariant& value) const;
     QVariant metaValue(const QString& name) const;
 
@@ -39,6 +44,8 @@ public:
 private:
     Note queryToNote(const QSqlQuery& query) const;
     QString parentPath(Id id) const;
+
+    QString daysToString(const QVector<int>& days) const;
 
     QSqlDatabase m_db;
 };

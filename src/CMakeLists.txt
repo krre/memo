@@ -55,7 +55,6 @@ qt_add_library(common STATIC
     ui/window/StandardWindow.h ui/window/StandardWindow.cpp
     ui/window/reminders/Reminders.h ui/window/reminders/Reminders.cpp
     ui/window/reminders/ReminderEditor.h ui/window/reminders/ReminderEditor.cpp
-    ui/window/reminders/ReminderTypes.h
 )
 
 # For visibility in IDE (e.g., Qt Creator)

@@ -20,7 +20,7 @@ QString Reminders::settingsGroup() const {
 }
 
 void Reminders::add() {
-    ReminderEditor reminderEditor({}, this);
+    ReminderEditor reminderEditor({}, m_database, this);
 
     if (reminderEditor.exec() == QDialog::Rejected) return;
 }

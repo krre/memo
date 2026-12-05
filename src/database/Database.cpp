@@ -2,8 +2,10 @@
 #include "Migrater.h"
 #include "DatabaseException.h"
 #include <QFileInfo>
+#include <QJsonArray>
 
 constexpr auto BirthdayDateFormat = "yyyy-MM-dd";
+constexpr auto ReminderDateFormat = "yyyy-MM-dd HH:mm:ss";
 
 Database::Database(QObject* parent) : QObject(parent) {
     m_db = QSqlDatabase::addDatabase("QSQLITE");
@@ -167,6 +169,44 @@ bool Database::isBirthdayToday() const {
     return query.value(0).toInt();
 }
 
+Id Database::insertReminder(const Reminder& reminder) const {
+    QVariantMap params = {
+        { "name", reminder.name },
+        { "mode", int(reminder.mode) },
+        { "term", reminder.term.toString(ReminderDateFormat) },
+        { "dom", daysToString(reminder.daysOfMonth) },
+        { "dow", daysToString(reminder.daysOfWeek) },
+        { "enabled", reminder.enabled }
+    };
+
+    QSqlQuery query = exec("INSERT INTO reminders (name, mode, term, dom, dow, enabled) VALUES (:name, :mode, :term, :dom, :dow, :enabled)", params);
+    return query.lastInsertId().toLongLong();
+}
+
+void Database::updateReminder(const Reminder& reminder) const {
+    QVariantMap params = {
+        { "id", reminder.id.value() },
+        { "name", reminder.name },
+        { "mode", int(reminder.mode) },
+        { "term", reminder.term.toString(ReminderDateFormat) },
+        { "dom", daysToString(reminder.daysOfMonth) },
+        { "dow", daysToString(reminder.daysOfWeek) },
+        { "enabled", reminder.enabled }
+    };
+
+    exec("UPDATE reminders SET name = :name, mode = :mode, term = :term, dom = :dom, dow = :dow, enabled = :enabled WHERE id = :id", params);
+}
+
+void Database::removeReminder(Id id) const {
+
+}
+
+QVector<Reminder> Database::reminders() const {
+    QVector<Reminder> result;
+
+    return result;
+}
+
 void Database::updateMetaValue(const QString& name, const QVariant& value) const {
     exec(QString("UPDATE meta SET %1 = :value").arg(name), { { "value", value } });
 }
@@ -244,4 +284,14 @@ QString Database::parentPath(Id id) const {
 
     result.chop(3);
     return result;
+}
+
+QString Database::daysToString(const QVector<int>& days) const {
+    QJsonArray list;
+
+    for (const int day : days) {
+        list.append(day);
+    }
+
+    return QJsonDocument(list).toJson(QJsonDocument::Compact);
 }
