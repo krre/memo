@@ -48,6 +48,7 @@ QTableWidget* Reminders::createTable() {
     m_table = new QTableWidget(0, labels.count());
     m_table->setHorizontalHeaderLabels(labels);
     m_table->setSelectionBehavior(QAbstractItemView::SelectRows);
+    m_table->setEditTriggers(QAbstractItemView::NoEditTriggers);
     m_table->horizontalHeader()->setSectionResizeMode(int(Column::Name), QHeaderView::ResizeMode::Stretch);
     m_table->setColumnHidden(int(Column::Id), true);
 
