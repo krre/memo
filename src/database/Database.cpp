@@ -198,7 +198,7 @@ void Database::updateReminder(const Reminder& reminder) const {
 }
 
 void Database::removeReminder(Id id) const {
-
+    exec("DELETE FROM reminders WHERE id = :id", { { "id", id.value() } });
 }
 
 Reminder Database::reminder(Id id) const {

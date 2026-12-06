@@ -1,9 +1,11 @@
 #include "Reminders.h"
 #include "ReminderEditor.h"
 #include "database/Database.h"
+#include "core/Application.h"
 #include <QPushButton>
 #include <QTableWidget>
 #include <QHeaderView>
+#include <QMessageBox>
 #include <QVBoxLayout>
 
 Reminders::Reminders(Database* database, Settings* settings) : StandardWindow(settings), m_database(database) {
@@ -39,7 +41,17 @@ void Reminders::edit() {
 }
 
 void Reminders::deleteRemind() {
+    if (QMessageBox::question(this, Application::Name, tr("Are you want to delete reminder?")) != QMessageBox::Yes) {
+        return;
+    }
 
+    int row = m_table->currentRow();
+    Id id = m_table->item(row, int(Column::Id))->text().toInt();
+
+    m_database->removeReminder(id);
+    m_table->removeRow(row);
+
+    m_table->setCurrentCell(-1, 0);
 }
 
 void Reminders::updateButtonsState() {
