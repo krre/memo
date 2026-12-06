@@ -18,7 +18,9 @@ public slots:
     void accept() override;
 
 private:
+    void load(Id id);
     QVector<int> daysToList(const QString& days, int digits) const;
+    QString listToDays(const QVector<int>& list, int digits) const;
 
     Id m_id = {};
     Database* m_database = nullptr;

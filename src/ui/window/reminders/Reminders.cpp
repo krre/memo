@@ -30,7 +30,12 @@ void Reminders::add() {
 }
 
 void Reminders::edit() {
+    Id id = m_table->item(m_table->currentRow(), int(Column::Id))->text().toInt();
+    ReminderEditor reminderEditor(id, m_database, this);
 
+    if (reminderEditor.exec() == QDialog::Accepted) {
+        load();
+    }
 }
 
 void Reminders::deleteRemind() {

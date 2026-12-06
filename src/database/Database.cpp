@@ -201,22 +201,19 @@ void Database::removeReminder(Id id) const {
 
 }
 
+Reminder Database::reminder(Id id) const {
+    QSqlQuery query = exec("SELECT * FROM reminders WHERE id = :id", { { "id", id.value() } });
+    query.next();
+    return queryToReminder(query);
+}
+
 QVector<Reminder> Database::reminders() const {
     QVector<Reminder> result;
 
     QSqlQuery query = exec(QString("SELECT * FROM reminders ORDER BY id ASC"));
 
     while (query.next()) {
-        Reminder reminder;
-        reminder.id = query.value("id").toInt();
-        reminder.name = query.value("name").toString();
-        reminder.mode = static_cast<Reminder::Mode>(query.value("mode").toInt());
-        reminder.term = QDateTime::fromString(query.value("term").toString(), ReminderDateFormat);
-        reminder.daysOfMonth = stringToDays(query.value("dom").toString());
-        reminder.daysOfWeek = stringToDays(query.value("dow").toString());
-        reminder.enabled = query.value("enabled").toBool();
-
-        result.append(reminder);
+        result.append(queryToReminder(query));
     }
 
     return result;
@@ -272,6 +269,19 @@ Note Database::queryToNote(const QSqlQuery& query) const {
     result.createdAt = query.value("created_at").toString();
     result.updatedAt = query.value("updated_at").toString();
     result.markdown = query.value("markdown").toInt();
+
+    return result;
+}
+
+Reminder Database::queryToReminder(const QSqlQuery& query) const {
+    Reminder result;
+    result.id = query.value("id").toInt();
+    result.name = query.value("name").toString();
+    result.mode = static_cast<Reminder::Mode>(query.value("mode").toInt());
+    result.term = QDateTime::fromString(query.value("term").toString(), ReminderDateFormat);
+    result.daysOfMonth = stringToDays(query.value("dom").toString());
+    result.daysOfWeek = stringToDays(query.value("dow").toString());
+    result.enabled = query.value("enabled").toBool();
 
     return result;
 }

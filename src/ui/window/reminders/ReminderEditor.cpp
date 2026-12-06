@@ -55,6 +55,10 @@ ReminderEditor::ReminderEditor(Id id, Database* database, QWidget* parent)
 
     setContentLayout(layout);
     resizeToWidth(600);
+
+    if (id.isValid()) {
+        load(id);
+    }
 }
 
 void ReminderEditor::accept() {
@@ -76,11 +80,32 @@ void ReminderEditor::accept() {
     StandardDialog::accept();
 }
 
+void ReminderEditor::load(Id id) {
+    Reminder reminder = m_database->reminder(id);
+    m_id = reminder.id;
+    m_nameLineEdit->setText(reminder.name);
+    m_modeComboBox->setCurrentIndex(static_cast<int>(reminder.mode));
+    m_termDateTimeEdit->setDateTime(reminder.term);
+    m_daysOfMonthLineEdit->setText(listToDays(reminder.daysOfMonth, 2));
+    m_daysOfWeekLineEdit->setText(listToDays(reminder.daysOfWeek, 1));
+    m_enabledCheckBox->setChecked(reminder.enabled);
+}
+
 QVector<int> ReminderEditor::daysToList(const QString& days, int digits) const {
     QVector<int> result;
 
     for (int i = 0; i < days.length() / digits; i++) {
         result.append(days.mid(i * digits, digits).toInt());
+    }
+
+    return result;
+}
+
+QString ReminderEditor::listToDays(const QVector<int>& list, int digits) const {
+    QString result;
+
+    for (const int day : list) {
+        result += QString::number(day).rightJustified(digits, '0');
     }
 
     return result;

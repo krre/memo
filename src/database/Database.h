@@ -32,6 +32,7 @@ public:
     Id insertReminder(const Reminder& reminder) const;
     void updateReminder(const Reminder& reminder) const;
     void removeReminder(Id id) const;
+    Reminder reminder(Id id) const;
     QVector<Reminder> reminders() const;
 
     void updateMetaValue(const QString& name, const QVariant& value) const;
@@ -43,6 +44,8 @@ public:
 
 private:
     Note queryToNote(const QSqlQuery& query) const;
+    Reminder queryToReminder(const QSqlQuery& query) const;
+
     QString parentPath(Id id) const;
 
     QString daysToString(const QVector<int>& days) const;
