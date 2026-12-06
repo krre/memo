@@ -10,7 +10,7 @@
     </message>
     <message>
         <location filename="../src/ui/window/Birthdays.cpp" line="78"/>
-        <source>Are you want to delete your birthday?</source>
+        <source>Are you want to delete birthday?</source>
         <translation>Вы желаете удалить день рождения?</translation>
     </message>
     <message>
@@ -94,25 +94,6 @@
         <location filename="../src/ui/dialog/FindAllNotes.cpp" line="37"/>
         <source>Go</source>
         <translation>Перейти</translation>
-    </message>
-</context>
-<context>
-    <name>FindAllNotesDialog</name>
-    <message>
-        <source>Find in All Notes</source>
-        <translation type="vanished">Найти во всех заметках</translation>
-    </message>
-    <message>
-        <source>Text:</source>
-        <translation type="vanished">Текст:</translation>
-    </message>
-    <message>
-        <source>Find</source>
-        <translation type="vanished">Найти</translation>
-    </message>
-    <message>
-        <source>Go</source>
-        <translation type="vanished">Перейти</translation>
     </message>
 </context>
 <context>
@@ -588,14 +569,6 @@ Copyright © %7, Владимир Зарыпов</translation>
         <location filename="../src/ui/window/reminders/ReminderEditor.cpp" line="15"/>
         <source>Enabled</source>
         <translation>Включено</translation>
-    </message>
-    <message>
-        <source>day</source>
-        <translation type="vanished">день</translation>
-    </message>
-    <message>
-        <source>day of week</source>
-        <translation type="vanished">день недели</translation>
     </message>
     <message>
         <location filename="../src/ui/window/reminders/ReminderEditor.cpp" line="26"/>

@@ -75,7 +75,7 @@ void Birthdays::edit() {
 }
 
 void Birthdays::deleteBirthday() {
-    if (QMessageBox::question(this, Application::Name, tr("Are you want to delete your birthday?")) != QMessageBox::Yes) {
+    if (QMessageBox::question(this, Application::Name, tr("Are you want to delete birthday?")) != QMessageBox::Yes) {
         return;
     }
 
