@@ -1,6 +1,5 @@
 #pragma once
 #include "StandardWindow.h"
-#include "core/Id.h"
 #include <QStyledItemDelegate>
 
 class QTableWidget;
@@ -10,6 +9,7 @@ class QVBoxLayout;
 class QCheckBox;
 
 class Database;
+class Birthday;
 
 class DateDelegate : public QStyledItemDelegate {
 public:
@@ -48,7 +48,7 @@ private:
         Age,
     };
 
-    void addRow(Id id, const QDate& date, const QString& name);
+    void addRow(const Birthday& birthday);
     int age(const QDate& birthday);
 
     QTableWidget* createTable();

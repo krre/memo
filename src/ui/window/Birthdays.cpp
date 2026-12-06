@@ -1,6 +1,7 @@
 #include "Birthdays.h"
 #include "database/Database.h"
 #include "core/Application.h"
+#include "core/Id.h"
 #include <QCheckBox>
 #include <QPushButton>
 #include <QTableWidget>
@@ -66,7 +67,7 @@ void Birthdays::add() {
     Id id = m_database->insertBirthday(birthday);
 
     const bool isBlocked = m_table->blockSignals(true);
-    addRow(id.value(), birthday.date, "");
+    addRow(Birthday(id.value(), birthday.date, ""));
     m_table->blockSignals(isBlocked);
 }
 
@@ -114,26 +115,26 @@ void Birthdays::load() {
     const auto birthdays = m_database->birthdays(date);
 
     for (const auto& birthday : birthdays) {
-        addRow(birthday.id.value(), birthday.date, birthday.name);
+        addRow(birthday);
     }
 
     m_table->blockSignals(isBlocked);
 }
 
-void Birthdays::addRow(Id id, const QDate& date, const QString& name) {
+void Birthdays::addRow(const Birthday& birthday) {
     m_table->insertRow(m_table->rowCount());
     const int lastRowIndex = m_table->rowCount() - 1;
 
-    auto idItem = new QTableWidgetItem(id.toString());
+    auto idItem = new QTableWidgetItem(birthday.id.toString());
     m_table->setItem(lastRowIndex, int(Column::Id), idItem);
 
-    auto dateItem = new QTableWidgetItem(date.toString(DateDelegate::DateFormat));
+    auto dateItem = new QTableWidgetItem(birthday.date.toString(DateDelegate::DateFormat));
     m_table->setItem(lastRowIndex, int(Column::Date), dateItem);
 
-    auto nameItem = new QTableWidgetItem(name);
+    auto nameItem = new QTableWidgetItem(birthday.name);
     m_table->setItem(lastRowIndex, int(Column::Name), nameItem);
 
-    auto ageItem = new QTableWidgetItem(QString::number(age(date)));
+    auto ageItem = new QTableWidgetItem(QString::number(age(birthday.date)));
     ageItem->setFlags(ageItem->flags() ^ Qt::ItemIsEditable);
     m_table->setItem(lastRowIndex, int(Column::Age), ageItem);
 }
