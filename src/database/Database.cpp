@@ -85,8 +85,8 @@ Note Database::note(Id id) const {
     return queryToNote(query);
 }
 
-QVector<Note> Database::notes() const {
-    QVector<Note> result;
+QList<Note> Database::notes() const {
+    QList<Note> result;
     QSqlQuery query = exec("SELECT * FROM notes ORDER BY depth, pos");
 
     while (query.next()) {
@@ -135,8 +135,8 @@ void Database::removeBirthday(Id id) const {
     exec("DELETE FROM birthdays WHERE id = :id", { { "id", id.value() } });
 }
 
-QVector<Birthday> Database::birthdays(const QDate& date) const {
-    QVector<Birthday> result;
+QList<Birthday> Database::birthdays(const QDate& date) const {
+    QList<Birthday> result;
     QVariantMap params;
     QString where;
 
@@ -207,8 +207,8 @@ Reminder Database::reminder(Id id) const {
     return queryToReminder(query);
 }
 
-QVector<Reminder> Database::reminders() const {
-    QVector<Reminder> result;
+QList<Reminder> Database::reminders() const {
+    QList<Reminder> result;
 
     QSqlQuery query = exec(QString("SELECT * FROM reminders ORDER BY id ASC"));
 
@@ -232,9 +232,9 @@ QVariant Database::metaValue(const QString& name) const {
     return query.first() ? query.value(name) : QVariant();
 }
 
-QVector<FindNote> Database::find(const QString& text) const {
+QList<FindNote> Database::find(const QString& text) const {
     QSqlQuery query = exec("SELECT id, title, note FROM notes");
-    QVector<FindNote> result;
+    QList<FindNote> result;
 
     while (query.next()) {
         Id id = query.value("id").toInt();
@@ -311,7 +311,7 @@ QString Database::parentPath(Id id) const {
     return result;
 }
 
-QString Database::daysToString(const QVector<int>& days) const {
+QString Database::daysToString(const QList<int>& days) const {
     QJsonArray list;
 
     for (const int day : days) {
@@ -321,8 +321,8 @@ QString Database::daysToString(const QVector<int>& days) const {
     return QJsonDocument(list).toJson(QJsonDocument::Compact);
 }
 
-QVector<int> Database::stringToDays(const QString& str) const {
-    QVector<int> result;
+QList<int> Database::stringToDays(const QString& str) const {
+    QList<int> result;
     const QJsonArray list = QJsonDocument::fromJson(str.toUtf8()).array();
 
     for (const auto& day : list) {

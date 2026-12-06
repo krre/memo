@@ -52,7 +52,7 @@ Id FindAllNotes::noteId() const {
 
 void FindAllNotes::find() {
     m_listWidget->clear();
-    const QVector<FindNote> findNotes = m_database->find(m_lineEdit->text());
+    const QList<FindNote> findNotes = m_database->find(m_lineEdit->text());
 
     for (const auto& note : findNotes) {
         auto item = new QListWidgetItem(note.title, m_listWidget);
@@ -82,7 +82,7 @@ void FindAllNotes::highlightWord() {
     QTextCharFormat fmt;
     fmt.setBackground(QColor("yellow"));
 
-    QVector<QTextEdit::ExtraSelection> extraSelections;
+    QList<QTextEdit::ExtraSelection> extraSelections;
     QTextCursor cursor = m_textEdit->textCursor();
     cursor.movePosition(QTextCursor::Start);
 

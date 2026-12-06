@@ -36,8 +36,8 @@ struct Reminder {
     QString name;
     Mode mode;
     QDateTime term;
-    QVector<int> daysOfMonth;
-    QVector<int> daysOfWeek;
+    QList<int> daysOfMonth;
+    QList<int> daysOfWeek;
     bool enabled;
 
     static QString modeToString(Mode mode) {

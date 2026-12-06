@@ -91,8 +91,8 @@ void ReminderEditor::load(Id id) {
     m_enabledCheckBox->setChecked(reminder.enabled);
 }
 
-QVector<int> ReminderEditor::daysToList(const QString& days, int digits) const {
-    QVector<int> result;
+QList<int> ReminderEditor::daysToList(const QString& days, int digits) const {
+    QList<int> result;
 
     for (int i = 0; i < days.length() / digits; i++) {
         result.append(days.mid(i * digits, digits).toInt());
@@ -101,7 +101,7 @@ QVector<int> ReminderEditor::daysToList(const QString& days, int digits) const {
     return result;
 }
 
-QString ReminderEditor::listToDays(const QVector<int>& list, int digits) const {
+QString ReminderEditor::listToDays(const QList<int>& list, int digits) const {
     QString result;
 
     for (const int day : list) {

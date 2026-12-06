@@ -24,4 +24,4 @@ private:
     quint64 m_id = 0;
 };
 
-using Ids = QVector<Id>;
+using Ids = QList<Id>;
