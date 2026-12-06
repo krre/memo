@@ -35,6 +35,12 @@ void Reminders::deleteRemind() {
 
 }
 
+void Reminders::updateButtonsState() {
+    const bool isRowSelected = m_table->currentRow() >= 0;
+    m_editButton->setEnabled(isRowSelected);
+    m_deleteButton->setEnabled(isRowSelected);
+}
+
 QTableWidget* Reminders::createTable() {
     QStringList labels = { "Id", tr("Name"), tr("Mode"), tr("Enabled") };
     m_table = new QTableWidget(0, labels.count());
@@ -42,6 +48,8 @@ QTableWidget* Reminders::createTable() {
     m_table->setSelectionBehavior(QAbstractItemView::SelectRows);
     m_table->horizontalHeader()->setSectionResizeMode(int(Column::Name), QHeaderView::ResizeMode::Stretch);
     m_table->setColumnHidden(int(Column::Id), true);
+
+    connect(m_table, &QTableWidget::currentCellChanged, this, &Reminders::updateButtonsState);
 
     return m_table;
 }

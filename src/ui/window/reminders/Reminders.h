@@ -21,6 +21,8 @@ private slots:
     void edit();
     void deleteRemind();
 
+    void updateButtonsState();
+
 private:
     enum class Column {
         Id,
