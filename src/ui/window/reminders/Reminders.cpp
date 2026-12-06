@@ -24,7 +24,9 @@ QString Reminders::settingsGroup() const {
 void Reminders::add() {
     ReminderEditor reminderEditor({}, m_database, this);
 
-    if (reminderEditor.exec() == QDialog::Rejected) return;
+    if (reminderEditor.exec() == QDialog::Accepted) {
+        load();
+    }
 }
 
 void Reminders::edit() {
@@ -76,6 +78,7 @@ QVBoxLayout* Reminders::createButtons() {
 }
 
 void Reminders::load() {
+    m_table->setRowCount(0);
     const auto reminders = m_database->reminders();
 
     for (const auto& reminder : reminders) {
