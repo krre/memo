@@ -1,5 +1,6 @@
 #include "Reminders.h"
 #include "ReminderEditor.h"
+#include "database/Database.h"
 #include <QPushButton>
 #include <QTableWidget>
 #include <QHeaderView>
@@ -13,6 +14,7 @@ Reminders::Reminders(Database* database, Settings* settings) : StandardWindow(se
     horizontalLayout->addLayout(createButtons());
 
     setLayout(horizontalLayout);
+    load();
 }
 
 QString Reminders::settingsGroup() const {
@@ -63,4 +65,31 @@ QVBoxLayout* Reminders::createButtons() {
     buttonLayout->addStretch();
 
     return buttonLayout;
+}
+
+void Reminders::load() {
+    const auto reminders = m_database->reminders();
+
+    for (const auto& reminder : reminders) {
+        addRow(reminder);
+    }
+
+    m_table->selectRow(0);
+}
+
+void Reminders::addRow(const Reminder& reminder) {
+    m_table->insertRow(m_table->rowCount());
+    const int lastRowIndex = m_table->rowCount() - 1;
+
+    auto idItem = new QTableWidgetItem(reminder.id.toString());
+    m_table->setItem(lastRowIndex, int(Column::Id), idItem);
+
+    auto nameItem = new QTableWidgetItem(reminder.name);
+    m_table->setItem(lastRowIndex, int(Column::Name), nameItem);
+
+    auto modeItem = new QTableWidgetItem(Reminder::modeToString(reminder.mode));
+    m_table->setItem(lastRowIndex, int(Column::Mode), modeItem);
+
+    auto enabledItem = new QTableWidgetItem(reminder.enabled ? tr("Yes") : tr("No"));
+    m_table->setItem(lastRowIndex, int(Column::Enabled), enabledItem);
 }

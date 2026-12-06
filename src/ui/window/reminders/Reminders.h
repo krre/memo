@@ -6,6 +6,7 @@ class QPushButton;
 class QVBoxLayout;
 
 class Database;
+class Reminder;
 
 class Reminders : public StandardWindow {
     Q_OBJECT
@@ -30,6 +31,9 @@ private:
 
     QTableWidget* createTable();
     QVBoxLayout* createButtons();
+
+    void load();
+    void addRow(const Reminder& reminder);
 
     Database* m_database = nullptr;
 

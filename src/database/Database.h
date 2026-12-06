@@ -46,6 +46,7 @@ private:
     QString parentPath(Id id) const;
 
     QString daysToString(const QVector<int>& days) const;
+    QVector<int> stringToDays(const QString& str) const;
 
     QSqlDatabase m_db;
 };

@@ -204,6 +204,21 @@ void Database::removeReminder(Id id) const {
 QVector<Reminder> Database::reminders() const {
     QVector<Reminder> result;
 
+    QSqlQuery query = exec(QString("SELECT * FROM reminders ORDER BY id ASC"));
+
+    while (query.next()) {
+        Reminder reminder;
+        reminder.id = query.value("id").toInt();
+        reminder.name = query.value("name").toString();
+        reminder.mode = static_cast<Reminder::Mode>(query.value("mode").toInt());
+        reminder.term = QDateTime::fromString(query.value("term").toString(), ReminderDateFormat);
+        reminder.daysOfMonth = stringToDays(query.value("dom").toString());
+        reminder.daysOfWeek = stringToDays(query.value("dow").toString());
+        reminder.enabled = query.value("enabled").toBool();
+
+        result.append(reminder);
+    }
+
     return result;
 }
 
@@ -294,4 +309,15 @@ QString Database::daysToString(const QVector<int>& days) const {
     }
 
     return QJsonDocument(list).toJson(QJsonDocument::Compact);
+}
+
+QVector<int> Database::stringToDays(const QString& str) const {
+    QVector<int> result;
+    const QJsonArray list = QJsonDocument::fromJson(str.toUtf8()).array();
+
+    for (const auto& day : list) {
+        result.append(day.toInt());
+    }
+
+    return result;
 }
