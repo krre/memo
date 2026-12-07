@@ -6,6 +6,7 @@ class QLineEdit;
 class QCheckBox;
 class QComboBox;
 class QDateTimeEdit;
+class QHBoxLayout;
 
 class Database;
 
@@ -19,8 +20,11 @@ public slots:
 
 private:
     void load(Id id);
-    QList<int> daysToList(const QString& days, int digits) const;
-    QString listToDays(const QList<int>& list, int digits) const;
+    QList<int> monthToList() const;
+    void listToMonth(const QList<int>& list) const;
+
+    QList<int> weekToList() const;
+    void listToWeek(const QList<int> list);
 
     Id m_id = {};
     Database* m_database = nullptr;
@@ -30,5 +34,5 @@ private:
     QComboBox* m_modeComboBox = nullptr;
     QDateTimeEdit* m_termDateTimeEdit = nullptr;
     QLineEdit* m_daysOfMonthLineEdit = nullptr;
-    QLineEdit* m_daysOfWeekLineEdit = nullptr;
+    QHBoxLayout* m_weekLayout = nullptr;
 };
