@@ -101,9 +101,12 @@ void ReminderEditor::load(Id id) {
 
 QList<int> ReminderEditor::monthToList() const {
     QList<int> result;
+    const auto days = m_daysOfMonthLineEdit->text().split(",");
 
-    for (int i = 0; i < m_daysOfMonthLineEdit->text().length() / MonthDayDigits; i++) {
-        result.append(m_daysOfMonthLineEdit->text().mid(i * MonthDayDigits, MonthDayDigits).toInt());
+    for (const QString& day : days) {
+        if (auto num = day.toInt()) {
+            result.append(num);
+        }
     }
 
     return result;
@@ -112,8 +115,12 @@ QList<int> ReminderEditor::monthToList() const {
 void ReminderEditor::listToMonth(const QList<int>& list) const {
     QString result;
 
-    for (const int day : list) {
-        result += QString::number(day).rightJustified(MonthDayDigits, '0');
+    if (list.count()) {
+        for (const int day : list) {
+            result += QString::number(day) + ",";
+        }
+
+        result.chop(1);
     }
 
     m_daysOfMonthLineEdit->setText(result);
