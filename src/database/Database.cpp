@@ -207,13 +207,44 @@ Reminder Database::reminder(Id id) const {
     return queryToReminder(query);
 }
 
-QList<Reminder> Database::reminders() const {
+const QList<Reminder> Database::reminders() const {
     QList<Reminder> result;
 
     QSqlQuery query = exec(QString("SELECT * FROM reminders ORDER BY id ASC"));
 
     while (query.next()) {
         result.append(queryToReminder(query));
+    }
+
+    return result;
+}
+
+const QSet<Id> Database::remindersToday() const {
+    QSet<Id> result;
+
+    for (const auto& reminder : reminders()) {
+        if (!reminder.enabled) continue;
+
+        QDate currentDate = QDate::currentDate();
+
+        if (reminder.mode == Reminder::Mode::Once) {
+            if (reminder.term.date() <= currentDate) {
+                result.insert(reminder.id);
+            }
+        } else {
+            for (int day : reminder.daysOfMonth) {
+
+                if (day == currentDate.day()) {
+                    result.insert(reminder.id);
+                }
+            }
+
+            for (int day : reminder.daysOfWeek) {
+                if (day + 1 == currentDate.dayOfWeek()) {
+                    result.insert(reminder.id);
+                }
+            }
+        }
     }
 
     return result;

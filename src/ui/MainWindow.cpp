@@ -14,6 +14,7 @@
 #include "window/Birthdays.h"
 #include "window/tasks/Tasks.h"
 #include "window/reminders/Reminders.h"
+#include "window/reminders/ReminderEditor.h"
 #include "outliner/Outliner.h"
 #include "database/Database.h"
 #include "hotkey/GlobalHotkey.h"
@@ -240,6 +241,11 @@ void MainWindow::load(const QString& filePath) {
 
         if (m_fileSettings->birthdaysRemind() && m_database->isBirthdayToday()) {
             openBirthdays();
+        }
+
+        for (Id id : m_database->remindersToday()) {
+            auto reminderEditor = new ReminderEditor(id, m_database, this);
+            reminderEditor->show();
         }
     } catch (const Exception& e) {
         openErrorDialog(e.error());

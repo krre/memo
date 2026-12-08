@@ -25,3 +25,7 @@ private:
 };
 
 using Ids = QList<Id>;
+
+inline size_t qHash(const Id& id, size_t seed = 0) noexcept {
+    return qHash(id.value(), seed);
+}

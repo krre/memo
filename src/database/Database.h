@@ -33,7 +33,8 @@ public:
     void updateReminder(const Reminder& reminder) const;
     void removeReminder(Id id) const;
     Reminder reminder(Id id) const;
-    QList<Reminder> reminders() const;
+    const QList<Reminder> reminders() const;
+    const QSet<Id> remindersToday() const;
 
     void updateMetaValue(const QString& name, const QVariant& value) const;
     QVariant metaValue(const QString& name) const;
