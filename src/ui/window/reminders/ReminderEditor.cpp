@@ -4,6 +4,7 @@
 #include <QLineEdit>
 #include <QCheckBox>
 #include <QComboBox>
+#include <QCalendarWidget>
 #include <QDateEdit>
 #include <QFormLayout>
 
@@ -23,6 +24,8 @@ ReminderEditor::ReminderEditor(Id id, Database* database, QWidget* parent)
 
     m_termDateEdit = new QDateEdit;
     m_termDateEdit->setDate(QDate::currentDate());
+    m_termDateEdit->setCalendarPopup(true);
+    m_termDateEdit->setCalendarWidget(new QCalendarWidget);
 
     m_daysOfMonthLineEdit = new QLineEdit;
     m_daysOfMonthLineEdit->setPlaceholderText(tr("days of month"));
