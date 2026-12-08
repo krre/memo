@@ -50,7 +50,10 @@ bool Database::isOpen() const {
 
 QSqlQuery Database::exec(const QString& sql, const QVariantMap& params) const {
     QSqlQuery query;
-    query.prepare(sql);
+
+    if (!query.prepare(sql)) {
+        throw SqlQueryError(query);
+    }
 
     for (auto [key, value] : params.asKeyValueRange()) {
         query.bindValue(":" + key, value);
