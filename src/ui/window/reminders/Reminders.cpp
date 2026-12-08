@@ -70,6 +70,7 @@ QTableWidget* Reminders::createTable() {
     m_table->setColumnHidden(int(Column::Id), true);
 
     connect(m_table, &QTableWidget::currentCellChanged, this, &Reminders::updateButtonsState);
+    connect(m_table, &QTableWidget::doubleClicked, this, &Reminders::edit);
 
     return m_table;
 }
