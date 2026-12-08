@@ -214,10 +214,10 @@ void MainWindow::createActions() {
 
     auto eventsMenu = menuBar()->addMenu(tr("Events"));
     eventsMenu->addAction(tr("Birthdays..."), Qt::CTRL | Qt::Key_B, this, &MainWindow::openBirthdays);
+    eventsMenu->addAction(tr("Reminders..."), Qt::CTRL | Qt::Key_R, this, &MainWindow::openReminders);
 
 #ifdef QT_DEBUG
     eventsMenu->addAction(tr("Tasks..."), Qt::CTRL | Qt::Key_T, this, &MainWindow::openTasks);
-    eventsMenu->addAction(tr("Reminders..."), Qt::CTRL | Qt::Key_R, this, &MainWindow::openReminders);
 #endif
 
     eventsMenu->menuAction()->setVisible(false);
