@@ -8,8 +8,6 @@
 #include <QDateEdit>
 #include <QFormLayout>
 
-constexpr auto MonthDayDigits = 2;
-
 ReminderEditor::ReminderEditor(Id id, Database* database, QWidget* parent)
     : StandardDialog(parent), m_id(id), m_database(database) {
     setWindowTitle(tr("Reminder"));
