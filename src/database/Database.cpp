@@ -5,7 +5,7 @@
 #include <QJsonArray>
 
 constexpr auto BirthdayDateFormat = "yyyy-MM-dd";
-constexpr auto ReminderDateFormat = "yyyy-MM-dd HH:mm:ss";
+constexpr auto ReminderDateFormat = "yyyy-MM-dd";
 
 Database::Database(QObject* parent) : QObject(parent) {
     m_db = QSqlDatabase::addDatabase("QSQLITE");
@@ -228,7 +228,7 @@ const QSet<Id> Database::remindersToday() const {
         QDate currentDate = QDate::currentDate();
 
         if (reminder.mode == Reminder::Mode::Once) {
-            if (reminder.term.date() <= currentDate) {
+            if (reminder.term <= currentDate) {
                 result.insert(reminder.id);
             }
         } else {
@@ -309,7 +309,7 @@ Reminder Database::queryToReminder(const QSqlQuery& query) const {
     result.id = query.value("id").toInt();
     result.name = query.value("name").toString();
     result.mode = static_cast<Reminder::Mode>(query.value("mode").toInt());
-    result.term = QDateTime::fromString(query.value("term").toString(), ReminderDateFormat);
+    result.term = QDate::fromString(query.value("term").toString(), ReminderDateFormat);
     result.daysOfMonth = stringToDays(query.value("dom").toString());
     result.daysOfWeek = stringToDays(query.value("dow").toString());
     result.enabled = query.value("enabled").toBool();

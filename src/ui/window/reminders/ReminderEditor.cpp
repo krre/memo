@@ -4,7 +4,7 @@
 #include <QLineEdit>
 #include <QCheckBox>
 #include <QComboBox>
-#include <QDateTimeEdit>
+#include <QDateEdit>
 #include <QFormLayout>
 
 constexpr auto MonthDayDigits = 2;
@@ -21,8 +21,8 @@ ReminderEditor::ReminderEditor(Id id, Database* database, QWidget* parent)
     m_modeComboBox->addItem(Reminder::modeToString(Reminder::Mode::Once), int(Reminder::Mode::Once));
     m_modeComboBox->addItem(Reminder::modeToString(Reminder::Mode::Repeat), int(Reminder::Mode::Repeat));
 
-    m_termDateTimeEdit = new QDateTimeEdit;
-    m_termDateTimeEdit->setDate(QDateTime::currentDateTime().date());
+    m_termDateEdit = new QDateEdit;
+    m_termDateEdit->setDate(QDate::currentDate());
 
     m_daysOfMonthLineEdit = new QLineEdit;
     m_daysOfMonthLineEdit->setPlaceholderText(tr("days of month"));
@@ -45,16 +45,16 @@ ReminderEditor::ReminderEditor(Id id, Database* database, QWidget* parent)
     auto layout = new QFormLayout;
     layout->addRow(tr("Name:"), m_nameLineEdit);
     layout->addRow(tr("Mode:"), m_modeComboBox);
-    layout->addRow(tr("Term:"), m_termDateTimeEdit);
+    layout->addRow(tr("Term:"), m_termDateEdit);
     layout->addRow(tr("Period:"), periodLayout);
     layout->addRow(m_enabledCheckBox);
 
     layout->itemAt(layout->indexOf(m_modeComboBox))->setAlignment(Qt::AlignLeft);
-    layout->itemAt(layout->indexOf(m_termDateTimeEdit))->setAlignment(Qt::AlignLeft);
+    layout->itemAt(layout->indexOf(m_termDateEdit))->setAlignment(Qt::AlignLeft);
 
     auto setMode = [=, this] (int index) {
         Reminder::Mode mode = static_cast<Reminder::Mode>(index);
-        layout->setRowVisible(m_termDateTimeEdit, mode == Reminder::Mode::Once);
+        layout->setRowVisible(m_termDateEdit, mode == Reminder::Mode::Once);
         layout->setRowVisible(periodLayout, mode == Reminder::Mode::Repeat);
     };
 
@@ -74,7 +74,7 @@ void ReminderEditor::accept() {
     reminder.id = m_id;
     reminder.name = m_nameLineEdit->text();
     reminder.mode = static_cast<Reminder::Mode>(m_modeComboBox->currentIndex());
-    reminder.term = m_termDateTimeEdit->dateTime();
+    reminder.term = m_termDateEdit->date();
     reminder.daysOfMonth = monthToList();
     reminder.daysOfWeek = weekToList();
     reminder.enabled = m_enabledCheckBox->isChecked();
@@ -93,7 +93,7 @@ void ReminderEditor::load(Id id) {
     m_id = reminder.id;
     m_nameLineEdit->setText(reminder.name);
     m_modeComboBox->setCurrentIndex(static_cast<int>(reminder.mode));
-    m_termDateTimeEdit->setDateTime(reminder.term);
+    m_termDateEdit->setDate(reminder.term);
     listToMonth(reminder.daysOfMonth);
     listToWeek(reminder.daysOfWeek);
     m_enabledCheckBox->setChecked(reminder.enabled);

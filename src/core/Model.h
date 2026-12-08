@@ -35,7 +35,7 @@ struct Reminder {
     Id id;
     QString name;
     Mode mode;
-    QDateTime term;
+    QDate term;
     QList<int> daysOfMonth;
     QList<int> daysOfWeek;
     bool enabled;

@@ -5,7 +5,7 @@
 class QLineEdit;
 class QCheckBox;
 class QComboBox;
-class QDateTimeEdit;
+class QDateEdit;
 class QHBoxLayout;
 
 class Database;
@@ -32,7 +32,7 @@ private:
     QLineEdit* m_nameLineEdit = nullptr;
     QCheckBox* m_enabledCheckBox = nullptr;
     QComboBox* m_modeComboBox = nullptr;
-    QDateTimeEdit* m_termDateTimeEdit = nullptr;
+    QDateEdit* m_termDateEdit = nullptr;
     QLineEdit* m_daysOfMonthLineEdit = nullptr;
     QHBoxLayout* m_weekLayout = nullptr;
 };
