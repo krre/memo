@@ -2,6 +2,7 @@
 #include "database/Database.h"
 #include "core/Model.h"
 #include <QLineEdit>
+#include <QPlainTextEdit>
 #include <QCheckBox>
 #include <QComboBox>
 #include <QCalendarWidget>
@@ -12,7 +13,10 @@ ReminderEditor::ReminderEditor(Id id, Database* database, QWidget* parent)
     : StandardDialog(parent), m_id(id), m_database(database) {
     setWindowTitle(tr("Reminder"));
 
-    m_nameLineEdit = new QLineEdit;
+    m_nameEdit = new QLineEdit;
+
+    m_descriptionEdit = new QPlainTextEdit;
+
     m_enabledCheckBox = new QCheckBox(tr("Enabled"));
     m_enabledCheckBox->setChecked(true);
 
@@ -44,7 +48,8 @@ ReminderEditor::ReminderEditor(Id id, Database* database, QWidget* parent)
     periodLayout->addStretch(1);
 
     auto layout = new QFormLayout;
-    layout->addRow(tr("Name:"), m_nameLineEdit);
+    layout->addRow(tr("Name:"), m_nameEdit);
+    layout->addRow(tr("Description:"), m_descriptionEdit);
     layout->addRow(tr("Mode:"), m_modeComboBox);
     layout->addRow(tr("Term:"), m_termDateEdit);
     layout->addRow(tr("Period:"), periodLayout);
@@ -73,7 +78,8 @@ ReminderEditor::ReminderEditor(Id id, Database* database, QWidget* parent)
 void ReminderEditor::accept() {
     Reminder reminder;
     reminder.id = m_id;
-    reminder.name = m_nameLineEdit->text();
+    reminder.name = m_nameEdit->text();
+    reminder.description = m_descriptionEdit->toPlainText();
     reminder.mode = static_cast<Reminder::Mode>(m_modeComboBox->currentIndex());
     reminder.term = m_termDateEdit->date();
     reminder.daysOfMonth = monthToList();
@@ -92,7 +98,8 @@ void ReminderEditor::accept() {
 void ReminderEditor::load(Id id) {
     Reminder reminder = m_database->reminder(id);
     m_id = reminder.id;
-    m_nameLineEdit->setText(reminder.name);
+    m_nameEdit->setText(reminder.name);
+    m_descriptionEdit->setPlainText(reminder.description);
     m_modeComboBox->setCurrentIndex(static_cast<int>(reminder.mode));
     m_termDateEdit->setDate(reminder.term);
     listToMonth(reminder.daysOfMonth);

@@ -85,6 +85,7 @@ void Migrater::migration20261205() const {
         CREATE TABLE reminders(
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             name TEXT,
+            description TEXT,
             mode INTEGER NOT NULL DEFAULT 0,
             term TIMESTAMP,
             dom TEXT,

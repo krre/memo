@@ -172,6 +172,7 @@ bool Database::isBirthdayToday() const {
 Id Database::insertReminder(const Reminder& reminder) const {
     QVariantMap params = {
         { "name", reminder.name },
+        { "description", reminder.description },
         { "mode", int(reminder.mode) },
         { "term", reminder.term.toString(ReminderDateFormat) },
         { "dom", daysToString(reminder.daysOfMonth) },
@@ -179,7 +180,7 @@ Id Database::insertReminder(const Reminder& reminder) const {
         { "enabled", reminder.enabled }
     };
 
-    QSqlQuery query = exec("INSERT INTO reminders (name, mode, term, dom, dow, enabled) VALUES (:name, :mode, :term, :dom, :dow, :enabled)", params);
+    QSqlQuery query = exec("INSERT INTO reminders (name, description, mode, term, dom, dow, enabled) VALUES (:name, :description, :mode, :term, :dom, :dow, :enabled)", params);
     return query.lastInsertId().toLongLong();
 }
 
@@ -187,6 +188,7 @@ void Database::updateReminder(const Reminder& reminder) const {
     QVariantMap params = {
         { "id", reminder.id.value() },
         { "name", reminder.name },
+        { "description", reminder.description },
         { "mode", int(reminder.mode) },
         { "term", reminder.term.toString(ReminderDateFormat) },
         { "dom", daysToString(reminder.daysOfMonth) },
@@ -194,7 +196,7 @@ void Database::updateReminder(const Reminder& reminder) const {
         { "enabled", reminder.enabled }
     };
 
-    exec("UPDATE reminders SET name = :name, mode = :mode, term = :term, dom = :dom, dow = :dow, enabled = :enabled WHERE id = :id", params);
+    exec("UPDATE reminders SET name = :name, description = :description, mode = :mode, term = :term, dom = :dom, dow = :dow, enabled = :enabled WHERE id = :id", params);
 }
 
 void Database::removeReminder(Id id) const {
@@ -308,6 +310,7 @@ Reminder Database::queryToReminder(const QSqlQuery& query) const {
     Reminder result;
     result.id = query.value("id").toInt();
     result.name = query.value("name").toString();
+    result.description = query.value("description").toString();
     result.mode = static_cast<Reminder::Mode>(query.value("mode").toInt());
     result.term = QDate::fromString(query.value("term").toString(), ReminderDateFormat);
     result.daysOfMonth = stringToDays(query.value("dom").toString());

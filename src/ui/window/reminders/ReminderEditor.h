@@ -3,6 +3,7 @@
 #include "core/Id.h"
 
 class QLineEdit;
+class QPlainTextEdit;
 class QCheckBox;
 class QComboBox;
 class QDateEdit;
@@ -29,7 +30,8 @@ private:
     Id m_id = {};
     Database* m_database = nullptr;
 
-    QLineEdit* m_nameLineEdit = nullptr;
+    QLineEdit* m_nameEdit = nullptr;
+    QPlainTextEdit* m_descriptionEdit = nullptr;
     QCheckBox* m_enabledCheckBox = nullptr;
     QComboBox* m_modeComboBox = nullptr;
     QDateEdit* m_termDateEdit = nullptr;
