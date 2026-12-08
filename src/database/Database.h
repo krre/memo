@@ -49,8 +49,8 @@ private:
 
     QString parentPath(Id id) const;
 
-    QString daysToString(const QList<int>& days) const;
-    QList<int> stringToDays(const QString& str) const;
+    QString daysToJson(const QList<int>& days) const;
+    QList<int> jsonToDays(const QString& json) const;
 
     QSqlDatabase m_db;
 };
