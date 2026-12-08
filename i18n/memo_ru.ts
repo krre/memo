@@ -616,7 +616,7 @@ Copyright © %7, Владимир Зарыпов</translation>
     <message>
         <location filename="../src/ui/window/reminders/Reminders.cpp" line="64"/>
         <source>Name</source>
-        <translation>Имя</translation>
+        <translation>Название</translation>
     </message>
     <message>
         <location filename="../src/ui/window/reminders/Reminders.cpp" line="64"/>
@@ -674,7 +674,7 @@ Copyright © %7, Владимир Зарыпов</translation>
     <message>
         <location filename="../src/ui/window/tasks/Tasks.cpp" line="38"/>
         <source>Name</source>
-        <translation>Имя</translation>
+        <translation>Название</translation>
     </message>
     <message>
         <location filename="../src/ui/window/tasks/Tasks.cpp" line="49"/>
