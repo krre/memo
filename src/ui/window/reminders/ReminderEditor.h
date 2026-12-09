@@ -1,6 +1,7 @@
 #pragma once
 #include "ui/dialog/StandardDialog.h"
 #include "core/Id.h"
+#include "core/Model.h"
 
 class QLineEdit;
 class QPlainTextEdit;
@@ -21,11 +22,11 @@ public slots:
 
 private:
     void load(Id id);
-    QList<int> monthToList() const;
-    void listToMonth(const QList<int>& list) const;
+    Reminder::Days monthToDays() const;
+    void daysToMonth(const Reminder::Days& days) const;
 
-    QList<int> weekToList() const;
-    void listToWeek(const QList<int> list);
+    Reminder::Days weekToDays() const;
+    void daysToWeek(const Reminder::Days& days);
 
     Id m_id = {};
     Database* m_database = nullptr;

@@ -348,21 +348,21 @@ QString Database::parentPath(Id id) const {
     return result;
 }
 
-QString Database::daysToJson(const QList<int>& days) const {
-    QJsonArray list;
+QString Database::daysToJson(const Reminder::Days& days) const {
+    QJsonArray result;
 
     for (const int day : days) {
-        list.append(day);
+        result.append(day);
     }
 
-    return QJsonDocument(list).toJson(QJsonDocument::Compact);
+    return QJsonDocument(result).toJson(QJsonDocument::Compact);
 }
 
-QList<int> Database::jsonToDays(const QString& json) const {
-    QList<int> result;
-    const QJsonArray list = QJsonDocument::fromJson(json.toUtf8()).array();
+Reminder::Days Database::jsonToDays(const QString& json) const {
+    Reminder::Days result;
+    const QJsonArray days = QJsonDocument::fromJson(json.toUtf8()).array();
 
-    for (const auto& day : list) {
+    for (const auto& day : days) {
         result.append(day.toInt());
     }
 

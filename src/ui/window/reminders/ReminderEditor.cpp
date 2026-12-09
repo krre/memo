@@ -82,8 +82,8 @@ void ReminderEditor::accept() {
     reminder.description = m_descriptionEdit->toPlainText();
     reminder.mode = static_cast<Reminder::Mode>(m_modeComboBox->currentIndex());
     reminder.term = m_termDateEdit->date();
-    reminder.daysOfMonth = monthToList();
-    reminder.daysOfWeek = weekToList();
+    reminder.daysOfMonth = monthToDays();
+    reminder.daysOfWeek = weekToDays();
     reminder.enabled = m_enabledCheckBox->isChecked();
 
     if (m_id.isValid()) {
@@ -102,13 +102,13 @@ void ReminderEditor::load(Id id) {
     m_descriptionEdit->setPlainText(reminder.description);
     m_modeComboBox->setCurrentIndex(static_cast<int>(reminder.mode));
     m_termDateEdit->setDate(reminder.term);
-    listToMonth(reminder.daysOfMonth);
-    listToWeek(reminder.daysOfWeek);
+    daysToMonth(reminder.daysOfMonth);
+    daysToWeek(reminder.daysOfWeek);
     m_enabledCheckBox->setChecked(reminder.enabled);
 }
 
-QList<int> ReminderEditor::monthToList() const {
-    QList<int> result;
+Reminder::Days ReminderEditor::monthToDays() const {
+    Reminder::Days result;
     const auto days = m_daysOfMonthLineEdit->text().split(",");
 
     for (const QString& day : days) {
@@ -120,11 +120,11 @@ QList<int> ReminderEditor::monthToList() const {
     return result;
 }
 
-void ReminderEditor::listToMonth(const QList<int>& list) const {
+void ReminderEditor::daysToMonth(const Reminder::Days& days) const {
     QString result;
 
-    if (list.count()) {
-        for (const int day : list) {
+    if (days.count()) {
+        for (const int day : days) {
             result += QString::number(day) + ",";
         }
 
@@ -134,8 +134,8 @@ void ReminderEditor::listToMonth(const QList<int>& list) const {
     m_daysOfMonthLineEdit->setText(result);
 }
 
-QList<int> ReminderEditor::weekToList() const {
-    QList<int> result;
+Reminder::Days ReminderEditor::weekToDays() const {
+    Reminder::Days result;
 
     for (int i = 0; i < m_weekLayout->count(); i++) {
         if (static_cast<QCheckBox*>(m_weekLayout->itemAt(i)->widget())->isChecked()) {
@@ -146,8 +146,8 @@ QList<int> ReminderEditor::weekToList() const {
     return result;
 }
 
-void ReminderEditor::listToWeek(const QList<int> list) {
-    for (int day : list) {
+void ReminderEditor::daysToWeek(const Reminder::Days& days) {
+    for (int day : days) {
         static_cast<QCheckBox*>(m_weekLayout->itemAt(day)->widget())->setChecked(true);
     }
 }

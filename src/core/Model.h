@@ -32,13 +32,15 @@ struct Reminder {
         Repeat
     };
 
+    using Days = QList<int>;
+
     Id id;
     QString name;
     QString description;
     Mode mode;
     QDate term;
-    QList<int> daysOfMonth;
-    QList<int> daysOfWeek;
+    Days daysOfMonth;
+    Days daysOfWeek;
     bool enabled;
 
     static QString modeToString(Mode mode) {
