@@ -33,28 +33,28 @@ qt_add_library(common STATIC
     settings/FileSettings.h settings/FileSettings.cpp
     settings/Settings.cpp
     settings/Settings.h
-    ui/window/Birthdays.h ui/window/Birthdays.cpp
-    ui/editor/Editor.h ui/editor/Editor.cpp
+    ui/FindText.h ui/FindText.cpp
     ui/MainWindow.h ui/MainWindow.cpp
-    ui/editor/Navigation.h ui/editor/Navigation.cpp
     ui/RecentFilesMenu.h ui/RecentFilesMenu.cpp
     ui/TrayIcon.h ui/TrayIcon.cpp
     ui/dialog/BrowseLayout.cpp ui/dialog/BrowseLayout.h
     ui/dialog/FindAllNotes.h ui/dialog/FindAllNotes.cpp
     ui/dialog/Preferences.h ui/dialog/Preferences.cpp
     ui/dialog/StandardDialog.h ui/dialog/StandardDialog.cpp
+    ui/editor/Editor.h ui/editor/Editor.cpp
+    ui/editor/EditorToolBar.h ui/editor/EditorToolBar.cpp
+    ui/editor/Navigation.h ui/editor/Navigation.cpp
     ui/hotkey/GlobalHotkey.h ui/hotkey/GlobalHotkey.cpp
     ui/hotkey/NativeEventFilter.h
     ui/outliner/NoteProperties.h ui/outliner/NoteProperties.cpp
     ui/outliner/Outliner.h ui/outliner/Outliner.cpp
     ui/outliner/TreeItem.h ui/outliner/TreeItem.cpp
     ui/outliner/TreeModel.h ui/outliner/TreeModel.cpp
-    ui/editor/EditorToolBar.h ui/editor/EditorToolBar.cpp
-    ui/FindText.h ui/FindText.cpp
-    ui/window/tasks/Tasks.h ui/window/tasks/Tasks.cpp
+    ui/window/Birthdays.h ui/window/Birthdays.cpp
     ui/window/StandardWindow.h ui/window/StandardWindow.cpp
-    ui/window/reminders/Reminders.h ui/window/reminders/Reminders.cpp
     ui/window/reminders/ReminderEditor.h ui/window/reminders/ReminderEditor.cpp
+    ui/window/reminders/Reminders.h ui/window/reminders/Reminders.cpp
+    ui/window/tasks/Tasks.h ui/window/tasks/Tasks.cpp
 )
 
 # For visibility in IDE (e.g., Qt Creator)
