@@ -3,6 +3,8 @@
 #include "DatabaseException.h"
 #include <QFileInfo>
 #include <QJsonArray>
+#include <QSqlError>
+#include <QSqlQuery>
 
 constexpr auto BirthdayDateFormat = "yyyy-MM-dd";
 constexpr auto ReminderDateFormat = "yyyy-MM-dd";

@@ -17,7 +17,7 @@ endif()
 qt_add_library(common STATIC
     ${PLATFORM_SRC}
     core/Application.h core/Application.cpp
-    core/Exception.h core/Exception.cpp
+    core/Exception.h
     core/Exporter.h core/Exporter.cpp
     core/Id.h core/Id.cpp
     core/MessageHandler.h

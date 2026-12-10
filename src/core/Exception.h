@@ -3,19 +3,15 @@
 
 class Exception : public std::exception {
 public:
-    Exception() = default;
-    virtual QString error() const = 0;
-    const char* what() const noexcept override;
+    explicit Exception(const QString& message) : m_message(message) , m_utf8(message.toUtf8()) {}
+
+    QString error() const { return m_message; }
+
+    const char* what() const noexcept override {
+        return m_utf8.constData();
+    }
 
 private:
-    mutable std::string m_errorString;
-};
-
-class RuntimeError : public Exception {
-public:
-    RuntimeError(const QString& error);
-    QString error() const override;
-
-private:
-    QString m_error;
+    QString m_message;
+    QByteArray m_utf8;
 };

@@ -44,10 +44,10 @@ void Exporter::compressDir(const QString& dirPath) {
     QZipWriter zipWriter(dirPath + ".zip");
 
     switch (zipWriter.status()) {
-        case QZipWriter::FileWriteError: throw RuntimeError("Write file error");
-        case QZipWriter::FileOpenError: throw RuntimeError("Open file error");
-        case QZipWriter::FilePermissionsError: throw RuntimeError("Permissions file error");
-        case QZipWriter::FileError: throw RuntimeError("File error");
+        case QZipWriter::FileWriteError: throw Exception("Write file error");
+        case QZipWriter::FileOpenError: throw Exception("Open file error");
+        case QZipWriter::FilePermissionsError: throw Exception("Permissions file error");
+        case QZipWriter::FileError: throw Exception("File error");
         case QZipWriter::NoError: break;
     }
 

@@ -1,17 +1,11 @@
 #include "DatabaseException.h"
+#include <QSqlError>
+#include <QSqlQuery>
 
-DatabaseError::DatabaseError(const QSqlError& error) : m_error(error) {
-
+DatabaseError::DatabaseError(const QSqlError& error)
+    : Exception(QString("Database error: %1. %2").arg(error.databaseText(), error.driverText())) {
 }
 
-QString DatabaseError::error() const {
-    return QString("Database error: %1. %2").arg(m_error.databaseText(), m_error.driverText());
-}
-
-SqlQueryError::SqlQueryError(const QSqlQuery& query) {
-    m_error = QString("SQL query error: %1. %2. %3").arg(query.lastError().databaseText(), query.lastError().driverText(), query.lastQuery());
-}
-
-QString SqlQueryError::error() const {
-    return m_error;
+SqlQueryError::SqlQueryError(const QSqlQuery& query)
+    : Exception(QString("SQL query error: %1. %2. %3").arg(query.lastError().databaseText(), query.lastError().driverText(), query.lastQuery())) {
 }
