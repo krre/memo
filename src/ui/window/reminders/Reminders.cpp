@@ -72,6 +72,11 @@ QTableWidget* Reminders::createTable() {
     connect(m_table, &QTableWidget::currentCellChanged, this, &Reminders::updateButtonsState);
     connect(m_table, &QTableWidget::doubleClicked, this, &Reminders::edit);
 
+    connect(m_table->selectionModel(), &QItemSelectionModel::selectionChanged, this, [this] {
+        if (m_table->selectionModel()->selectedRows().isEmpty())
+            m_table->setCurrentItem(nullptr);
+    });
+
     return m_table;
 }
 
