@@ -2,7 +2,6 @@
 #include "StandardWindow.h"
 #include <QStyledItemDelegate>
 
-class QTableWidget;
 class QTableWidgetItem;
 class QPushButton;
 class QVBoxLayout;
@@ -10,6 +9,7 @@ class QCheckBox;
 
 class Database;
 class Birthday;
+class TableWidget;
 
 class DateDelegate : public QStyledItemDelegate {
 public:
@@ -51,12 +51,12 @@ private:
     void addRow(const Birthday& birthday);
     int age(const QDate& birthday);
 
-    QTableWidget* createTable();
+    TableWidget* createTable();
     QVBoxLayout* createButtons();
 
     Database* m_database = nullptr;
 
-    QTableWidget* m_table = nullptr;
+    TableWidget* m_table = nullptr;
     QPushButton* m_editButton = nullptr;
     QPushButton* m_deleteButton = nullptr;
 

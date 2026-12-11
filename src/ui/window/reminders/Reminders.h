@@ -1,12 +1,12 @@
 #pragma once
 #include "../StandardWindow.h"
 
-class QTableWidget;
 class QPushButton;
 class QVBoxLayout;
 
 class Database;
 class Reminder;
+class TableWidget;
 
 class Reminders : public StandardWindow {
     Q_OBJECT
@@ -33,7 +33,7 @@ private:
         Enabled,
     };
 
-    QTableWidget* createTable();
+    TableWidget* createTable();
     QVBoxLayout* createButtons();
 
     void load();
@@ -41,7 +41,7 @@ private:
 
     Database* m_database = nullptr;
 
-    QTableWidget* m_table = nullptr;
+    TableWidget* m_table = nullptr;
     QPushButton* m_editButton = nullptr;
     QPushButton* m_deleteButton = nullptr;
 };

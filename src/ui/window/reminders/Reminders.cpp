@@ -1,9 +1,9 @@
 #include "Reminders.h"
 #include "ReminderEditor.h"
 #include "database/Database.h"
+#include "ui/widget/TableWidget.h"
 #include "core/Application.h"
 #include <QPushButton>
-#include <QTableWidget>
 #include <QHeaderView>
 #include <QMessageBox>
 #include <QVBoxLayout>
@@ -60,24 +60,14 @@ void Reminders::updateButtonsState() {
     m_deleteButton->setEnabled(isRowSelected);
 }
 
-QTableWidget* Reminders::createTable() {
+TableWidget* Reminders::createTable() {
     QStringList labels = { "Id", tr("Name"), tr("Mode"), tr("Term"), tr("Days left"), tr("Enabled") };
-    m_table = new QTableWidget(0, labels.count());
-    m_table->setHorizontalHeaderLabels(labels);
-    m_table->setSelectionBehavior(QAbstractItemView::SelectRows);
-    m_table->setEditTriggers(QAbstractItemView::NoEditTriggers);
+    m_table = new TableWidget(labels);
     m_table->setColumnHidden(int(Column::Id), true);
-
     m_table->horizontalHeader()->setSectionResizeMode(int(Column::Name), QHeaderView::ResizeMode::Stretch);
-    m_table->horizontalHeader()->setHighlightSections(false);
 
     connect(m_table, &QTableWidget::currentCellChanged, this, &Reminders::updateButtonsState);
     connect(m_table, &QTableWidget::doubleClicked, this, &Reminders::edit);
-
-    connect(m_table->selectionModel(), &QItemSelectionModel::selectionChanged, this, [this] {
-        if (m_table->selectionModel()->selectedRows().isEmpty())
-            m_table->setCurrentItem(nullptr);
-    });
 
     return m_table;
 }

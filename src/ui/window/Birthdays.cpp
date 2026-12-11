@@ -1,9 +1,9 @@
 #include "Birthdays.h"
 #include "database/Database.h"
+#include "ui/widget/TableWidget.h"
 #include "core/Application.h"
 #include <QCheckBox>
 #include <QPushButton>
-#include <QTableWidget>
 #include <QHeaderView>
 #include <QMessageBox>
 #include <QHBoxLayout>
@@ -157,11 +157,10 @@ int Birthdays::age(const QDate& birthday) {
     return result;
 }
 
-QTableWidget* Birthdays::createTable() {
+TableWidget* Birthdays::createTable() {
     QStringList labels = { "Id", tr("Date"), tr("Name"), tr("Age") };
 
-    m_table = new QTableWidget(0, labels.count());
-    m_table->setHorizontalHeaderLabels(labels);
+    m_table = new TableWidget(labels);
     m_table->setSelectionBehavior(QAbstractItemView::SelectItems);
     m_table->setEditTriggers(QAbstractItemView::DoubleClicked | QAbstractItemView::EditKeyPressed);
     m_table->horizontalHeader()->setSectionResizeMode(int(Column::Name), QHeaderView::ResizeMode::Stretch);

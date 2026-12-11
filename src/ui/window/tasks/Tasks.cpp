@@ -1,6 +1,6 @@
 #include "Tasks.h"
+#include "ui/widget/TableWidget.h"
 #include <QPushButton>
-#include <QTableWidget>
 #include <QHeaderView>
 #include <QVBoxLayout>
 
@@ -34,11 +34,9 @@ void Tasks::openTags() {
 
 }
 
-QTableWidget* Tasks::createTable() {
+TableWidget* Tasks::createTable() {
     QStringList labels = { "Id", tr("Date"), tr("Initiator"), tr("Name") };
-    m_table = new QTableWidget(0, labels.count());
-    m_table->setHorizontalHeaderLabels(labels);
-    m_table->setSelectionBehavior(QAbstractItemView::SelectRows);
+    m_table = new TableWidget(labels);
     m_table->horizontalHeader()->setSectionResizeMode(int(Column::Name), QHeaderView::ResizeMode::Stretch);
     m_table->setColumnHidden(int(Column::Id), true);
 
