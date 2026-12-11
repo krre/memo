@@ -29,6 +29,7 @@ private:
         Name,
         Mode,
         Term,
+        DaysLeft,
         Enabled,
     };
 

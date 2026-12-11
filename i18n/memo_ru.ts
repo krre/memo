@@ -634,6 +634,11 @@ Copyright © %7, Владимир Зарыпов</translation>
         <translation>Срок</translation>
     </message>
     <message>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="64"/>
+        <source>Days left</source>
+        <translation>Осталось дней</translation>
+    </message>
+    <message>
         <location filename="../src/ui/window/reminders/Reminders.cpp" line="79"/>
         <source>Add...</source>
         <translation>Добавить...</translation>
@@ -649,12 +654,12 @@ Copyright © %7, Владимир Зарыпов</translation>
         <translation>Удалить...</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="123"/>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="129"/>
         <source>Yes</source>
         <translation>Да</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="123"/>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="129"/>
         <source>No</source>
         <translation>Нет</translation>
     </message>

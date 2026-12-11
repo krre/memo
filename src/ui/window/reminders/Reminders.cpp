@@ -61,7 +61,7 @@ void Reminders::updateButtonsState() {
 }
 
 QTableWidget* Reminders::createTable() {
-    QStringList labels = { "Id", tr("Name"), tr("Mode"), tr("Term"), tr("Enabled") };
+    QStringList labels = { "Id", tr("Name"), tr("Mode"), tr("Term"), tr("Days left"), tr("Enabled") };
     m_table = new QTableWidget(0, labels.count());
     m_table->setHorizontalHeaderLabels(labels);
     m_table->setSelectionBehavior(QAbstractItemView::SelectRows);
@@ -122,6 +122,9 @@ void Reminders::addRow(const Reminder& reminder) {
 
     auto termItem = new QTableWidgetItem(reminder.mode == Reminder::Mode::Once ? reminder.term.toString("dd.MM.yyyy") : "");
     m_table->setItem(lastRowIndex, int(Column::Term), termItem);
+
+    auto daysLeftItem = new QTableWidgetItem(reminder.mode == Reminder::Mode::Once ? QString::number(QDate::currentDate().daysTo(reminder.term)) : "");
+    m_table->setItem(lastRowIndex, int(Column::DaysLeft), daysLeftItem);
 
     auto enabledItem = new QTableWidgetItem(reminder.enabled ? tr("Yes") : tr("No"));
     m_table->setItem(lastRowIndex, int(Column::Enabled), enabledItem);
