@@ -28,6 +28,7 @@ private:
         Id,
         Name,
         Mode,
+        Term,
         Enabled,
     };
 

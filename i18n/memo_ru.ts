@@ -288,12 +288,12 @@
         <translation>Дни рождения...</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="219"/>
+        <location filename="../src/ui/MainWindow.cpp" line="220"/>
         <source>Tasks...</source>
         <translation>Задачи...</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="220"/>
+        <location filename="../src/ui/MainWindow.cpp" line="217"/>
         <source>Reminders...</source>
         <translation>Напоминания...</translation>
     </message>
@@ -535,12 +535,12 @@ Copyright © %7, Владимир Зарыпов</translation>
         <translation>На этой системе отсутствует системный трей</translation>
     </message>
     <message>
-        <location filename="../src/core/Model.h" line="46"/>
+        <location filename="../src/core/Model.h" line="48"/>
         <source>Once</source>
         <translation>Один раз</translation>
     </message>
     <message>
-        <location filename="../src/core/Model.h" line="47"/>
+        <location filename="../src/core/Model.h" line="49"/>
         <source>Repeat</source>
         <translation>Повторять</translation>
     </message>
@@ -627,6 +627,11 @@ Copyright © %7, Владимир Зарыпов</translation>
         <location filename="../src/ui/window/reminders/Reminders.cpp" line="64"/>
         <source>Enabled</source>
         <translation>Включено</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="64"/>
+        <source>Term</source>
+        <translation>Срок</translation>
     </message>
     <message>
         <location filename="../src/ui/window/reminders/Reminders.cpp" line="79"/>
