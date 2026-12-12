@@ -61,9 +61,8 @@ void Reminders::updateButtonsState() {
 }
 
 TableWidget* Reminders::createTable() {
-    QStringList labels = { "Id", tr("Name"), tr("Mode"), tr("Term"), tr("Days left"), tr("Enabled") };
+    QStringList labels = { tr("ID"), tr("Name"), tr("Mode"), tr("Term"), tr("Days left"), tr("Enabled") };
     m_table = new TableWidget(labels);
-    m_table->setColumnHidden(int(Column::Id), true);
     m_table->horizontalHeader()->setSectionResizeMode(int(Column::Name), QHeaderView::ResizeMode::Stretch);
 
     connect(m_table, &QTableWidget::currentCellChanged, this, &Reminders::updateButtonsState);

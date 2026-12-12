@@ -29,22 +29,22 @@
         <translation>Возраст</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/Birthdays.cpp" line="180"/>
+        <location filename="../src/ui/window/Birthdays.cpp" line="179"/>
         <source>Add</source>
         <translation>Добавить</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/Birthdays.cpp" line="183"/>
+        <location filename="../src/ui/window/Birthdays.cpp" line="182"/>
         <source>Edit</source>
         <translation>Изменить</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/Birthdays.cpp" line="187"/>
+        <location filename="../src/ui/window/Birthdays.cpp" line="186"/>
         <source>Delete...</source>
         <translation>Удалить...</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/Birthdays.cpp" line="191"/>
+        <location filename="../src/ui/window/Birthdays.cpp" line="190"/>
         <source>Today</source>
         <translation>Сегодня</translation>
     </message>
@@ -639,27 +639,32 @@ Copyright © %7, Владимир Зарыпов</translation>
         <translation>Осталось дней</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="79"/>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="64"/>
+        <source>ID</source>
+        <translation>ИД</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="75"/>
         <source>Add...</source>
         <translation>Добавить...</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="82"/>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="78"/>
         <source>Edit...</source>
         <translation>Изменить...</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="86"/>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="82"/>
         <source>Delete...</source>
         <translation>Удалить...</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="129"/>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="125"/>
         <source>Yes</source>
         <translation>Да</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="129"/>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="125"/>
         <source>No</source>
         <translation>Нет</translation>
     </message>
@@ -687,17 +692,17 @@ Copyright © %7, Владимир Зарыпов</translation>
         <translation>Название</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/Tasks.cpp" line="49"/>
+        <location filename="../src/ui/window/tasks/Tasks.cpp" line="47"/>
         <source>Add...</source>
         <translation>Добавить...</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/Tasks.cpp" line="52"/>
+        <location filename="../src/ui/window/tasks/Tasks.cpp" line="50"/>
         <source>Edit...</source>
         <translation>Изменить...</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/Tasks.cpp" line="56"/>
+        <location filename="../src/ui/window/tasks/Tasks.cpp" line="54"/>
         <source>Delete...</source>
         <translation>Удалить...</translation>
     </message>
