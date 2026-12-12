@@ -8,6 +8,51 @@
 #include <QMessageBox>
 #include <QVBoxLayout>
 
+class IdTableWidgetItem : public QTableWidgetItem {
+public:
+    explicit IdTableWidgetItem(const Reminder& reminder) {
+        int id = reminder.id.value();
+        setText(QString::number(id));
+        setData(Qt::UserRole, id);
+    }
+
+    bool operator<(const QTableWidgetItem& other) const override {
+        return data(Qt::UserRole).toInt() < other.data(Qt::UserRole).toInt();
+    }
+};
+
+class TermTableWidgetItem : public QTableWidgetItem {
+public:
+    explicit TermTableWidgetItem(const Reminder& reminder) {
+        if (reminder.mode == Reminder::Mode::Once && reminder.term.isValid()) {
+            setText(reminder.term.toString("dd.MM.yyyy"));
+            setData(Qt::UserRole, reminder.term);
+        }
+    }
+
+    bool operator<(const QTableWidgetItem& other) const override {
+        return data(Qt::UserRole).toDate() < other.data(Qt::UserRole).toDate();
+    }
+};
+
+class DaysLeftTableWidgetItem : public QTableWidgetItem {
+public:
+    explicit DaysLeftTableWidgetItem(const Reminder& reminder) {
+        if (reminder.mode == Reminder::Mode::Once && reminder.term.isValid()) {
+            int leftDays = QDate::currentDate().daysTo(reminder.term);
+            setText(QString::number(leftDays));
+            setData(Qt::UserRole, leftDays);
+        }
+    }
+
+    bool operator<(const QTableWidgetItem& other) const override {
+        if (!data(Qt::UserRole).isValid()) return true;
+        if (!other.data(Qt::UserRole).isValid()) return false;
+        return data(Qt::UserRole).toInt() < other.data(Qt::UserRole).toInt();
+    }
+};
+
+
 Reminders::Reminders(Database* database, Settings* settings) : StandardWindow(settings), m_database(database) {
     setWindowTitle(tr("Reminders"));
 
@@ -94,12 +139,16 @@ QVBoxLayout* Reminders::createButtons() {
 
 void Reminders::load() {
     m_table->setRowCount(0);
+    m_table->setSortingEnabled(false);
+
     const auto reminders = m_database->reminders();
 
     for (const auto& reminder : reminders) {
         addRow(reminder);
     }
 
+    m_table->setSortingEnabled(true);
+    m_table->sortByColumn(int(Column::Id), Qt::AscendingOrder);
     m_table->selectRow(0);
 }
 
@@ -107,21 +156,10 @@ void Reminders::addRow(const Reminder& reminder) {
     m_table->insertRow(m_table->rowCount());
     const int lastRowIndex = m_table->rowCount() - 1;
 
-    auto idItem = new QTableWidgetItem(reminder.id.toString());
-    m_table->setItem(lastRowIndex, int(Column::Id), idItem);
-
-    auto nameItem = new QTableWidgetItem(reminder.name);
-    m_table->setItem(lastRowIndex, int(Column::Name), nameItem);
-
-    auto modeItem = new QTableWidgetItem(Reminder::modeToString(reminder.mode));
-    m_table->setItem(lastRowIndex, int(Column::Mode), modeItem);
-
-    auto termItem = new QTableWidgetItem(reminder.mode == Reminder::Mode::Once ? reminder.term.toString("dd.MM.yyyy") : "");
-    m_table->setItem(lastRowIndex, int(Column::Term), termItem);
-
-    auto daysLeftItem = new QTableWidgetItem(reminder.mode == Reminder::Mode::Once ? QString::number(QDate::currentDate().daysTo(reminder.term)) : "");
-    m_table->setItem(lastRowIndex, int(Column::DaysLeft), daysLeftItem);
-
-    auto enabledItem = new QTableWidgetItem(reminder.enabled ? tr("Yes") : tr("No"));
-    m_table->setItem(lastRowIndex, int(Column::Enabled), enabledItem);
+    m_table->setItem(lastRowIndex, int(Column::Id), new IdTableWidgetItem(reminder));
+    m_table->setItem(lastRowIndex, int(Column::Name), new QTableWidgetItem(reminder.name));
+    m_table->setItem(lastRowIndex, int(Column::Mode), new QTableWidgetItem(Reminder::modeToString(reminder.mode)));
+    m_table->setItem(lastRowIndex, int(Column::Term), new TermTableWidgetItem(reminder));
+    m_table->setItem(lastRowIndex, int(Column::DaysLeft), new DaysLeftTableWidgetItem(reminder));
+    m_table->setItem(lastRowIndex, int(Column::Enabled), new QTableWidgetItem(reminder.enabled ? tr("Yes") : tr("No")));
 }

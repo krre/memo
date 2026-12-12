@@ -217,7 +217,7 @@ Reminder Database::reminder(Id id) const {
 const QList<Reminder> Database::reminders() const {
     QList<Reminder> result;
 
-    QSqlQuery query = exec(QString("SELECT * FROM reminders ORDER BY id ASC"));
+    QSqlQuery query = exec(QString("SELECT * FROM reminders"));
 
     while (query.next()) {
         result.append(queryToReminder(query));
