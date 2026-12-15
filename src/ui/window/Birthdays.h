@@ -13,8 +13,6 @@ class TableWidget;
 
 class DateDelegate : public QStyledItemDelegate {
 public:
-    static constexpr auto DateFormat = "dd.MM.yyyy";
-
     DateDelegate(QObject* parent = nullptr);
 
     QWidget* createEditor(QWidget* parent, const QStyleOptionViewItem& option, const QModelIndex& index) const override;

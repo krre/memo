@@ -21,6 +21,8 @@ struct FindNote {
 };
 
 struct Birthday {
+    static constexpr auto DateFormat = "dd.MM.yyyy";
+
     Id id;
     QDate date;
     QString name;

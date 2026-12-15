@@ -16,12 +16,12 @@ DateDelegate::DateDelegate(QObject* parent) : QStyledItemDelegate(parent) {
 QWidget* DateDelegate::createEditor(QWidget* parent, const QStyleOptionViewItem& option, const QModelIndex& index) const {
     auto editor = new QDateEdit(parent);
     editor->setCalendarPopup(true);
-    editor->setDisplayFormat(DateFormat);
+    editor->setDisplayFormat(Birthday::DateFormat);
     return editor;
 }
 
 void DateDelegate::setEditorData(QWidget* editor, const QModelIndex& index) const {
-    QDate value = QDate::fromString(index.model()->data(index, Qt::EditRole).toString(), DateFormat);
+    QDate value = QDate::fromString(index.model()->data(index, Qt::EditRole).toString(), Birthday::DateFormat);
 
     if (!value.isValid()) {
         value = QDate::currentDate();
@@ -32,7 +32,7 @@ void DateDelegate::setEditorData(QWidget* editor, const QModelIndex& index) cons
 
 void DateDelegate::setModelData(QWidget* editor, QAbstractItemModel* model, const QModelIndex& index) const {
     auto dateEdit = static_cast<QDateEdit*>(editor);
-    model->setData(index, dateEdit->date().toString(DateFormat), Qt::EditRole);
+    model->setData(index, dateEdit->date().toString(Birthday::DateFormat), Qt::EditRole);
 }
 
 void DateDelegate::updateEditorGeometry(QWidget* editor, const QStyleOptionViewItem& option, const QModelIndex& index) const {
@@ -99,7 +99,7 @@ void Birthdays::onCellChanged(int row, int column) {
 
     Birthday birthday;
     birthday.id = m_table->item(row, int(Column::Id))->text().toInt();
-    birthday.date = QDate::fromString(m_table->item(row, int(Column::Date))->text(), DateDelegate::DateFormat);
+    birthday.date = QDate::fromString(m_table->item(row, int(Column::Date))->text(), Birthday::DateFormat);
     birthday.name = m_table->item(row, int(Column::Name))->text();
 
     m_database->updateBirthday(birthday);
@@ -127,7 +127,7 @@ void Birthdays::addRow(const Birthday& birthday) {
     auto idItem = new QTableWidgetItem(birthday.id.toString());
     m_table->setItem(lastRowIndex, int(Column::Id), idItem);
 
-    auto dateItem = new QTableWidgetItem(birthday.date.toString(DateDelegate::DateFormat));
+    auto dateItem = new QTableWidgetItem(birthday.date.toString(Birthday::DateFormat));
     m_table->setItem(lastRowIndex, int(Column::Date), dateItem);
 
     auto nameItem = new QTableWidgetItem(birthday.name);
