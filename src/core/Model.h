@@ -2,6 +2,7 @@
 #include "Id.h"
 #include <QString>
 #include <QDate>
+#include <QJsonArray>
 
 struct Note {
     Id id;
@@ -53,5 +54,26 @@ struct Reminder {
         }
 
         return {};
+    }
+
+    static QString daysToJson(const Days& days) {
+        QJsonArray result;
+
+        for (const int day : days) {
+            result.append(day);
+        }
+
+        return QJsonDocument(result).toJson(QJsonDocument::Compact);
+    }
+
+    static Days jsonToDays(const QString& json) {
+        Days result;
+        const QJsonArray days = QJsonDocument::fromJson(json.toUtf8()).array();
+
+        for (const auto& day : days) {
+            result.append(day.toInt());
+        }
+
+        return result;
     }
 };

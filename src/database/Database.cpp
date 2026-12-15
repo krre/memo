@@ -180,8 +180,8 @@ Id Database::insertReminder(const Reminder& reminder) const {
         { "description", reminder.description },
         { "mode", int(reminder.mode) },
         { "term", reminder.term.toString(ReminderDateFormat) },
-        { "dom", daysToJson(reminder.daysOfMonth) },
-        { "dow", daysToJson(reminder.daysOfWeek) },
+        { "dom", Reminder::daysToJson(reminder.daysOfMonth) },
+        { "dow", Reminder::daysToJson(reminder.daysOfWeek) },
         { "enabled", reminder.enabled }
     };
 
@@ -196,8 +196,8 @@ void Database::updateReminder(const Reminder& reminder) const {
         { "description", reminder.description },
         { "mode", int(reminder.mode) },
         { "term", reminder.term.toString(ReminderDateFormat) },
-        { "dom", daysToJson(reminder.daysOfMonth) },
-        { "dow", daysToJson(reminder.daysOfWeek) },
+        { "dom", Reminder::daysToJson(reminder.daysOfMonth) },
+        { "dow", Reminder::daysToJson(reminder.daysOfWeek) },
         { "enabled", reminder.enabled }
     };
 
@@ -318,8 +318,8 @@ Reminder Database::queryToReminder(const QSqlQuery& query) const {
     result.description = query.value("description").toString();
     result.mode = static_cast<Reminder::Mode>(query.value("mode").toInt());
     result.term = QDate::fromString(query.value("term").toString(), ReminderDateFormat);
-    result.daysOfMonth = jsonToDays(query.value("dom").toString());
-    result.daysOfWeek = jsonToDays(query.value("dow").toString());
+    result.daysOfMonth = Reminder::jsonToDays(query.value("dom").toString());
+    result.daysOfWeek = Reminder::jsonToDays(query.value("dow").toString());
     result.enabled = query.value("enabled").toBool();
 
     return result;
@@ -347,26 +347,5 @@ QString Database::parentPath(Id id) const {
     }
 
     result.chop(3);
-    return result;
-}
-
-QString Database::daysToJson(const Reminder::Days& days) const {
-    QJsonArray result;
-
-    for (const int day : days) {
-        result.append(day);
-    }
-
-    return QJsonDocument(result).toJson(QJsonDocument::Compact);
-}
-
-Reminder::Days Database::jsonToDays(const QString& json) const {
-    Reminder::Days result;
-    const QJsonArray days = QJsonDocument::fromJson(json.toUtf8()).array();
-
-    for (const auto& day : days) {
-        result.append(day.toInt());
-    }
-
     return result;
 }

@@ -49,8 +49,5 @@ private:
 
     QString parentPath(Id id) const;
 
-    QString daysToJson(const Reminder::Days& days) const;
-    Reminder::Days jsonToDays(const QString& json) const;
-
     QSqlDatabase m_db;
 };
