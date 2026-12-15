@@ -25,7 +25,7 @@ class TermTableWidgetItem : public QTableWidgetItem {
 public:
     explicit TermTableWidgetItem(const Reminder& reminder) {
         if (reminder.mode == Reminder::Mode::Once && reminder.term.isValid()) {
-            setText(reminder.term.toString("dd.MM.yyyy"));
+            setText(reminder.term.toString(Reminder::TermFormat));
             setData(Qt::UserRole, reminder.term);
         }
     }

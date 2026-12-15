@@ -33,6 +33,7 @@ struct Reminder {
     };
 
     using Days = QList<int>;
+    static constexpr auto TermFormat = "dd.MM.yyyy";
 
     Id id;
     QString name;
