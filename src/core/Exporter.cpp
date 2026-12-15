@@ -21,6 +21,7 @@ void Exporter::exportAll(const QString& filePath, Outliner* outliner, Database* 
 
     int count = outliner->exportNote(0, dirPath + "/notes");
     exportBirthdays(dirPath, database);
+    exportReminders(dirPath, database);
     compressDir(dirPath);
 
     QMessageBox::information(parent, Application::Name, tr("Export Finished. Count of notes: %1").arg(count));
@@ -37,6 +38,27 @@ void Exporter::exportBirthdays(const QString& dirPath, Database* database) {
 
     for (const auto& birthday : birthdays) {
         stream << birthday.date.toString(Birthday::DateFormat) << " " << birthday.name << "\n";
+    }
+}
+
+void Exporter::exportReminders(const QString& dirPath, Database* database) {
+    QString filename = dirPath + "/reminders.txt";
+    QFile file(filename);
+
+    if (!file.open(QIODevice::ReadWrite)) return;
+
+    QTextStream stream(&file);
+    stream.setPadChar(' ');
+    const auto reminders = database->reminders();
+
+    for (const auto& reminder : reminders) {
+        stream << reminder.name << " | "
+               << Reminder::modeToString(reminder.mode) << " | "
+               << reminder.term.toString(Reminder::TermFormat) << " | "
+               << Reminder::daysToJson(reminder.daysOfMonth) << " | "
+               << Reminder::daysToJson(reminder.daysOfWeek) << " | "
+               << (reminder.enabled ? "true" : "false") << " | "
+               << "\n";
     }
 }
 
