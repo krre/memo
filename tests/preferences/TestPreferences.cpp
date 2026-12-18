@@ -1,6 +1,6 @@
 #include "TestSettings.h"
 #include <ui/dialog/Preferences.h>
-#include <ui/dialog/BrowseLayout.h>
+#include <ui/widget/BrowseLayout.h>
 #include <QTest>
 #include <QComboBox>
 #include <QLineEdit>

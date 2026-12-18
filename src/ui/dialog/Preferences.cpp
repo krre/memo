@@ -1,5 +1,5 @@
 #include "Preferences.h"
-#include "BrowseLayout.h"
+#include "ui/widget/BrowseLayout.h"
 #include "settings/Settings.h"
 #include "core/Application.h"
 #include <QGroupBox>

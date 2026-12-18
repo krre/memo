@@ -37,7 +37,7 @@ qt_add_library(common STATIC
     ui/MainWindow.h ui/MainWindow.cpp
     ui/RecentFilesMenu.h ui/RecentFilesMenu.cpp
     ui/TrayIcon.h ui/TrayIcon.cpp
-    ui/dialog/BrowseLayout.cpp ui/dialog/BrowseLayout.h
+    ui/widget/BrowseLayout.cpp ui/widget/BrowseLayout.h
     ui/dialog/FindAllNotes.h ui/dialog/FindAllNotes.cpp
     ui/dialog/Preferences.h ui/dialog/Preferences.cpp
     ui/dialog/StandardDialog.h ui/dialog/StandardDialog.cpp
