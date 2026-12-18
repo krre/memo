@@ -1,17 +1,17 @@
 #include "TestSettings.h"
 
 void TestSettings::setValue(const QString &key, const QVariant &value) {
-    settings[key] = value;
+    m_settings[key] = value;
 }
 
 QVariant TestSettings::value(const QString &key, const QVariant &defaultValue) const {
-    return settings.contains(key) ? settings[key] : defaultValue;
+    return m_settings.contains(key) ? m_settings[key] : defaultValue;
 }
 
 void TestSettings::setList(const QString &key, const QVariantList &list) {
-    settings[key] = list;
+    m_settings[key] = list;
 }
 
 QVariantList TestSettings::list(const QString &key) const {
-    return settings[key].toList();
+    return m_settings[key].toList();
 }

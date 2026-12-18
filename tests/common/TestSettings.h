@@ -10,5 +10,5 @@ protected:
     QVariantList list(const QString& key) const override;
 
 private:
-    QHash<QString, QVariant> settings;
+    QHash<QString, QVariant> m_settings;
 };
