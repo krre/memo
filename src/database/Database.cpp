@@ -1,5 +1,5 @@
 #include "Database.h"
-#include "Migrater.h"
+#include "Migrator.h"
 #include "DatabaseException.h"
 #include <QFileInfo>
 #include <QJsonArray>
@@ -35,7 +35,7 @@ void Database::open(const QString& filepath) {
         throw DatabaseError(m_db.lastError());
     }
 
-    Migrater migrater(this);
+    Migrator migrater(this);
     migrater.run();
 }
 

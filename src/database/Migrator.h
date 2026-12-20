@@ -3,9 +3,9 @@
 
 class Database;
 
-class Migrater {
+class Migrator {
 public:
-    Migrater(Database* db);
+    Migrator(Database* db);
     void run() const;
 
 private:

@@ -25,7 +25,7 @@ qt_add_library(common STATIC
     core/SafeString.h core/SafeString.cpp
     database/Database.h database/Database.cpp
     database/DatabaseException.h database/DatabaseException.cpp
-    database/Migrater.h database/Migrater.cpp
+    database/Migrator.h database/Migrator.cpp
     server/HttpServerManager.h server/HttpServerManager.cpp
     server/handler/Handler.h server/handler/Handler.cpp
     server/handler/NameHandler.h server/handler/NameHandler.cpp
