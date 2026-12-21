@@ -257,17 +257,17 @@ const QSet<Id> Database::remindersToday() const {
     return result;
 }
 
-void Database::updateMetaValue(const QString& name, const QVariant& value) const {
-    exec(QString("UPDATE meta SET %1 = :value").arg(name), { { "value", value } });
+void Database::updateMetaValue(Meta::Field field, const QVariant& value) const {
+    exec(QString("UPDATE meta SET %1 = :value").arg(Meta::fieldName(field)), { { "value", value } });
 }
 
-QVariant Database::metaValue(const QString& name) const {
+QVariant Database::metaValue(Meta::Field field) const {
     if (!m_db.tables().contains("meta")) {
-        return QVariant();
+        return {};
     }
 
-    QSqlQuery query = exec(QString("SELECT %1 FROM meta").arg(name));
-    return query.first() ? query.value(name) : QVariant();
+    QSqlQuery query = exec(QString("SELECT %1 FROM meta").arg(Meta::fieldName(field)));
+    return query.first() ? query.value(Meta::fieldName(field)) : QVariant();
 }
 
 QList<FindNote> Database::find(const QString& text) const {

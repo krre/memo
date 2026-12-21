@@ -14,7 +14,7 @@ Migrator::Migrator(Database* db) : m_db(db) {
 }
 
 void Migrator::run() const {
-    const int dbVersion = m_db->metaValue("version").toInt();
+    const int dbVersion = m_db->metaValue(Meta::Field::Version).toInt();
     const int latestVersion = m_migrations.last().version;
 
     if (dbVersion >= latestVersion) return;
@@ -35,7 +35,7 @@ void Migrator::run() const {
 }
 
 void Migrator::setVersion(int version) const {
-    m_db->updateMetaValue("version", version);
+    m_db->updateMetaValue(Meta::Field::Version, version);
 }
 
 void Migrator::migration20190216() const {

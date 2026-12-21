@@ -4,6 +4,23 @@
 #include <QDate>
 #include <QJsonArray>
 
+struct Meta {
+    enum class Field {
+        Version,
+        SelectedId
+    };
+
+    static QString fieldName(Field field) {
+        switch (field) {
+            case Field::Version: return "version";
+            case Field::SelectedId: return "selected_id";
+        }
+
+        Q_UNREACHABLE();
+        return {};
+    }
+};
+
 struct Note {
     enum class Field {
         ParentId,

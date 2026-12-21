@@ -36,8 +36,8 @@ public:
     const QList<Reminder> reminders() const;
     const QSet<Id> remindersToday() const;
 
-    void updateMetaValue(const QString& name, const QVariant& value) const;
-    QVariant metaValue(const QString& name) const;
+    void updateMetaValue(Meta::Field field, const QVariant& value) const;
+    QVariant metaValue(Meta::Field field) const;
 
     QList<FindNote> find(const QString& text) const;
 

@@ -46,7 +46,7 @@ void Outliner::build() {
         m_model->item(index)->setId(note.id);
     }
 
-    int selectedId = m_database->metaValue("selected_id").toInt();
+    int selectedId = m_database->metaValue(Meta::Field::SelectedId).toInt();
 
     if (selectedId == 0) {
         setCurrentIndex(QModelIndex());
@@ -293,7 +293,7 @@ void Outliner::currentChanged(const QModelIndex& current, const QModelIndex& pre
 
     try {
         Id id = m_model->item(current)->id();
-        m_database->updateMetaValue("selected_id", id.toVariant());
+        m_database->updateMetaValue(Meta::Field::SelectedId, id.toVariant());
         emit noteChanged(id);
     } catch (const SqlQueryError& e) {
         qCritical() << "Error update selected_id: " << e.error();
