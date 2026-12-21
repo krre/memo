@@ -35,8 +35,8 @@ void Database::open(const QString& filepath) {
         throw DatabaseError(m_db.lastError());
     }
 
-    Migrator migrater(this);
-    migrater.run();
+    Migrator migrator(this);
+    migrator.run();
 }
 
 void Database::close() {
