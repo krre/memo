@@ -5,6 +5,16 @@
 #include <QJsonArray>
 
 struct Note {
+    enum class Field {
+        ParentId,
+        Line,
+        Pos,
+        Depth,
+        Title,
+        Note,
+        Markdown
+    };
+
     Id id;
     Id parentId;
     int pos;
@@ -14,6 +24,21 @@ struct Note {
     QString createdAt;
     QString updatedAt;
     bool markdown;
+
+    static QString fieldName(Field field) {
+        switch (field) {
+            case Field::ParentId: return "parent_id";
+            case Field::Line: return "line";
+            case Field::Pos: return "pos";
+            case Field::Depth: return "depth";
+            case Field::Title: return "title";
+            case Field::Note: return "note";
+            case Field::Markdown: return "markdown";
+        }
+
+        Q_UNREACHABLE();
+        return {};
+    }
 };
 
 struct FindNote {

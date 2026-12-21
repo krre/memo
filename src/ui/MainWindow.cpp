@@ -276,13 +276,13 @@ void MainWindow::openNote(Id id) {
     m_outliner->setCurrentId(id);
     m_findText->reset();
 
-    QString note = m_database->noteValue(id, "note").toString();
+    QString note = m_database->noteValue(id, Note::Field::Note).toString();
     m_editor->setNote(id, note);
 
-    bool markdown = m_database->noteValue(id, "markdown").toInt();
+    bool markdown = m_database->noteValue(id, Note::Field::Markdown).toInt();
     m_editor->setMode(markdown ? Editor::Mode::Markdown : Editor::Mode::Plain);
 
-    int line = m_database->noteValue(id, "line").toInt();
+    int line = m_database->noteValue(id, Note::Field::Line).toInt();
     QTextCursor cursor = m_editor->textCursor();
     cursor.movePosition(QTextCursor::NextBlock, QTextCursor::MoveAnchor, line);
     m_editor->setTextCursor(cursor);
@@ -300,11 +300,11 @@ void MainWindow::closeNote() {
 
 void MainWindow::saveNote(Id id) {
     if (m_editor->document()->isModified()) {
-        m_database->updateNoteValue(id, "note", m_editor->note());
+        m_database->updateNoteValue(id, Note::Field::Note, m_editor->note());
     }
 
-    m_database->updateNoteValue(id, "line", m_editor->textCursor().blockNumber());
-    m_database->updateNoteValue(id, "markdown", m_editor->mode() == Editor::Mode::Markdown ? 1 : 0);
+    m_database->updateNoteValue(id, Note::Field::Line, m_editor->textCursor().blockNumber());
+    m_database->updateNoteValue(id, Note::Field::Markdown, m_editor->mode() == Editor::Mode::Markdown ? 1 : 0);
 }
 
 void MainWindow::openErrorDialog(const QString& message) {

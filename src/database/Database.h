@@ -20,8 +20,8 @@ public:
     Note note(Id id) const;
     QList<Note> notes() const;
 
-    void updateNoteValue(Id id, const QString& name, const QVariant& value) const;
-    QVariant noteValue(Id id, const QString& name) const;
+    void updateNoteValue(Id id, Note::Field field, const QVariant& value) const;
+    QVariant noteValue(Id id, Note::Field field) const;
 
     Id insertBirthday(const Birthday& birthday) const;
     void updateBirthday(const Birthday& birthday) const;

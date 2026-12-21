@@ -101,19 +101,19 @@ QList<Note> Database::notes() const {
     return result;
 }
 
-void Database::updateNoteValue(Id id, const QString& name, const QVariant& value) const {
+void Database::updateNoteValue(Id id, Note::Field field, const QVariant& value) const {
     QVariantMap params = {
         { "id", id.value() },
         { "value", value },
     };
 
-    QString updateDate = name == "note" ? ", updated_at = datetime('now', 'localtime')" : "";
-    exec(QString("UPDATE notes SET %1 = :value %2 WHERE id = :id").arg(name, updateDate), params);
+    QString updateDate = field == Note::Field::Note ? ", updated_at = datetime('now', 'localtime')" : "";
+    exec(QString("UPDATE notes SET %1 = :value %2 WHERE id = :id").arg(Note::fieldName(field), updateDate), params);
 }
 
-QVariant Database::noteValue(Id id, const QString& name) const {
-    QSqlQuery query = exec(QString("SELECT %1 FROM notes WHERE id = :id").arg(name), { { "id", id.value() } });
-    return query.first() ? query.value(name) : QVariant();
+QVariant Database::noteValue(Id id, Note::Field field) const {
+    QSqlQuery query = exec(QString("SELECT %1 FROM notes WHERE id = :id").arg(Note::fieldName(field)), { { "id", id.value() } });
+    return query.first() ? query.value(Note::fieldName(field)) : QVariant();
 }
 
 Id Database::insertBirthday(const Birthday& birthday) const {

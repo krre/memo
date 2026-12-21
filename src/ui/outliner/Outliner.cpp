@@ -28,7 +28,7 @@ Outliner::Outliner(Database* database) : m_database(database) {
 
     connect(itemDelegate(), &QAbstractItemDelegate::closeEditor, this, [=, this] {
         auto item = m_model->item(selectionModel()->currentIndex());
-        database->updateNoteValue(item->id(), "title", item->data());
+        database->updateNoteValue(item->id(), Note::Field::Title, item->data());
     });
 }
 
@@ -123,7 +123,7 @@ void Outliner::removeNotes() {
 
     for (int i = 0; i < parentItem->childCount(); ++i) {
         Id id = parentItem->child(i)->id();
-        m_database->updateNoteValue(id, "pos", i);
+        m_database->updateNoteValue(id, Note::Field::Pos, i);
     }
 
     for (Id id : std::as_const(ids)) {
@@ -143,8 +143,8 @@ void Outliner::moveUp() {
 
     m_model->moveRow(currentIndex().parent(), row, currentIndex().parent(), row - 1);
 
-    m_database->updateNoteValue(id1, "pos", row - 1);
-    m_database->updateNoteValue(id2, "pos", row);
+    m_database->updateNoteValue(id1, Note::Field::Pos, row - 1);
+    m_database->updateNoteValue(id2, Note::Field::Pos, row);
 }
 
 void Outliner::moveDown() {
@@ -155,8 +155,8 @@ void Outliner::moveDown() {
 
     m_model->moveRow(currentIndex().parent(), row, currentIndex().parent(), row + 2);
 
-    m_database->updateNoteValue(id1, "pos", row + 1);
-    m_database->updateNoteValue(id2, "pos", row);
+    m_database->updateNoteValue(id1, Note::Field::Pos, row + 1);
+    m_database->updateNoteValue(id2, Note::Field::Pos, row);
 }
 
 void Outliner::moveTree(const QModelIndex& index) {
@@ -166,25 +166,25 @@ void Outliner::moveTree(const QModelIndex& index) {
     // Move tree in database.
     auto targetItem = m_model->item(index);
     Id sourceId = targetItem->id();
-    Id sourceParentId = m_database->noteValue(sourceId, "parent_id").toInt();
+    Id sourceParentId = m_database->noteValue(sourceId, Note::Field::ParentId).toInt();
     Id destinationParentId = targetItem->parent()->id();
 
     auto sourceParentItem = m_model->root()->find(sourceParentId);
 
     // Rewrite note positions on source parent.
     for (int i = 0; i < sourceParentItem->childCount(); ++i) {
-        m_database->updateNoteValue(sourceParentItem->child(i)->id(), "pos", i);
+        m_database->updateNoteValue(sourceParentItem->child(i)->id(), Note::Field::Pos, i);
     }
 
     if (sourceParentId == destinationParentId) return;
 
-    m_database->updateNoteValue(sourceId, "parent_id", destinationParentId.toVariant());
+    m_database->updateNoteValue(sourceId, Note::Field::ParentId, destinationParentId.toVariant());
 
     auto destinationParentItem = m_model->root()->find(destinationParentId);
 
      // Rewrite note positions on destination parent.
     for (int i = 0; i < destinationParentItem->childCount(); ++i) {
-        m_database->updateNoteValue(destinationParentItem->child(i)->id(), "pos", i);
+        m_database->updateNoteValue(destinationParentItem->child(i)->id(), Note::Field::Pos, i);
     }
 
      // Rewrite depth in all children of target note.
@@ -192,7 +192,7 @@ void Outliner::moveTree(const QModelIndex& index) {
 
     for (Id id : std::as_const(childIds)) {
         int depth = targetItem->find(id)->depth() - 1;
-        m_database->updateNoteValue(id, "depth", depth);
+        m_database->updateNoteValue(id, Note::Field::Depth, depth);
     }
 }
 
@@ -238,7 +238,7 @@ int Outliner::exportNote(Id parentId, const QString& path) const {
     for (int i = 0; i < parentItem->childCount(); ++i) {
         auto childItem = parentItem->child(i);
         QString title = childItem->data().toString();
-        QString note = m_database->noteValue(childItem->id(), "note").toString();
+        QString note = m_database->noteValue(childItem->id(), Note::Field::Note).toString();
         QString notePath = path + "/" + title;
 
         QString filename = notePath + ".txt";
