@@ -136,6 +136,10 @@ void Birthdays::addRow(const Birthday& birthday) {
     auto ageItem = new QTableWidgetItem(QString::number(age(birthday.date)));
     ageItem->setFlags(ageItem->flags() ^ Qt::ItemIsEditable);
     m_table->setItem(lastRowIndex, int(Column::Age), ageItem);
+
+    auto daysLeftItem = new QTableWidgetItem(QString::number(daysToBirthday(birthday.date)));
+    daysLeftItem->setFlags(daysLeftItem->flags() ^ Qt::ItemIsEditable);
+    m_table->setItem(lastRowIndex, int(Column::DaysLeft), daysLeftItem);
 }
 
 int Birthdays::age(const QDate& birthday) {
@@ -158,7 +162,7 @@ int Birthdays::age(const QDate& birthday) {
 }
 
 TableWidget* Birthdays::createTable() {
-    QStringList labels = { "Id", tr("Date"), tr("Name"), tr("Age") };
+    QStringList labels = { "Id", tr("Date"), tr("Name"), tr("Age"), tr("Days left") };
 
     m_table = new TableWidget(labels);
     m_table->setSelectionBehavior(QAbstractItemView::SelectItems);
@@ -198,4 +202,16 @@ QVBoxLayout* Birthdays::createButtons() {
     buttonLayout->addStretch();
 
     return buttonLayout;
+}
+
+int Birthdays::daysToBirthday(const QDate& date) const {
+    QDate today = QDate::currentDate();
+    int years = today.year() - date.year();
+    QDate next = date.addYears(years);
+
+    if (next < today) {
+        next = date.addYears(years + 1);
+    }
+
+    return today.daysTo(next);
 }

@@ -44,6 +44,7 @@ private:
         Date,
         Name,
         Age,
+        DaysLeft,
     };
 
     void addRow(const Birthday& birthday);
@@ -51,6 +52,8 @@ private:
 
     TableWidget* createTable();
     QVBoxLayout* createButtons();
+
+    int daysToBirthday(const QDate& date) const;
 
     Database* m_database = nullptr;
 

@@ -14,37 +14,42 @@
         <translation>Вы желаете удалить день рождения?</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/Birthdays.cpp" line="161"/>
+        <location filename="../src/ui/window/Birthdays.cpp" line="166"/>
         <source>Date</source>
         <translation>Дата</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/Birthdays.cpp" line="161"/>
+        <location filename="../src/ui/window/Birthdays.cpp" line="166"/>
         <source>Name</source>
         <translation>Имя</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/Birthdays.cpp" line="161"/>
+        <location filename="../src/ui/window/Birthdays.cpp" line="166"/>
         <source>Age</source>
         <translation>Возраст</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/Birthdays.cpp" line="179"/>
+        <location filename="../src/ui/window/Birthdays.cpp" line="166"/>
+        <source>Days left</source>
+        <translation>Осталось дней</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/Birthdays.cpp" line="184"/>
         <source>Add</source>
         <translation>Добавить</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/Birthdays.cpp" line="182"/>
+        <location filename="../src/ui/window/Birthdays.cpp" line="187"/>
         <source>Edit</source>
         <translation>Изменить</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/Birthdays.cpp" line="186"/>
+        <location filename="../src/ui/window/Birthdays.cpp" line="191"/>
         <source>Delete...</source>
         <translation>Удалить...</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/Birthdays.cpp" line="190"/>
+        <location filename="../src/ui/window/Birthdays.cpp" line="195"/>
         <source>Today</source>
         <translation>Сегодня</translation>
     </message>
@@ -52,7 +57,7 @@
 <context>
     <name>BrowseLayout</name>
     <message>
-        <location filename="../src/ui/dialog/BrowseLayout.cpp" line="9"/>
+        <location filename="../src/ui/widget/BrowseLayout.cpp" line="9"/>
         <source>Browse...</source>
         <translation>Обзор...</translation>
     </message>
@@ -68,7 +73,7 @@
 <context>
     <name>Exporter</name>
     <message>
-        <location filename="../src/core/Exporter.cpp" line="26"/>
+        <location filename="../src/core/Exporter.cpp" line="27"/>
         <source>Export Finished. Count of notes: %1</source>
         <translation>Экспорт завершён. Количество заметок: %1</translation>
     </message>
@@ -535,12 +540,12 @@ Copyright © %7, Владимир Зарыпов</translation>
         <translation>На этой системе отсутствует системный трей</translation>
     </message>
     <message>
-        <location filename="../src/core/Model.h" line="48"/>
+        <location filename="../src/core/Model.h" line="94"/>
         <source>Once</source>
         <translation>Один раз</translation>
     </message>
     <message>
-        <location filename="../src/core/Model.h" line="49"/>
+        <location filename="../src/core/Model.h" line="95"/>
         <source>Repeat</source>
         <translation>Повторять</translation>
     </message>
@@ -604,67 +609,67 @@ Copyright © %7, Владимир Зарыпов</translation>
 <context>
     <name>Reminders</name>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="12"/>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="57"/>
         <source>Reminders</source>
         <translation>Напоминания</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="44"/>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="89"/>
         <source>Are you want to delete reminder?</source>
         <translation>Вы желаете удалить напоминание?</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="64"/>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="109"/>
         <source>Name</source>
         <translation>Название</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="64"/>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="109"/>
         <source>Mode</source>
         <translation>Режим</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="64"/>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="109"/>
         <source>Enabled</source>
         <translation>Включено</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="64"/>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="109"/>
         <source>Term</source>
         <translation>Срок</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="64"/>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="109"/>
         <source>Days left</source>
         <translation>Осталось дней</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="64"/>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="109"/>
         <source>ID</source>
         <translation>ИД</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="75"/>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="120"/>
         <source>Add...</source>
         <translation>Добавить...</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="78"/>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="123"/>
         <source>Edit...</source>
         <translation>Изменить...</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="82"/>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="127"/>
         <source>Delete...</source>
         <translation>Удалить...</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="125"/>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="164"/>
         <source>Yes</source>
         <translation>Да</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="125"/>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="164"/>
         <source>No</source>
         <translation>Нет</translation>
     </message>
