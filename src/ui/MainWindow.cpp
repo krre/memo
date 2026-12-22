@@ -240,7 +240,7 @@ void MainWindow::load(const QString& filePath) {
         m_navigation->clear();
 
         if (m_fileSettings->birthdaysRemind() && m_database->isBirthdayToday()) {
-            openBirthdays();
+            openBirthdays(true);
         }
 
         for (Id id : m_database->remindersToday()) {
@@ -406,8 +406,13 @@ void MainWindow::openPreferences() {
     }
 }
 
-void MainWindow::openBirthdays() {
+void MainWindow::openBirthdays(bool today) {
     auto birthdays = new Birthdays(m_database, m_fileSettings);
+
+    if (today) {
+        birthdays->showToday();
+    }
+
     birthdays->show();
     birthdays->activateWindow();
 }

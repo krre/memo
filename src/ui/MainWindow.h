@@ -42,7 +42,7 @@ private slots:
     void findInAllNotes();
 
     void openPreferences();
-    void openBirthdays();
+    void openBirthdays(bool today = false);
     void openTasks();
     void openReminders();
     void openAbout();

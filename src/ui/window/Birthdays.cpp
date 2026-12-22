@@ -47,11 +47,11 @@ Birthdays::Birthdays(Database* database, Settings* settings) : StandardWindow(se
     horizontalLayout->addLayout(createButtons());
 
     setLayout(horizontalLayout);
+    load();
+}
 
-    if (database->isBirthdayToday()) {
-        m_todayCheckBox->setChecked(true);
-    }
-
+void Birthdays::showToday() {
+    m_todayCheckBox->setChecked(true);
     load();
 }
 

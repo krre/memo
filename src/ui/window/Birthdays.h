@@ -25,6 +25,7 @@ class Birthdays : public StandardWindow {
     Q_OBJECT
 public:
     Birthdays(Database* database, Settings* settings);
+    void showToday();
 
 protected:
     QString settingsGroup() const override;
