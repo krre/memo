@@ -104,6 +104,7 @@ void Birthdays::onCellChanged(int row, int column) {
 
     m_database->updateBirthday(birthday);
     m_table->item(row, int(Column::Age))->setText(QString::number(age(birthday.date)));
+    m_table->item(row, int(Column::DaysLeft))->setText(QString::number(daysToBirthday(birthday.date)));
 }
 
 void Birthdays::load() {
