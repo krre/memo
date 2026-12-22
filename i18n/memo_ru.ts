@@ -213,7 +213,7 @@
         <translation>Создать резервную копию</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="426"/>
+        <location filename="../src/ui/MainWindow.cpp" line="431"/>
         <source>About %1</source>
         <translation>О программе %1</translation>
     </message>
@@ -303,7 +303,7 @@
         <translation>Напоминания...</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="427"/>
+        <location filename="../src/ui/MainWindow.cpp" line="432"/>
         <source>&lt;h3&gt;%1 %2&lt;/h3&gt;
 Outliner&lt;br&gt;&lt;br&gt;
 Based on Qt %3&lt;br&gt;
@@ -675,39 +675,77 @@ Copyright © %7, Владимир Зарыпов</translation>
     </message>
 </context>
 <context>
+    <name>TaskEditor</name>
+    <message>
+        <location filename="../src/ui/window/tasks/TaskEditor.cpp" line="10"/>
+        <source>Task</source>
+        <translation>Задача</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/tasks/TaskEditor.cpp" line="16"/>
+        <source>Completed</source>
+        <translation>Завершено</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/tasks/TaskEditor.cpp" line="19"/>
+        <source>Date:</source>
+        <translation>Дата:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/tasks/TaskEditor.cpp" line="20"/>
+        <source>Initiator:</source>
+        <translation>Инициатор:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/tasks/TaskEditor.cpp" line="21"/>
+        <source>Name:</source>
+        <translation>Название:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/tasks/TaskEditor.cpp" line="22"/>
+        <source>Description:</source>
+        <translation>Описание:</translation>
+    </message>
+</context>
+<context>
     <name>Tasks</name>
     <message>
-        <location filename="../src/ui/window/tasks/Tasks.cpp" line="8"/>
+        <location filename="../src/ui/window/tasks/Tasks.cpp" line="12"/>
         <source>Tasks</source>
         <translation>Задачи</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/Tasks.cpp" line="38"/>
+        <location filename="../src/ui/window/tasks/Tasks.cpp" line="44"/>
+        <source>Are you want to delete task?</source>
+        <translation>Вы желаете удалить задачу?</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/tasks/Tasks.cpp" line="62"/>
         <source>Date</source>
         <translation>Дата</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/Tasks.cpp" line="38"/>
+        <location filename="../src/ui/window/tasks/Tasks.cpp" line="62"/>
         <source>Initiator</source>
         <translation>Инициатор</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/Tasks.cpp" line="38"/>
+        <location filename="../src/ui/window/tasks/Tasks.cpp" line="62"/>
         <source>Name</source>
         <translation>Название</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/Tasks.cpp" line="47"/>
+        <location filename="../src/ui/window/tasks/Tasks.cpp" line="71"/>
         <source>Add...</source>
         <translation>Добавить...</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/Tasks.cpp" line="50"/>
+        <location filename="../src/ui/window/tasks/Tasks.cpp" line="74"/>
         <source>Edit...</source>
         <translation>Изменить...</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/Tasks.cpp" line="54"/>
+        <location filename="../src/ui/window/tasks/Tasks.cpp" line="78"/>
         <source>Delete...</source>
         <translation>Удалить...</translation>
     </message>

@@ -56,6 +56,7 @@ qt_add_library(common STATIC
     ui/window/reminders/Reminders.h ui/window/reminders/Reminders.cpp
     ui/window/tasks/Tasks.h ui/window/tasks/Tasks.cpp
     ui/widget/TableWidget.h ui/widget/TableWidget.cpp
+    ui/window/tasks/TaskEditor.h ui/window/tasks/TaskEditor.cpp
 )
 
 # For visibility in IDE (e.g., Qt Creator)

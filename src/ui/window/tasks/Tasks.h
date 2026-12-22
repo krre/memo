@@ -33,6 +33,8 @@ private:
     TableWidget* createTable();
     QVBoxLayout* createButtons();
 
+    void load();
+
     Database* m_database = nullptr;
 
     TableWidget* m_table = nullptr;

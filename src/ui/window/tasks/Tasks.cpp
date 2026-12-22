@@ -1,7 +1,11 @@
 #include "Tasks.h"
+#include "TaskEditor.h"
 #include "ui/widget/TableWidget.h"
+#include "database/Database.h"
+#include "core/Application.h"
 #include <QPushButton>
 #include <QHeaderView>
+#include <QMessageBox>
 #include <QVBoxLayout>
 
 Tasks::Tasks(Database* database, Settings* settings) : StandardWindow(settings), m_database(database) {
@@ -12,6 +16,7 @@ Tasks::Tasks(Database* database, Settings* settings) : StandardWindow(settings),
     horizontalLayout->addLayout(createButtons());
 
     setLayout(horizontalLayout);
+    load();
 }
 
 QString Tasks::settingsGroup() const {
@@ -19,15 +24,34 @@ QString Tasks::settingsGroup() const {
 }
 
 void Tasks::add() {
+    TaskEditor taskEditor({}, m_database, this);
 
+    if (taskEditor.exec() == QDialog::Accepted) {
+        load();
+    }
 }
 
 void Tasks::edit() {
+    Id id = m_table->item(m_table->currentRow(), int(Column::Id))->text().toInt();
+    TaskEditor taskEditor(id, m_database, this);
 
+    if (taskEditor.exec() == QDialog::Accepted) {
+        load();
+    }
 }
 
 void Tasks::deleteTask() {
+    if (QMessageBox::question(this, Application::Name, tr("Are you want to delete task?")) != QMessageBox::Yes) {
+        return;
+    }
 
+    int row = m_table->currentRow();
+    Id id = m_table->item(row, int(Column::Id))->text().toInt();
+
+    // m_database->removeTask(id);
+    m_table->removeRow(row);
+
+    m_table->setCurrentCell(-1, 0);
 }
 
 void Tasks::openTags() {
@@ -62,4 +86,8 @@ QVBoxLayout* Tasks::createButtons() {
     buttonLayout->addStretch();
 
     return buttonLayout;
+}
+
+void Tasks::load() {
+
 }
