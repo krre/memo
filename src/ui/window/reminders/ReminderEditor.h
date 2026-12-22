@@ -22,6 +22,7 @@ public slots:
 
 private:
     void load(Id id);
+
     Reminder::Days monthToDays() const;
     void daysToMonth(const Reminder::Days& days) const;
 
