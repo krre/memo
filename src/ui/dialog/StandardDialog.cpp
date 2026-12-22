@@ -21,7 +21,7 @@ QDialogButtonBox* StandardDialog::buttonBox() const {
 
 void StandardDialog::setContentWidget(QWidget* contentWidget, bool stretchAfter) {
     auto verticalLayout = static_cast<QVBoxLayout*>(layout());
-    verticalLayout->insertWidget(0, contentWidget);
+    verticalLayout->insertWidget(0, contentWidget, stretchAfter ? 0 : 1);
 
     if (stretchAfter) {
         verticalLayout->insertStretch(1);
@@ -30,7 +30,7 @@ void StandardDialog::setContentWidget(QWidget* contentWidget, bool stretchAfter)
 
 void StandardDialog::setContentLayout(QLayout* contentLayout, bool stretchAfter) {
     auto verticalLayout = static_cast<QVBoxLayout*>(layout());
-    verticalLayout->insertLayout(0, contentLayout);
+    verticalLayout->insertLayout(0, contentLayout, stretchAfter ? 0 : 1);
 
     if (stretchAfter) {
         verticalLayout->insertStretch(1);

@@ -67,7 +67,7 @@ ReminderEditor::ReminderEditor(Id id, Database* database, QWidget* parent)
     connect(m_modeComboBox, &QComboBox::currentIndexChanged, this, setMode);
     setMode(0);
 
-    setContentLayout(layout);
+    setContentLayout(layout, false);
     resizeToWidth(600);
 
     if (id.isValid()) {
