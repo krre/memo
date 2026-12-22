@@ -28,6 +28,7 @@ private:
         Date,
         Initiator,
         Name,
+        Completed
     };
 
     TableWidget* createTable();

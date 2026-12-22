@@ -735,6 +735,11 @@ Copyright © %7, Владимир Зарыпов</translation>
         <translation>Название</translation>
     </message>
     <message>
+        <location filename="../src/ui/window/tasks/Tasks.cpp" line="62"/>
+        <source>Completed</source>
+        <translation>Завершено</translation>
+    </message>
+    <message>
         <location filename="../src/ui/window/tasks/Tasks.cpp" line="71"/>
         <source>Add...</source>
         <translation>Добавить...</translation>
