@@ -21,6 +21,7 @@ private:
     void migration20231209() const;
     void migration20241024() const;
     void migration20261205() const;
+    void migration20261223() const;
 
     Database* m_db = nullptr;
     QList<Migration> m_migrations;

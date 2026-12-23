@@ -11,6 +11,7 @@ Migrator::Migrator(Database* db) : m_db(db) {
     MIGRATION(20231209);
     MIGRATION(20241024);
     MIGRATION(20261205);
+    MIGRATION(20261223);
 }
 
 void Migrator::run() const {
@@ -91,6 +92,34 @@ void Migrator::migration20261205() const {
             dom TEXT,
             dow TEXT,
             enabled BOOLEAN NOT NULL DEFAULT 1
+        ))"
+    );
+}
+
+void Migrator::migration20261223() const {
+    m_db->exec(R"(
+        CREATE TABLE task_groups(
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL
+        ))"
+    );
+
+    m_db->exec(R"(
+        CREATE TABLE task_initiators(
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            group_id INTEGER NOT NULL REFERENCES task_groups(id) ON DELETE CASCADE,
+            name TEXT NOT NULL
+        ))"
+    );
+
+    m_db->exec(R"(
+        CREATE TABLE tasks(
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            initiator_id INTEGER NOT NULL REFERENCES task_initiators(id) ON DELETE CASCADE,
+            date DATE NOT NULL,
+            name TEXT NOT NULL,
+            description TEXT,
+            completed BOOLEAN NOT NULL DEFAULT 0
         ))"
     );
 }
