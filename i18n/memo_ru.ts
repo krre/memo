@@ -708,51 +708,99 @@ Copyright © %7, Владимир Зарыпов</translation>
     </message>
 </context>
 <context>
-    <name>Tasks</name>
+    <name>TaskGroups</name>
     <message>
-        <location filename="../src/ui/window/tasks/Tasks.cpp" line="12"/>
-        <source>Tasks</source>
-        <translation>Задачи</translation>
+        <location filename="../src/ui/window/tasks/TaskGroups.cpp" line="11"/>
+        <source>Task Groups</source>
+        <translation>Группы задач</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/Tasks.cpp" line="44"/>
-        <source>Are you want to delete task?</source>
-        <translation>Вы желаете удалить задачу?</translation>
+        <location filename="../src/ui/window/tasks/TaskGroups.cpp" line="26"/>
+        <source>New group</source>
+        <translation>Новая группа</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/Tasks.cpp" line="62"/>
-        <source>Date</source>
-        <translation>Дата</translation>
+        <location filename="../src/ui/window/tasks/TaskGroups.cpp" line="40"/>
+        <source>Are you want to delete task group?</source>
+        <translation>Вы желаете удалить группу задач?</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/Tasks.cpp" line="62"/>
-        <source>Initiator</source>
-        <translation>Инициатор</translation>
+        <location filename="../src/ui/window/tasks/TaskGroups.cpp" line="82"/>
+        <source>Id</source>
+        <translation>ИД</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/Tasks.cpp" line="62"/>
+        <location filename="../src/ui/window/tasks/TaskGroups.cpp" line="82"/>
         <source>Name</source>
         <translation>Название</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/Tasks.cpp" line="62"/>
+        <location filename="../src/ui/window/tasks/TaskGroups.cpp" line="97"/>
+        <source>Add</source>
+        <translation>Добавить</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/tasks/TaskGroups.cpp" line="100"/>
+        <source>Edit</source>
+        <translation>Изменить</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/tasks/TaskGroups.cpp" line="104"/>
+        <source>Delete...</source>
+        <translation>Удалить...</translation>
+    </message>
+</context>
+<context>
+    <name>Tasks</name>
+    <message>
+        <location filename="../src/ui/window/tasks/Tasks.cpp" line="13"/>
+        <source>Tasks</source>
+        <translation>Задачи</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/tasks/Tasks.cpp" line="45"/>
+        <source>Are you want to delete task?</source>
+        <translation>Вы желаете удалить задачу?</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/tasks/Tasks.cpp" line="64"/>
+        <source>Date</source>
+        <translation>Дата</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/tasks/Tasks.cpp" line="64"/>
+        <source>Initiator</source>
+        <translation>Инициатор</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/tasks/Tasks.cpp" line="64"/>
+        <source>Name</source>
+        <translation>Название</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/tasks/Tasks.cpp" line="64"/>
         <source>Completed</source>
         <translation>Завершено</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/Tasks.cpp" line="71"/>
+        <location filename="../src/ui/window/tasks/Tasks.cpp" line="73"/>
         <source>Add...</source>
         <translation>Добавить...</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/Tasks.cpp" line="74"/>
+        <location filename="../src/ui/window/tasks/Tasks.cpp" line="76"/>
         <source>Edit...</source>
         <translation>Изменить...</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/Tasks.cpp" line="78"/>
+        <location filename="../src/ui/window/tasks/Tasks.cpp" line="80"/>
         <source>Delete...</source>
         <translation>Удалить...</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/tasks/Tasks.cpp" line="84"/>
+        <source>Groups...</source>
+        <translation>Группы...</translation>
     </message>
 </context>
 <context>

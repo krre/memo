@@ -1,5 +1,6 @@
 #include "Tasks.h"
 #include "TaskEditor.h"
+#include "TaskGroups.h"
 #include "ui/widget/TableWidget.h"
 #include "database/Database.h"
 #include "core/Application.h"
@@ -54,8 +55,9 @@ void Tasks::deleteTask() {
     m_table->setCurrentCell(-1, 0);
 }
 
-void Tasks::openTags() {
-
+void Tasks::openGroups() {
+    auto groups = new TaskGroups(m_database, settings());
+    groups->show();
 }
 
 TableWidget* Tasks::createTable() {
@@ -79,10 +81,14 @@ QVBoxLayout* Tasks::createButtons() {
     m_deleteButton->setEnabled(false);
     connect(m_deleteButton, &QPushButton::clicked, this, &Tasks::deleteTask);
 
+    auto groupsButton = new QPushButton(tr("Groups..."));
+    connect(groupsButton, &QPushButton::clicked, this, &Tasks::openGroups);
+
     auto buttonLayout = new QVBoxLayout;
     buttonLayout->addWidget(addButton);
     buttonLayout->addWidget(m_editButton);
     buttonLayout->addWidget(m_deleteButton);
+    buttonLayout->addWidget(groupsButton);
     buttonLayout->addStretch();
 
     return buttonLayout;

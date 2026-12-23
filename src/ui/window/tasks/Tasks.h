@@ -20,7 +20,7 @@ private slots:
     void edit();
     void deleteTask();
 
-    void openTags();
+    void openGroups();
 
 private:
     enum class Column {
