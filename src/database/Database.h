@@ -36,6 +36,11 @@ public:
     const QList<Reminder> reminders() const;
     const QSet<Id> remindersToday() const;
 
+    Id insertTaskGroup(const QString& name) const;
+    void updateTaskGroup(const TaskGroup& taskGroup) const;
+    void removeTaskGroup(Id id) const;
+    QList<TaskGroup> taskGroups() const;
+
     void updateMetaValue(Meta::Field field, const QVariant& value) const;
     QVariant metaValue(Meta::Field field) const;
 

@@ -119,3 +119,8 @@ struct Reminder {
         return result;
     }
 };
+
+struct TaskGroup {
+    Id id;
+    QString name;
+};

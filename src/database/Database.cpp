@@ -257,6 +257,44 @@ const QSet<Id> Database::remindersToday() const {
     return result;
 }
 
+Id Database::insertTaskGroup(const QString& name) const {
+    QVariantMap params = {
+        { "name", name }
+    };
+
+    QSqlQuery query = exec("INSERT INTO task_groups (name) VALUES (:name)", params);
+    return query.lastInsertId().toLongLong();
+}
+
+void Database::updateTaskGroup(const TaskGroup& taskGroup) const {
+    QVariantMap params = {
+        { "id", taskGroup.id.value() },
+        { "name", taskGroup.name }
+    };
+
+    exec("UPDATE task_groups SET name = :name WHERE id = :id", params);
+}
+
+void Database::removeTaskGroup(Id id) const {
+    exec("DELETE FROM task_groups WHERE id = :id", { { "id", id.value() } });
+}
+
+QList<TaskGroup> Database::taskGroups() const {
+    QList<TaskGroup> result;
+
+    QSqlQuery query = exec("SELECT * FROM task_groups");
+
+    while (query.next()) {
+        TaskGroup taskGroup;
+        taskGroup.id = query.value("id").toInt();
+        taskGroup.name = query.value("name").toString();
+
+        result.append(taskGroup);
+    }
+
+    return result;
+}
+
 void Database::updateMetaValue(Meta::Field field, const QVariant& value) const {
     exec(QString("UPDATE meta SET %1 = :value").arg(Meta::fieldName(field)), { { "value", value } });
 }
