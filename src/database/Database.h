@@ -41,6 +41,12 @@ public:
     void removeTaskGroup(Id id) const;
     QList<TaskGroup> taskGroups() const;
 
+    Id insertTaskInitiator(const TaskInitiator& taskInititator) const;
+    void updateTaskInitiator(const TaskInitiator& taskInitiator) const;
+    void removeTaskInitiator(Id id) const;
+    TaskInitiator taskInitiator(Id id) const;
+    QList<TaskInitiator> taskInitiators() const;
+
     void updateMetaValue(Meta::Field field, const QVariant& value) const;
     QVariant metaValue(Meta::Field field) const;
 
@@ -51,6 +57,7 @@ public:
 private:
     Note queryToNote(const QSqlQuery& query) const;
     Reminder queryToReminder(const QSqlQuery& query) const;
+    TaskInitiator queryToTaskInitiator(const QSqlQuery& query) const;
 
     QString parentPath(Id id) const;
 

@@ -295,6 +295,58 @@ QList<TaskGroup> Database::taskGroups() const {
     return result;
 }
 
+Id Database::insertTaskInitiator(const TaskInitiator& taskInititator) const {
+    QVariantMap params = {
+        { "group_id", taskInititator.groupId.value() },
+        { "name", taskInititator.name }
+    };
+
+    QSqlQuery query = exec("INSERT INTO task_initiators (group_id, name) VALUES (:group_id, :name)", params);
+    return query.lastInsertId().toLongLong();
+}
+
+void Database::updateTaskInitiator(const TaskInitiator& taskInitiator) const {
+    QVariantMap params = {
+        { "id", taskInitiator.id.value() },
+        { "group_id", taskInitiator.groupId.value() },
+        { "name", taskInitiator.name }
+    };
+
+    exec("UPDATE task_initiators SET group_id = :group_id, name = :name WHERE id = :id", params);
+}
+
+void Database::removeTaskInitiator(Id id) const {
+    exec("DELETE FROM task_initiators WHERE id = :id", { { "id", id.value() } });
+}
+
+TaskInitiator Database::taskInitiator(Id id) const {
+    QSqlQuery query = exec(
+        "SELECT t.*, tg.name AS group_name "
+        "FROM task_initiators AS t "
+            "JOIN task_groups AS tg ON tg.id = t.group_id "
+        "WHERE t.id = :id",
+        { { "id", id.value() } });
+    query.next();
+    return queryToTaskInitiator(query);
+}
+
+QList<TaskInitiator> Database::taskInitiators() const {
+    QList<TaskInitiator> result;
+
+    QSqlQuery query = exec(
+        "SELECT t.*, tg.name AS group_name "
+        "FROM task_initiators AS t "
+        "JOIN task_groups AS tg ON tg.id = t.group_id "
+        "ORDER BY group_name, t.name"
+    );
+
+    while (query.next()) {
+        result.append(queryToTaskInitiator(query));
+    }
+
+    return result;
+}
+
 void Database::updateMetaValue(Meta::Field field, const QVariant& value) const {
     exec(QString("UPDATE meta SET %1 = :value").arg(Meta::fieldName(field)), { { "value", value } });
 }
@@ -359,6 +411,16 @@ Reminder Database::queryToReminder(const QSqlQuery& query) const {
     result.daysOfMonth = Reminder::jsonToDays(query.value("dom").toString());
     result.daysOfWeek = Reminder::jsonToDays(query.value("dow").toString());
     result.enabled = query.value("enabled").toBool();
+
+    return result;
+}
+
+TaskInitiator Database::queryToTaskInitiator(const QSqlQuery& query) const {
+    TaskInitiator result;
+    result.id = query.value("id").toInt();
+    result.groupId = query.value("group_id").toInt();
+    result.groupName = query.value("group_name").toString();
+    result.name = query.value("name").toString();
 
     return result;
 }
