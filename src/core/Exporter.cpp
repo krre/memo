@@ -24,7 +24,7 @@ void Exporter::exportAll(const QString& filePath, Outliner* outliner, Database* 
     exportReminders(dirPath, database);
     compressDir(dirPath);
 
-    QMessageBox::information(parent, Application::Name, tr("Export Finished. Count of notes: %1").arg(count));
+    QMessageBox::information(parent, Application::Name, tr("Export finished. Count of notes: %1").arg(count));
 }
 
 void Exporter::exportBirthdays(const QString& dirPath, Database* database) {

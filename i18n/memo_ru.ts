@@ -74,7 +74,7 @@
     <name>Exporter</name>
     <message>
         <location filename="../src/core/Exporter.cpp" line="27"/>
-        <source>Export Finished. Count of notes: %1</source>
+        <source>Export finished. Count of notes: %1</source>
         <translation>Экспорт завершён. Количество заметок: %1</translation>
     </message>
 </context>
@@ -720,32 +720,32 @@ Copyright © %7, Владимир Зарыпов</translation>
         <translation>Новая группа</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/TaskGroups.cpp" line="40"/>
+        <location filename="../src/ui/window/tasks/TaskGroups.cpp" line="39"/>
         <source>Are you want to delete task group?</source>
         <translation>Вы желаете удалить группу задач?</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/TaskGroups.cpp" line="82"/>
+        <location filename="../src/ui/window/tasks/TaskGroups.cpp" line="81"/>
         <source>Id</source>
         <translation>ИД</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/TaskGroups.cpp" line="82"/>
+        <location filename="../src/ui/window/tasks/TaskGroups.cpp" line="81"/>
         <source>Name</source>
         <translation>Название</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/TaskGroups.cpp" line="97"/>
+        <location filename="../src/ui/window/tasks/TaskGroups.cpp" line="96"/>
         <source>Add</source>
         <translation>Добавить</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/TaskGroups.cpp" line="100"/>
+        <location filename="../src/ui/window/tasks/TaskGroups.cpp" line="99"/>
         <source>Edit</source>
         <translation>Изменить</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/TaskGroups.cpp" line="104"/>
+        <location filename="../src/ui/window/tasks/TaskGroups.cpp" line="103"/>
         <source>Delete...</source>
         <translation>Удалить...</translation>
     </message>
