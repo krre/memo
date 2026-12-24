@@ -67,7 +67,7 @@ void Tasks::openInitiators() {
 }
 
 TableWidget* Tasks::createTable() {
-    QStringList labels = { "Id", tr("Date"), tr("Initiator"), tr("Name"), tr("Completed") };
+    QStringList labels = { "Id", tr("Date"), tr("Group"), tr("Initiator"), tr("Name"), tr("Completed") };
     m_table = new TableWidget(labels);
     m_table->horizontalHeader()->setSectionResizeMode(int(Column::Name), QHeaderView::ResizeMode::Stretch);
     m_table->setColumnHidden(int(Column::Id), true);

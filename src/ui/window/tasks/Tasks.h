@@ -27,6 +27,7 @@ private:
     enum class Column {
         Id,
         Date,
+        Group,
         Initiator,
         Name,
         Completed
