@@ -1,4 +1,5 @@
 #include "TaskInitiators.h"
+#include "TaskInitiatorEditor.h"
 #include "ui/widget/TableWidget.h"
 #include "database/Database.h"
 #include "core/Application.h"
@@ -23,11 +24,20 @@ QString TaskInitiators::settingsGroup() const {
 }
 
 void TaskInitiators::add() {
+    TaskInitiatorEditor taskInitiatorEditor({}, m_database, this);
 
+    if (taskInitiatorEditor.exec() == QDialog::Accepted) {
+        load();
+    }
 }
 
 void TaskInitiators::edit() {
+    Id id = m_table->item(m_table->currentRow(), int(Column::Id))->text().toInt();
+    TaskInitiatorEditor taskInitiatorEditor(id, m_database, this);
 
+    if (taskInitiatorEditor.exec() == QDialog::Accepted) {
+        load();
+    }
 }
 
 void TaskInitiators::deleteInitiator() {

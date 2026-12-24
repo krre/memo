@@ -751,39 +751,57 @@ Copyright © %7, Владимир Зарыпов</translation>
     </message>
 </context>
 <context>
+    <name>TaskInitiatorEditor</name>
+    <message>
+        <location filename="../src/ui/window/tasks/TaskInitiatorEditor.cpp" line="8"/>
+        <source>Task Initiator</source>
+        <translation>Инициатор задачи</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/tasks/TaskInitiatorEditor.cpp" line="14"/>
+        <source>Group:</source>
+        <translation>Группа:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/tasks/TaskInitiatorEditor.cpp" line="15"/>
+        <source>Name:</source>
+        <translation>Имя:</translation>
+    </message>
+</context>
+<context>
     <name>TaskInitiators</name>
     <message>
-        <location filename="../src/ui/window/tasks/TaskInitiators.cpp" line="11"/>
+        <location filename="../src/ui/window/tasks/TaskInitiators.cpp" line="12"/>
         <source>Task Initiators</source>
         <translation>Инициаторы задач</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/TaskInitiators.cpp" line="34"/>
+        <location filename="../src/ui/window/tasks/TaskInitiators.cpp" line="44"/>
         <source>Are you want to delete initiator?</source>
         <translation>Вы желаете удалить инициатора?</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/TaskInitiators.cpp" line="48"/>
+        <location filename="../src/ui/window/tasks/TaskInitiators.cpp" line="58"/>
         <source>Group</source>
         <translation>Группа</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/TaskInitiators.cpp" line="48"/>
+        <location filename="../src/ui/window/tasks/TaskInitiators.cpp" line="58"/>
         <source>Name</source>
         <translation>Имя</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/TaskInitiators.cpp" line="57"/>
+        <location filename="../src/ui/window/tasks/TaskInitiators.cpp" line="67"/>
         <source>Add...</source>
         <translation>Добавить...</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/TaskInitiators.cpp" line="60"/>
+        <location filename="../src/ui/window/tasks/TaskInitiators.cpp" line="70"/>
         <source>Edit...</source>
         <translation>Изменить...</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/TaskInitiators.cpp" line="64"/>
+        <location filename="../src/ui/window/tasks/TaskInitiators.cpp" line="74"/>
         <source>Delete...</source>
         <translation>Удалить...</translation>
     </message>
