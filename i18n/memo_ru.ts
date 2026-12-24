@@ -753,9 +753,39 @@ Copyright © %7, Владимир Зарыпов</translation>
 <context>
     <name>TaskInitiators</name>
     <message>
-        <location filename="../src/ui/window/tasks/TaskInitiators.cpp" line="4"/>
+        <location filename="../src/ui/window/tasks/TaskInitiators.cpp" line="11"/>
         <source>Task Initiators</source>
         <translation>Инициаторы задач</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/tasks/TaskInitiators.cpp" line="34"/>
+        <source>Are you want to delete initiator?</source>
+        <translation>Вы желаете удалить инициатора?</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/tasks/TaskInitiators.cpp" line="48"/>
+        <source>Group</source>
+        <translation>Группа</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/tasks/TaskInitiators.cpp" line="48"/>
+        <source>Name</source>
+        <translation>Имя</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/tasks/TaskInitiators.cpp" line="57"/>
+        <source>Add...</source>
+        <translation>Добавить...</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/tasks/TaskInitiators.cpp" line="60"/>
+        <source>Edit...</source>
+        <translation>Изменить...</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/tasks/TaskInitiators.cpp" line="64"/>
+        <source>Delete...</source>
+        <translation>Удалить...</translation>
     </message>
 </context>
 <context>
