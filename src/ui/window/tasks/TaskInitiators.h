@@ -6,6 +6,7 @@ class QVBoxLayout;
 
 class Database;
 class TableWidget;
+class TaskInitiator;
 
 class TaskInitiators : public StandardWindow {
     Q_OBJECT
@@ -20,6 +21,8 @@ private slots:
     void edit();
     void deleteInitiator();
 
+    void updateButtonsState();
+
 private:
     enum class Column {
         Id,
@@ -31,6 +34,7 @@ private:
     QVBoxLayout* createButtons();
 
     void load();
+    void addRow(const TaskInitiator& initiator);
 
     Database* m_database = nullptr;
 
