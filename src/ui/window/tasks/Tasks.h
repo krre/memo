@@ -21,6 +21,7 @@ private slots:
     void deleteTask();
 
     void openGroups();
+    void openInitiators();
 
 private:
     enum class Column {

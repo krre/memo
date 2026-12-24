@@ -1,6 +1,7 @@
 #include "Tasks.h"
 #include "TaskEditor.h"
 #include "TaskGroups.h"
+#include "TaskInitiators.h"
 #include "ui/widget/TableWidget.h"
 #include "database/Database.h"
 #include "core/Application.h"
@@ -60,6 +61,11 @@ void Tasks::openGroups() {
     groups->show();
 }
 
+void Tasks::openInitiators() {
+    auto initiators = new TaskInitiators(m_database, settings());
+    initiators->show();
+}
+
 TableWidget* Tasks::createTable() {
     QStringList labels = { "Id", tr("Date"), tr("Initiator"), tr("Name"), tr("Completed") };
     m_table = new TableWidget(labels);
@@ -84,11 +90,15 @@ QVBoxLayout* Tasks::createButtons() {
     auto groupsButton = new QPushButton(tr("Groups..."));
     connect(groupsButton, &QPushButton::clicked, this, &Tasks::openGroups);
 
+    auto initiatorsButton = new QPushButton(tr("Initiators..."));
+    connect(initiatorsButton, &QPushButton::clicked, this, &Tasks::openInitiators);
+
     auto buttonLayout = new QVBoxLayout;
     buttonLayout->addWidget(addButton);
     buttonLayout->addWidget(m_editButton);
     buttonLayout->addWidget(m_deleteButton);
     buttonLayout->addWidget(groupsButton);
+    buttonLayout->addWidget(initiatorsButton);
     buttonLayout->addStretch();
 
     return buttonLayout;
