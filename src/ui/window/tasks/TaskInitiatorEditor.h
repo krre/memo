@@ -12,6 +12,9 @@ class TaskInitiatorEditor : public StandardDialog {
 public:
     TaskInitiatorEditor(Id id, Database* database, QWidget* parent = nullptr);
 
+public slots:
+    void accept() override;
+
 private:
     void load(Id id);
 
