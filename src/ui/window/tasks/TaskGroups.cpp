@@ -59,6 +59,7 @@ void TaskGroups::load() {
     }
 
     m_table->blockSignals(isBlocked);
+    m_table->selectRow(0);
 }
 
 void TaskGroups::updateButtonsState() {
