@@ -5,6 +5,8 @@
 #include <QLineEdit>
 #include <QPlainTextEdit>
 #include <QCheckBox>
+#include <QPushButton>
+#include <QDialogButtonBox>
 #include <QFormLayout>
 
 TaskEditor::TaskEditor(Id id, Database* database, QWidget* parent)
@@ -75,6 +77,8 @@ void TaskEditor::changeInitiatorGroup(int index) {
             m_initiatorComboBox->addItem(initiator.name, initiator.id.value());
         }
     }
+
+    buttonBox()->button(QDialogButtonBox::Ok)->setEnabled(m_initiatorComboBox->count());
 }
 
 void TaskEditor::load(Id id) {
