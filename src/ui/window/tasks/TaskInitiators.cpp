@@ -110,7 +110,7 @@ void TaskInitiators::addRow(const TaskInitiator& initiator) {
     m_table->insertRow(m_table->rowCount());
     const int lastRowIndex = m_table->rowCount() - 1;
 
-    m_table->setItem(lastRowIndex, int(Column::Id), new QTableWidgetItem(initiator.id.toString()));
+    m_table->setItem(lastRowIndex, int(Column::Id), new IdTableWidgetItem(initiator.id));
     m_table->setItem(lastRowIndex, int(Column::Group), new QTableWidgetItem(initiator.groupName));
     m_table->setItem(lastRowIndex, int(Column::Name), new QTableWidgetItem(initiator.name));
 }

@@ -125,17 +125,11 @@ void Birthdays::addRow(const Birthday& birthday) {
     m_table->insertRow(m_table->rowCount());
     const int lastRowIndex = m_table->rowCount() - 1;
 
-    m_table->setItem(lastRowIndex, int(Column::Id), new QTableWidgetItem(birthday.id.toString()));
-    m_table->setItem(lastRowIndex, int(Column::Date), new QTableWidgetItem(birthday.date.toString(Birthday::DateFormat)));
+    m_table->setItem(lastRowIndex, int(Column::Id), new IdTableWidgetItem(birthday.id));
+    m_table->setItem(lastRowIndex, int(Column::Date), new DateTableWidgetItem(birthday.date));
     m_table->setItem(lastRowIndex, int(Column::Name), new QTableWidgetItem(birthday.name));
-
-    auto ageItem = new QTableWidgetItem(QString::number(age(birthday.date)));
-    ageItem->setFlags(ageItem->flags() ^ Qt::ItemIsEditable);
-    m_table->setItem(lastRowIndex, int(Column::Age), ageItem);
-
-    auto daysLeftItem = new QTableWidgetItem(QString::number(daysToBirthday(birthday.date)));
-    daysLeftItem->setFlags(daysLeftItem->flags() ^ Qt::ItemIsEditable);
-    m_table->setItem(lastRowIndex, int(Column::DaysLeft), daysLeftItem);
+    m_table->setItem(lastRowIndex, int(Column::Age), new ReadOnlyTableWidgetItem(QString::number(age(birthday.date))));
+    m_table->setItem(lastRowIndex, int(Column::DaysLeft), new ReadOnlyTableWidgetItem(QString::number(daysToBirthday(birthday.date))));
 }
 
 int Birthdays::age(const QDate& birthday) {

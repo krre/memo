@@ -14,42 +14,42 @@
         <translation>Вы желаете удалить день рождения?</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/Birthdays.cpp" line="166"/>
+        <location filename="../src/ui/window/Birthdays.cpp" line="161"/>
         <source>Date</source>
         <translation>Дата</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/Birthdays.cpp" line="166"/>
+        <location filename="../src/ui/window/Birthdays.cpp" line="161"/>
         <source>Name</source>
         <translation>Имя</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/Birthdays.cpp" line="166"/>
+        <location filename="../src/ui/window/Birthdays.cpp" line="161"/>
         <source>Age</source>
         <translation>Возраст</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/Birthdays.cpp" line="166"/>
+        <location filename="../src/ui/window/Birthdays.cpp" line="161"/>
         <source>Days left</source>
         <translation>Осталось дней</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/Birthdays.cpp" line="184"/>
+        <location filename="../src/ui/window/Birthdays.cpp" line="179"/>
         <source>Add</source>
         <translation>Добавить</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/Birthdays.cpp" line="187"/>
+        <location filename="../src/ui/window/Birthdays.cpp" line="182"/>
         <source>Edit</source>
         <translation>Изменить</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/Birthdays.cpp" line="191"/>
+        <location filename="../src/ui/window/Birthdays.cpp" line="186"/>
         <source>Delete...</source>
         <translation>Удалить...</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/Birthdays.cpp" line="195"/>
+        <location filename="../src/ui/window/Birthdays.cpp" line="190"/>
         <source>Today</source>
         <translation>Сегодня</translation>
     </message>
@@ -549,6 +549,16 @@ Copyright © %7, Владимир Зарыпов</translation>
         <source>Repeat</source>
         <translation>Повторять</translation>
     </message>
+    <message>
+        <location filename="../src/ui/widget/TableWidget.h" line="20"/>
+        <source>Yes</source>
+        <translation>Да</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/widget/TableWidget.h" line="20"/>
+        <source>No</source>
+        <translation>Нет</translation>
+    </message>
 </context>
 <context>
     <name>RecentFilesMenu</name>
@@ -609,69 +619,67 @@ Copyright © %7, Владимир Зарыпов</translation>
 <context>
     <name>Reminders</name>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="57"/>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="30"/>
         <source>Reminders</source>
         <translation>Напоминания</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="89"/>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="62"/>
         <source>Are you want to delete reminder?</source>
         <translation>Вы желаете удалить напоминание?</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="109"/>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="82"/>
         <source>Name</source>
         <translation>Название</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="109"/>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="82"/>
         <source>Mode</source>
         <translation>Режим</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="109"/>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="82"/>
         <source>Enabled</source>
         <translation>Включено</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="109"/>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="82"/>
         <source>Term</source>
         <translation>Срок</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="109"/>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="82"/>
         <source>Days left</source>
         <translation>Осталось дней</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="109"/>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="82"/>
         <source>ID</source>
         <translation>ИД</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="120"/>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="93"/>
         <source>Add...</source>
         <translation>Добавить...</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="123"/>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="96"/>
         <source>Edit...</source>
         <translation>Изменить...</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="127"/>
+        <location filename="../src/ui/window/reminders/Reminders.cpp" line="100"/>
         <source>Delete...</source>
         <translation>Удалить...</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="164"/>
         <source>Yes</source>
-        <translation>Да</translation>
+        <translation type="vanished">Да</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/reminders/Reminders.cpp" line="164"/>
         <source>No</source>
-        <translation>Нет</translation>
+        <translation type="vanished">Нет</translation>
     </message>
 </context>
 <context>
@@ -824,64 +832,62 @@ Copyright © %7, Владимир Зарыпов</translation>
         <translation>Вы желаете удалить задачу?</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/Tasks.cpp" line="70"/>
+        <location filename="../src/ui/window/tasks/Tasks.cpp" line="76"/>
         <source>Date</source>
         <translation>Дата</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/Tasks.cpp" line="70"/>
+        <location filename="../src/ui/window/tasks/Tasks.cpp" line="76"/>
         <source>Initiator</source>
         <translation>Инициатор</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/Tasks.cpp" line="70"/>
+        <location filename="../src/ui/window/tasks/Tasks.cpp" line="76"/>
         <source>Name</source>
         <translation>Название</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/Tasks.cpp" line="70"/>
+        <location filename="../src/ui/window/tasks/Tasks.cpp" line="76"/>
         <source>Completed</source>
         <translation>Завершено</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/Tasks.cpp" line="70"/>
+        <location filename="../src/ui/window/tasks/Tasks.cpp" line="76"/>
         <source>Group</source>
         <translation>Группа</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/Tasks.cpp" line="79"/>
+        <location filename="../src/ui/window/tasks/Tasks.cpp" line="88"/>
         <source>Add...</source>
         <translation>Добавить...</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/Tasks.cpp" line="82"/>
+        <location filename="../src/ui/window/tasks/Tasks.cpp" line="91"/>
         <source>Edit...</source>
         <translation>Изменить...</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/Tasks.cpp" line="86"/>
+        <location filename="../src/ui/window/tasks/Tasks.cpp" line="95"/>
         <source>Delete...</source>
         <translation>Удалить...</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/Tasks.cpp" line="90"/>
+        <location filename="../src/ui/window/tasks/Tasks.cpp" line="99"/>
         <source>Groups...</source>
         <translation>Группы...</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/Tasks.cpp" line="93"/>
+        <location filename="../src/ui/window/tasks/Tasks.cpp" line="102"/>
         <source>Initiators...</source>
         <translation>Инициаторы...</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/Tasks.cpp" line="138"/>
         <source>Yes</source>
-        <translation>Да</translation>
+        <translation type="vanished">Да</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/Tasks.cpp" line="138"/>
         <source>No</source>
-        <translation>Нет</translation>
+        <translation type="vanished">Нет</translation>
     </message>
 </context>
 <context>

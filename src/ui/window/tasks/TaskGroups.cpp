@@ -117,6 +117,6 @@ void TaskGroups::addRow(const TaskGroup& group) {
     m_table->insertRow(m_table->rowCount());
     const int lastRowIndex = m_table->rowCount() - 1;
 
-    m_table->setItem(lastRowIndex, int(Column::Id), new QTableWidgetItem(group.id.toString()));
+    m_table->setItem(lastRowIndex, int(Column::Id), new IdTableWidgetItem(group.id));
     m_table->setItem(lastRowIndex, int(Column::Name), new QTableWidgetItem(group.name));
 }

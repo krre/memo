@@ -8,33 +8,6 @@
 #include <QMessageBox>
 #include <QVBoxLayout>
 
-class IdTableWidgetItem : public QTableWidgetItem {
-public:
-    explicit IdTableWidgetItem(const Reminder& reminder) {
-        int id = reminder.id.value();
-        setText(QString::number(id));
-        setData(Qt::UserRole, id);
-    }
-
-    bool operator<(const QTableWidgetItem& other) const override {
-        return data(Qt::UserRole).toInt() < other.data(Qt::UserRole).toInt();
-    }
-};
-
-class TermTableWidgetItem : public QTableWidgetItem {
-public:
-    explicit TermTableWidgetItem(const Reminder& reminder) {
-        if (reminder.mode == Reminder::Mode::Once && reminder.term.isValid()) {
-            setText(reminder.term.toString(Reminder::TermFormat));
-            setData(Qt::UserRole, reminder.term);
-        }
-    }
-
-    bool operator<(const QTableWidgetItem& other) const override {
-        return data(Qt::UserRole).toDate() < other.data(Qt::UserRole).toDate();
-    }
-};
-
 class DaysLeftTableWidgetItem : public QTableWidgetItem {
 public:
     explicit DaysLeftTableWidgetItem(const Reminder& reminder) {
@@ -156,10 +129,10 @@ void Reminders::addRow(const Reminder& reminder) {
     m_table->insertRow(m_table->rowCount());
     const int lastRowIndex = m_table->rowCount() - 1;
 
-    m_table->setItem(lastRowIndex, int(Column::Id), new IdTableWidgetItem(reminder));
+    m_table->setItem(lastRowIndex, int(Column::Id), new IdTableWidgetItem(reminder.id));
     m_table->setItem(lastRowIndex, int(Column::Name), new QTableWidgetItem(reminder.name));
     m_table->setItem(lastRowIndex, int(Column::Mode), new QTableWidgetItem(Reminder::modeToString(reminder.mode)));
-    m_table->setItem(lastRowIndex, int(Column::Term), new TermTableWidgetItem(reminder));
+    m_table->setItem(lastRowIndex, int(Column::Term), new DateTableWidgetItem(reminder.mode == Reminder::Mode::Once ? reminder.term : QDate()));
     m_table->setItem(lastRowIndex, int(Column::DaysLeft), new DaysLeftTableWidgetItem(reminder));
-    m_table->setItem(lastRowIndex, int(Column::Enabled), new QTableWidgetItem(reminder.enabled ? tr("Yes") : tr("No")));
+    m_table->setItem(lastRowIndex, int(Column::Enabled), new BoolTableWidgetItem(reminder.enabled));
 }
