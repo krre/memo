@@ -8,6 +8,7 @@
 
 constexpr auto BirthdayDateFormat = "yyyy-MM-dd";
 constexpr auto ReminderDateFormat = "yyyy-MM-dd";
+constexpr auto TaskDateFormat = "yyyy-MM-dd";
 
 Database::Database(QObject* parent) : QObject(parent) {
     m_db = QSqlDatabase::addDatabase("QSQLITE");
@@ -347,6 +348,66 @@ QList<TaskInitiator> Database::taskInitiators() const {
     return result;
 }
 
+Id Database::insertTask(const Task& task) const {
+    QVariantMap params = {
+        { "initiator_id", task.initiatorId.value() },
+        { "date", task.date.toString(TaskDateFormat) },
+        { "name", task.name },
+        { "description", task.description },
+        { "completed", task.completed }
+    };
+
+    QSqlQuery query = exec("INSERT INTO tasks (initiator_id, date, name, description, completed) VALUES (:initiator_id, :date, :name, :description, :completed)", params);
+    return query.lastInsertId().toLongLong();
+}
+
+void Database::updateTask(const Task& task) const {
+    QVariantMap params = {
+        { "id", task.id.value() },
+        { "initiator_id", task.initiatorId.value() },
+        { "date", task.date.toString(TaskDateFormat) },
+        { "name", task.name },
+        { "description", task.description },
+        { "completed", task.completed }
+    };
+
+    exec("UPDATE tasks SET initiator_id = :initiator_id, date = :date, name = :name, description = :description, completed = :completed WHERE id = :id", params);
+}
+
+void Database::removeTask(Id id) const {
+    exec("DELETE FROM tasks WHERE id = :id", { { "id", id.value() } });
+}
+
+Task Database::task(Id id) const {
+    QSqlQuery query = exec(
+        "SELECT t.*, tg.id AS group_id, tg.name AS group_name, ti.name AS initiator "
+        "FROM tasks AS t "
+            "JOIN task_initiators AS ti ON ti.id = t.initiator_id "
+            "JOIN task_groups AS tg ON tg.id = ti.group_id "
+        "WHERE t.id = :id",
+        { { "id", id.value() } });
+    query.next();
+    return queryToTask(query);
+}
+
+QList<Task> Database::tasks() const {
+    QList<Task> result;
+
+    QSqlQuery query = exec(
+        "SELECT t.*, tg.id AS group_id, tg.name AS group_name, ti.name AS initiator "
+        "FROM tasks AS t "
+            "JOIN task_initiators AS ti ON ti.id = t.initiator_id "
+            "JOIN task_groups AS tg ON tg.id = ti.group_id "
+        "ORDER BY group_name, initiator, t.id"
+    );
+
+    while (query.next()) {
+        result.append(queryToTask(query));
+    }
+
+    return result;
+}
+
 void Database::updateMetaValue(Meta::Field field, const QVariant& value) const {
     exec(QString("UPDATE meta SET %1 = :value").arg(Meta::fieldName(field)), { { "value", value } });
 }
@@ -421,6 +482,21 @@ TaskInitiator Database::queryToTaskInitiator(const QSqlQuery& query) const {
     result.groupId = query.value("group_id").toInt();
     result.groupName = query.value("group_name").toString();
     result.name = query.value("name").toString();
+
+    return result;
+}
+
+Task Database::queryToTask(const QSqlQuery& query) const {
+    Task result;
+    result.id = query.value("id").toInt();
+    result.groupId = query.value("group_id").toInt();
+    result.initiatorId = query.value("initiator_id").toInt();
+    result.groupName = query.value("group_name").toString();
+    result.initiator = query.value("initiator").toString();
+    result.date = QDate::fromString(query.value("date").toString(), TaskDateFormat);
+    result.name = query.value("name").toString();
+    result.description = query.value("description").toString();
+    result.completed = query.value("completed").toBool();
 
     return result;
 }

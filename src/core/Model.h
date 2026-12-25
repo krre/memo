@@ -131,3 +131,17 @@ struct TaskInitiator {
     QString groupName;
     QString name;
 };
+
+struct Task {
+    static constexpr auto DateFormat = "dd.MM.yyyy";
+
+    Id id;
+    Id groupId;
+    Id initiatorId;
+    QDate date;
+    QString groupName;
+    QString initiator;
+    QString name;
+    QString description;
+    bool completed;
+};
