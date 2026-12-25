@@ -125,14 +125,9 @@ void Birthdays::addRow(const Birthday& birthday) {
     m_table->insertRow(m_table->rowCount());
     const int lastRowIndex = m_table->rowCount() - 1;
 
-    auto idItem = new QTableWidgetItem(birthday.id.toString());
-    m_table->setItem(lastRowIndex, int(Column::Id), idItem);
-
-    auto dateItem = new QTableWidgetItem(birthday.date.toString(Birthday::DateFormat));
-    m_table->setItem(lastRowIndex, int(Column::Date), dateItem);
-
-    auto nameItem = new QTableWidgetItem(birthday.name);
-    m_table->setItem(lastRowIndex, int(Column::Name), nameItem);
+    m_table->setItem(lastRowIndex, int(Column::Id), new QTableWidgetItem(birthday.id.toString()));
+    m_table->setItem(lastRowIndex, int(Column::Date), new QTableWidgetItem(birthday.date.toString(Birthday::DateFormat)));
+    m_table->setItem(lastRowIndex, int(Column::Name), new QTableWidgetItem(birthday.name));
 
     auto ageItem = new QTableWidgetItem(QString::number(age(birthday.date)));
     ageItem->setFlags(ageItem->flags() ^ Qt::ItemIsEditable);
