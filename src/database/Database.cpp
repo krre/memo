@@ -6,9 +6,7 @@
 #include <QSqlError>
 #include <QSqlQuery>
 
-constexpr auto BirthdayDateFormat = "yyyy-MM-dd";
-constexpr auto ReminderDateFormat = "yyyy-MM-dd";
-constexpr auto TaskDateFormat = "yyyy-MM-dd";
+constexpr auto DateFormat = "yyyy-MM-dd";
 
 Database::Database(QObject* parent) : QObject(parent) {
     m_db = QSqlDatabase::addDatabase("QSQLITE");
@@ -119,7 +117,7 @@ QVariant Database::noteValue(Id id, Note::Field field) const {
 
 Id Database::insertBirthday(const Birthday& birthday) const {
     QVariantMap params = {
-        { "date", birthday.date.toString(BirthdayDateFormat) },
+        { "date", birthday.date.toString(DateFormat) },
         { "name", birthday.name }
     };
 
@@ -130,7 +128,7 @@ Id Database::insertBirthday(const Birthday& birthday) const {
 void Database::updateBirthday(const Birthday& birthday) const {
     QVariantMap params = {
         { "id", birthday.id.value() },
-        { "date", birthday.date.toString(BirthdayDateFormat) },
+        { "date", birthday.date.toString(DateFormat) },
         { "name", birthday.name }
     };
 
@@ -156,7 +154,7 @@ QList<Birthday> Database::birthdays(const QDate& date) const {
     while (query.next()) {
         Birthday birthday;
         birthday.id = query.value("id").toInt();
-        birthday.date = QDate::fromString(query.value("date").toString(), BirthdayDateFormat);
+        birthday.date = QDate::fromString(query.value("date").toString(), DateFormat);
         birthday.name = query.value("name").toString();
 
         result.append(birthday);
@@ -180,7 +178,7 @@ Id Database::insertReminder(const Reminder& reminder) const {
         { "name", reminder.name },
         { "description", reminder.description },
         { "mode", int(reminder.mode) },
-        { "term", reminder.term.toString(ReminderDateFormat) },
+        { "term", reminder.term.toString(DateFormat) },
         { "dom", Reminder::daysToJson(reminder.daysOfMonth) },
         { "dow", Reminder::daysToJson(reminder.daysOfWeek) },
         { "enabled", reminder.enabled }
@@ -196,7 +194,7 @@ void Database::updateReminder(const Reminder& reminder) const {
         { "name", reminder.name },
         { "description", reminder.description },
         { "mode", int(reminder.mode) },
-        { "term", reminder.term.toString(ReminderDateFormat) },
+        { "term", reminder.term.toString(DateFormat) },
         { "dom", Reminder::daysToJson(reminder.daysOfMonth) },
         { "dow", Reminder::daysToJson(reminder.daysOfWeek) },
         { "enabled", reminder.enabled }
@@ -351,7 +349,7 @@ QList<TaskInitiator> Database::taskInitiators() const {
 Id Database::insertTask(const Task& task) const {
     QVariantMap params = {
         { "initiator_id", task.initiatorId.value() },
-        { "date", task.date.toString(TaskDateFormat) },
+        { "date", task.date.toString(DateFormat) },
         { "name", task.name },
         { "description", task.description },
         { "completed", task.completed }
@@ -365,7 +363,7 @@ void Database::updateTask(const Task& task) const {
     QVariantMap params = {
         { "id", task.id.value() },
         { "initiator_id", task.initiatorId.value() },
-        { "date", task.date.toString(TaskDateFormat) },
+        { "date", task.date.toString(DateFormat) },
         { "name", task.name },
         { "description", task.description },
         { "completed", task.completed }
@@ -468,7 +466,7 @@ Reminder Database::queryToReminder(const QSqlQuery& query) const {
     result.name = query.value("name").toString();
     result.description = query.value("description").toString();
     result.mode = static_cast<Reminder::Mode>(query.value("mode").toInt());
-    result.term = QDate::fromString(query.value("term").toString(), ReminderDateFormat);
+    result.term = QDate::fromString(query.value("term").toString(), DateFormat);
     result.daysOfMonth = Reminder::jsonToDays(query.value("dom").toString());
     result.daysOfWeek = Reminder::jsonToDays(query.value("dow").toString());
     result.enabled = query.value("enabled").toBool();
@@ -493,7 +491,7 @@ Task Database::queryToTask(const QSqlQuery& query) const {
     result.initiatorId = query.value("initiator_id").toInt();
     result.groupName = query.value("group_name").toString();
     result.initiator = query.value("initiator").toString();
-    result.date = QDate::fromString(query.value("date").toString(), TaskDateFormat);
+    result.date = QDate::fromString(query.value("date").toString(), DateFormat);
     result.name = query.value("name").toString();
     result.description = query.value("description").toString();
     result.completed = query.value("completed").toBool();
