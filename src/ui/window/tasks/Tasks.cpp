@@ -130,21 +130,10 @@ void Tasks::addRow(const Task& task) {
     m_table->insertRow(m_table->rowCount());
     const int lastRowIndex = m_table->rowCount() - 1;
 
-    auto idItem = new QTableWidgetItem(task.id.toString());
-    m_table->setItem(lastRowIndex, int(Column::Id), idItem);
-
-    auto dateItem = new QTableWidgetItem(task.date.toString(Task::DateFormat));
-    m_table->setItem(lastRowIndex, int(Column::Date), dateItem);
-
-    auto groupItem = new QTableWidgetItem(task.groupName);
-    m_table->setItem(lastRowIndex, int(Column::Group), groupItem);
-
-    auto initiatorItem = new QTableWidgetItem(task.initiator);
-    m_table->setItem(lastRowIndex, int(Column::Initiator), initiatorItem);
-
-    auto nameItem = new QTableWidgetItem(task.name);
-    m_table->setItem(lastRowIndex, int(Column::Name), nameItem);
-
-    auto competedItem = new QTableWidgetItem(task.completed ? tr("Yes") : tr("No"));
-    m_table->setItem(lastRowIndex, int(Column::Completed), competedItem);
+    m_table->setItem(lastRowIndex, int(Column::Id), new QTableWidgetItem(task.id.toString()));
+    m_table->setItem(lastRowIndex, int(Column::Date), new QTableWidgetItem(task.date.toString(Task::DateFormat)));
+    m_table->setItem(lastRowIndex, int(Column::Group), new QTableWidgetItem(task.groupName));
+    m_table->setItem(lastRowIndex, int(Column::Initiator), new QTableWidgetItem(task.initiator));
+    m_table->setItem(lastRowIndex, int(Column::Name), new QTableWidgetItem(task.name));
+    m_table->setItem(lastRowIndex, int(Column::Completed), new QTableWidgetItem(task.completed ? tr("Yes") : tr("No")));
 }
