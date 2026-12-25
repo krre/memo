@@ -66,11 +66,20 @@ void Tasks::openInitiators() {
     initiators->show();
 }
 
+void Tasks::updateButtonsState() {
+    const bool isRowSelected = m_table->currentRow() >= 0;
+    m_editButton->setEnabled(isRowSelected);
+    m_deleteButton->setEnabled(isRowSelected);
+}
+
 TableWidget* Tasks::createTable() {
     QStringList labels = { "Id", tr("Date"), tr("Group"), tr("Initiator"), tr("Name"), tr("Completed") };
     m_table = new TableWidget(labels);
     m_table->horizontalHeader()->setSectionResizeMode(int(Column::Name), QHeaderView::ResizeMode::Stretch);
     m_table->setColumnHidden(int(Column::Id), true);
+
+    connect(m_table, &QTableWidget::currentCellChanged, this, &Tasks::updateButtonsState);
+    connect(m_table, &QTableWidget::doubleClicked, this, &Tasks::edit);
 
     return m_table;
 }
@@ -105,5 +114,36 @@ QVBoxLayout* Tasks::createButtons() {
 }
 
 void Tasks::load() {
+    m_table->setRowCount(0);
+    const bool isBlocked = m_table->blockSignals(true);
+    const auto initiators = m_database->tasks();
 
+    for (const auto& initiator : initiators) {
+        addRow(initiator);
+    }
+
+    m_table->blockSignals(isBlocked);
+}
+
+void Tasks::addRow(const Task& task) {
+    m_table->insertRow(m_table->rowCount());
+    const int lastRowIndex = m_table->rowCount() - 1;
+
+    auto idItem = new QTableWidgetItem(task.id.toString());
+    m_table->setItem(lastRowIndex, int(Column::Id), idItem);
+
+    auto dateItem = new QTableWidgetItem(task.date.toString(Task::DateFormat));
+    m_table->setItem(lastRowIndex, int(Column::Date), dateItem);
+
+    auto groupItem = new QTableWidgetItem(task.groupName);
+    m_table->setItem(lastRowIndex, int(Column::Group), groupItem);
+
+    auto initiatorItem = new QTableWidgetItem(task.initiator);
+    m_table->setItem(lastRowIndex, int(Column::Initiator), initiatorItem);
+
+    auto nameItem = new QTableWidgetItem(task.name);
+    m_table->setItem(lastRowIndex, int(Column::Name), nameItem);
+
+    auto competedItem = new QTableWidgetItem(task.completed ? tr("Yes") : tr("No"));
+    m_table->setItem(lastRowIndex, int(Column::Completed), competedItem);
 }
