@@ -123,6 +123,7 @@ void Tasks::load() {
     }
 
     m_table->blockSignals(isBlocked);
+    m_table->selectRow(0);
 }
 
 void Tasks::addRow(const Task& task) {

@@ -103,6 +103,7 @@ void TaskInitiators::load() {
     }
 
     m_table->blockSignals(isBlocked);
+    m_table->selectRow(0);
 }
 
 void TaskInitiators::addRow(const TaskInitiator& initiator) {
