@@ -677,32 +677,37 @@ Copyright © %7, Владимир Зарыпов</translation>
 <context>
     <name>TaskEditor</name>
     <message>
-        <location filename="../src/ui/window/tasks/TaskEditor.cpp" line="10"/>
+        <location filename="../src/ui/window/tasks/TaskEditor.cpp" line="12"/>
         <source>Task</source>
         <translation>Задача</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/TaskEditor.cpp" line="16"/>
+        <location filename="../src/ui/window/tasks/TaskEditor.cpp" line="26"/>
         <source>Completed</source>
         <translation>Завершено</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/TaskEditor.cpp" line="19"/>
+        <location filename="../src/ui/window/tasks/TaskEditor.cpp" line="29"/>
         <source>Date:</source>
         <translation>Дата:</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/TaskEditor.cpp" line="20"/>
+        <location filename="../src/ui/window/tasks/TaskEditor.cpp" line="30"/>
+        <source>Group:</source>
+        <translation>Группа:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/tasks/TaskEditor.cpp" line="31"/>
         <source>Initiator:</source>
         <translation>Инициатор:</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/TaskEditor.cpp" line="21"/>
+        <location filename="../src/ui/window/tasks/TaskEditor.cpp" line="32"/>
         <source>Name:</source>
         <translation>Название:</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/TaskEditor.cpp" line="22"/>
+        <location filename="../src/ui/window/tasks/TaskEditor.cpp" line="33"/>
         <source>Description:</source>
         <translation>Описание:</translation>
     </message>
@@ -867,6 +872,16 @@ Copyright © %7, Владимир Зарыпов</translation>
         <location filename="../src/ui/window/tasks/Tasks.cpp" line="93"/>
         <source>Initiators...</source>
         <translation>Инициаторы...</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/tasks/Tasks.cpp" line="138"/>
+        <source>Yes</source>
+        <translation>Да</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/tasks/Tasks.cpp" line="138"/>
+        <source>No</source>
+        <translation>Нет</translation>
     </message>
 </context>
 <context>
