@@ -3,6 +3,7 @@
 #include "core/Id.h"
 
 class QDateEdit;
+class QComboBox;
 class QLineEdit;
 class QPlainTextEdit;
 class QCheckBox;
@@ -14,6 +15,12 @@ class TaskEditor : public StandardDialog {
 public:
     TaskEditor(Id id, Database* database, QWidget* parent = nullptr);
 
+public slots:
+    void accept() override;
+
+private slots:
+    void changeInitiatorGroup(int index);
+
 private:
     void load(Id id);
 
@@ -21,7 +28,8 @@ private:
     Database* m_database = nullptr;
 
     QDateEdit* m_dateEdit = nullptr;
-    QLineEdit* m_initiatorEdit = nullptr;
+    QComboBox* m_groupComboBox = nullptr;
+    QComboBox* m_initiatorComboBox = nullptr;
     QLineEdit* m_nameEdit = nullptr;
     QPlainTextEdit* m_descriptionEdit = nullptr;
     QCheckBox* m_completedCheckBox = nullptr;
