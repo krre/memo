@@ -84,10 +84,9 @@ void Tasks::loadInitiators(int groupIndex) {
     m_initiatorComboBox->addItem(tr("All initiators"), 0);
 
     const auto initiators = m_database->taskInitiators();
+    Id groupId = m_groupComboBox->itemData(groupIndex).toInt();
 
     for (const auto& initiator : initiators) {
-        Id groupId = m_groupComboBox->itemData(groupIndex).toInt();
-
         if (groupId == 0 || groupId == initiator.groupId) {
             m_initiatorComboBox->addItem(initiator.name, initiator.id.value());
         }
@@ -99,10 +98,10 @@ void Tasks::loadTasks(int initiatorIndex) {
     const bool isBlocked = m_table->blockSignals(true);
     const auto tasks = m_database->tasks();
 
-    for (const auto& task : tasks) {
-        Id groupId = m_groupComboBox->currentData().toInt();
-        Id initiatorId = m_initiatorComboBox->itemData(initiatorIndex).toInt();
+    Id groupId = m_groupComboBox->currentData().toInt();
+    Id initiatorId = m_initiatorComboBox->itemData(initiatorIndex).toInt();
 
+    for (const auto& task : tasks) {
         if ((groupId == 0 || groupId == task.groupId) && (initiatorId == 0 || initiatorId == task.initiatorId)) {
             addRow(task);
         }
