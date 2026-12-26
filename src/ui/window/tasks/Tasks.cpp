@@ -6,6 +6,7 @@
 #include "database/Database.h"
 #include "core/Application.h"
 #include <QPushButton>
+#include <QComboBox>
 #include <QHeaderView>
 #include <QMessageBox>
 #include <QVBoxLayout>
@@ -13,12 +14,18 @@
 Tasks::Tasks(Database* database, Settings* settings) : StandardWindow(settings), m_database(database) {
     setWindowTitle(tr("Tasks"));
 
+    m_table = createTable();
+
     auto horizontalLayout = new QHBoxLayout;
-    horizontalLayout->addWidget(createTable());
+    horizontalLayout->addWidget(m_table);
     horizontalLayout->addLayout(createButtons());
 
-    setLayout(horizontalLayout);
-    load();
+    auto verticalLayout = new QVBoxLayout;
+    verticalLayout->addLayout(createFilters());
+    verticalLayout->addLayout(horizontalLayout);
+
+    setLayout(verticalLayout);
+    loadInitiators(0);
 }
 
 QString Tasks::settingsGroup() const {
@@ -29,7 +36,7 @@ void Tasks::add() {
     TaskEditor taskEditor({}, m_database, this);
 
     if (taskEditor.exec() == QDialog::Accepted) {
-        load();
+        loadTasks(m_initiatorComboBox->currentIndex());
     }
 }
 
@@ -38,7 +45,7 @@ void Tasks::edit() {
     TaskEditor taskEditor(id, m_database, this);
 
     if (taskEditor.exec() == QDialog::Accepted) {
-        load();
+        loadTasks(m_initiatorComboBox->currentIndex());
     }
 }
 
@@ -72,16 +79,72 @@ void Tasks::updateButtonsState() {
     m_deleteButton->setEnabled(isRowSelected);
 }
 
+void Tasks::loadInitiators(int groupIndex) {
+    m_initiatorComboBox->clear();
+    m_initiatorComboBox->addItem(tr("All initiators"), 0);
+
+    const auto initiators = m_database->taskInitiators();
+
+    for (const auto& initiator : initiators) {
+        Id groupId = m_groupComboBox->itemData(groupIndex).toInt();
+
+        if (groupId == 0 || groupId == initiator.groupId) {
+            m_initiatorComboBox->addItem(initiator.name, initiator.id.value());
+        }
+    }
+}
+
+void Tasks::loadTasks(int initiatorIndex) {
+    m_table->setRowCount(0);
+    const bool isBlocked = m_table->blockSignals(true);
+    const auto tasks = m_database->tasks();
+
+    for (const auto& task : tasks) {
+        Id groupId = m_groupComboBox->currentData().toInt();
+        Id initiatorId = m_initiatorComboBox->itemData(initiatorIndex).toInt();
+
+        if ((groupId == 0 || groupId == task.groupId) && (initiatorId == 0 || initiatorId == task.initiatorId)) {
+            addRow(task);
+        }
+    }
+
+    m_table->blockSignals(isBlocked);
+    m_table->selectRow(0);
+}
+
+QHBoxLayout* Tasks::createFilters() {
+    const auto groups = m_database->taskGroups();
+
+    m_groupComboBox = new QComboBox;
+    m_groupComboBox->addItem(tr("All groups"), 0);
+    connect(m_groupComboBox, &QComboBox::currentIndexChanged, this, &Tasks::loadInitiators);
+
+    for (const auto& group : groups) {
+        m_groupComboBox->addItem(group.name, group.id.value());
+    }
+
+    m_initiatorComboBox = new QComboBox;
+    m_initiatorComboBox->setSizeAdjustPolicy(QComboBox::AdjustToContents);
+    connect(m_initiatorComboBox, &QComboBox::currentIndexChanged, this, &Tasks::loadTasks);
+
+    auto filterLayout = new QHBoxLayout;
+    filterLayout->addWidget(m_groupComboBox);
+    filterLayout->addWidget(m_initiatorComboBox);
+    filterLayout->addStretch();
+
+    return filterLayout;
+}
+
 TableWidget* Tasks::createTable() {
     QStringList labels = { "Id", tr("Date"), tr("Group"), tr("Initiator"), tr("Name"), tr("Completed") };
-    m_table = new TableWidget(labels);
-    m_table->horizontalHeader()->setSectionResizeMode(int(Column::Name), QHeaderView::ResizeMode::Stretch);
-    m_table->setColumnHidden(int(Column::Id), true);
+    auto table = new TableWidget(labels);
+    table->horizontalHeader()->setSectionResizeMode(int(Column::Name), QHeaderView::ResizeMode::Stretch);
+    table->setColumnHidden(int(Column::Id), true);
 
-    connect(m_table, &QTableWidget::currentCellChanged, this, &Tasks::updateButtonsState);
-    connect(m_table, &QTableWidget::doubleClicked, this, &Tasks::edit);
+    connect(table, &QTableWidget::currentCellChanged, this, &Tasks::updateButtonsState);
+    connect(table, &QTableWidget::doubleClicked, this, &Tasks::edit);
 
-    return m_table;
+    return table;
 }
 
 QVBoxLayout* Tasks::createButtons() {
@@ -111,19 +174,6 @@ QVBoxLayout* Tasks::createButtons() {
     buttonLayout->addStretch();
 
     return buttonLayout;
-}
-
-void Tasks::load() {
-    m_table->setRowCount(0);
-    const bool isBlocked = m_table->blockSignals(true);
-    const auto initiators = m_database->tasks();
-
-    for (const auto& initiator : initiators) {
-        addRow(initiator);
-    }
-
-    m_table->blockSignals(isBlocked);
-    m_table->selectRow(0);
 }
 
 void Tasks::addRow(const Task& task) {
