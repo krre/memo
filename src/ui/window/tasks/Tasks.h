@@ -43,6 +43,12 @@ private:
         Completed
     };
 
+    enum class CompletedFilter {
+        All,
+        Uncompleted,
+        Completed
+    };
+
     QHBoxLayout* createFilters();
     TableWidget* createTable();
     QVBoxLayout* createButtons();
@@ -53,6 +59,7 @@ private:
 
     QComboBox* m_groupComboBox = nullptr;
     QComboBox* m_initiatorComboBox = nullptr;
+    QComboBox* m_completedTaskComboBox = nullptr;
 
     TableWidget* m_table = nullptr;
 

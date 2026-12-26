@@ -100,9 +100,14 @@ void Tasks::loadTasks(int initiatorIndex) {
 
     Id groupId = m_groupComboBox->currentData().toInt();
     Id initiatorId = m_initiatorComboBox->itemData(initiatorIndex).toInt();
+    CompletedFilter completedFilter = static_cast<CompletedFilter>(m_completedTaskComboBox->currentIndex());
 
     for (const auto& task : tasks) {
-        if ((groupId == 0 || groupId == task.groupId) && (initiatorId == 0 || initiatorId == task.initiatorId)) {
+        if ((groupId == 0 || groupId == task.groupId)
+            && (initiatorId == 0 || initiatorId == task.initiatorId)
+            && (completedFilter == CompletedFilter::All
+                || (completedFilter == CompletedFilter::Uncompleted && !task.completed)
+                || (completedFilter == CompletedFilter::Completed && task.completed))) {
             addRow(task);
         }
     }
@@ -126,9 +131,20 @@ QHBoxLayout* Tasks::createFilters() {
     m_initiatorComboBox->setSizeAdjustPolicy(QComboBox::AdjustToContents);
     connect(m_initiatorComboBox, &QComboBox::currentIndexChanged, this, &Tasks::loadTasks);
 
+    m_completedTaskComboBox = new QComboBox;
+    m_completedTaskComboBox->addItem(tr("All tasks"));
+    m_completedTaskComboBox->addItem(tr("Uncompleted"));
+    m_completedTaskComboBox->addItem(tr("Completed"));
+    m_completedTaskComboBox->setCurrentIndex(static_cast<int>(CompletedFilter::Uncompleted));
+
+    connect(m_completedTaskComboBox, &QComboBox::currentIndexChanged, this, [this] {
+        loadTasks(m_initiatorComboBox->currentIndex());
+    });
+
     auto filterLayout = new QHBoxLayout;
     filterLayout->addWidget(m_groupComboBox);
     filterLayout->addWidget(m_initiatorComboBox);
+    filterLayout->addWidget(m_completedTaskComboBox);
     filterLayout->addStretch();
 
     return filterLayout;
