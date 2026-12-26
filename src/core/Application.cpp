@@ -1,6 +1,7 @@
 #include "Application.h"
 #include "core/MessageHandler.h"
 #include "settings/FileSettings.h"
+#include <QIcon>
 #include <QTranslator>
 #include <QLibraryInfo>
 #include <QSettings>
@@ -13,6 +14,7 @@ Application::Application(int& argc, char* argv[]) : QApplication(argc, argv) {
 #endif
 
     setApplicationName(Application::Name);
+    setWindowIcon(QIcon(":/assets/logo/logo.png"));
     setQuitOnLastWindowClosed(false);
 
 #ifdef Q_OS_WIN

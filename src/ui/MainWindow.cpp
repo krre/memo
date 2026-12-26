@@ -35,7 +35,6 @@
 
 MainWindow::MainWindow() {
     setWindowTitle(Application::Name);
-    setWindowIcon(QIcon(":/assets/logo/logo.png"));
 
     m_fileSettings = new FileSettings(this);
 
