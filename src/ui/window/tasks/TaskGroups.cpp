@@ -43,7 +43,7 @@ void TaskGroups::deleteGroup() {
     int row = m_table->currentRow();
     Id id = m_table->item(row, int(Column::Id))->text().toInt();
 
-    m_database->removeTaskGroup(id);
+    m_database->deleteTaskGroup(id);
     m_table->removeRow(row);
 
     m_table->setCurrentCell(-1, 0);

@@ -127,7 +127,7 @@ void Outliner::removeNotes() {
     }
 
     for (Id id : std::as_const(ids)) {
-        m_database->removeNote(id);
+        m_database->deleteNote(id);
     }
 }
 

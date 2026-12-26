@@ -48,7 +48,7 @@ void TaskInitiators::deleteInitiator() {
     int row = m_table->currentRow();
     Id id = m_table->item(row, int(Column::Id))->text().toInt();
 
-    m_database->removeTaskInitiator(id);
+    m_database->deleteTaskInitiator(id);
     m_table->removeRow(row);
 
     m_table->setCurrentCell(-1, 0);

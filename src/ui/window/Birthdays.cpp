@@ -82,7 +82,7 @@ void Birthdays::deleteBirthday() {
     int row = m_table->currentRow();
     Id id = m_table->item(row, int(Column::Id))->text().toInt();
 
-    m_database->removeBirthday(id);
+    m_database->deleteBirthday(id);
     m_table->removeRow(row);
 
     m_table->setCurrentCell(-1, 0);

@@ -66,7 +66,7 @@ void Reminders::deleteRemind() {
     int row = m_table->currentRow();
     Id id = m_table->item(row, int(Column::Id))->text().toInt();
 
-    m_database->removeReminder(id);
+    m_database->deleteReminder(id);
     m_table->removeRow(row);
 
     m_table->setCurrentCell(-1, 0);

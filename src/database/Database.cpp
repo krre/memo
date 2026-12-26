@@ -79,7 +79,7 @@ Id Database::insertNote(Id parentId, int pos, int depth, const QString& title) c
     return query.lastInsertId().toLongLong();
 }
 
-void Database::removeNote(Id id) const {
+void Database::deleteNote(Id id) const {
     exec("DELETE FROM notes WHERE id = :id", { { "id", id.value() } });
 }
 
@@ -135,7 +135,7 @@ void Database::updateBirthday(const Birthday& birthday) const {
     exec("UPDATE birthdays SET date = :date, name = :name WHERE id = :id", params);
 }
 
-void Database::removeBirthday(Id id) const {
+void Database::deleteBirthday(Id id) const {
     exec("DELETE FROM birthdays WHERE id = :id", { { "id", id.value() } });
 }
 
@@ -203,7 +203,7 @@ void Database::updateReminder(const Reminder& reminder) const {
     exec("UPDATE reminders SET name = :name, description = :description, mode = :mode, term = :term, dom = :dom, dow = :dow, enabled = :enabled WHERE id = :id", params);
 }
 
-void Database::removeReminder(Id id) const {
+void Database::deleteReminder(Id id) const {
     exec("DELETE FROM reminders WHERE id = :id", { { "id", id.value() } });
 }
 
@@ -274,7 +274,7 @@ void Database::updateTaskGroup(const TaskGroup& taskGroup) const {
     exec("UPDATE task_groups SET name = :name WHERE id = :id", params);
 }
 
-void Database::removeTaskGroup(Id id) const {
+void Database::deleteTaskGroup(Id id) const {
     exec("DELETE FROM task_groups WHERE id = :id", { { "id", id.value() } });
 }
 
@@ -314,7 +314,7 @@ void Database::updateTaskInitiator(const TaskInitiator& taskInitiator) const {
     exec("UPDATE task_initiators SET group_id = :group_id, name = :name WHERE id = :id", params);
 }
 
-void Database::removeTaskInitiator(Id id) const {
+void Database::deleteTaskInitiator(Id id) const {
     exec("DELETE FROM task_initiators WHERE id = :id", { { "id", id.value() } });
 }
 
@@ -372,7 +372,7 @@ void Database::updateTask(const Task& task) const {
     exec("UPDATE tasks SET initiator_id = :initiator_id, date = :date, name = :name, description = :description, completed = :completed WHERE id = :id", params);
 }
 
-void Database::removeTask(Id id) const {
+void Database::deleteTask(Id id) const {
     exec("DELETE FROM tasks WHERE id = :id", { { "id", id.value() } });
 }
 

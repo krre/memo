@@ -57,7 +57,7 @@ void Tasks::deleteTask() {
     int row = m_table->currentRow();
     Id id = m_table->item(row, int(Column::Id))->text().toInt();
 
-    m_database->removeTask(id);
+    m_database->deleteTask(id);
     m_table->removeRow(row);
 
     m_table->setCurrentCell(-1, 0);
