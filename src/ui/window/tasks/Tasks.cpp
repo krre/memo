@@ -33,7 +33,7 @@ QString Tasks::settingsGroup() const {
 }
 
 void Tasks::add() {
-    TaskEditor taskEditor({}, m_database, this);
+    TaskEditor taskEditor(m_groupComboBox->currentData().toInt(), m_initiatorComboBox->currentData().toInt(), m_database, this);
 
     if (taskEditor.exec() == QDialog::Accepted) {
         loadTasks(m_initiatorComboBox->currentIndex());

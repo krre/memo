@@ -13,13 +13,15 @@ class Database;
 class TaskEditor : public StandardDialog {
     Q_OBJECT
 public:
+    TaskEditor(Id groupId, Id initiatorId, Database* database, QWidget* parent = nullptr);
     TaskEditor(Id id, Database* database, QWidget* parent = nullptr);
+    TaskEditor(Database* database, QWidget* parent = nullptr);
 
 public slots:
     void accept() override;
 
 private slots:
-    void changeInitiatorGroup(int index);
+    void loadInitiators(int groupIndex);
 
 private:
     void load(Id id);

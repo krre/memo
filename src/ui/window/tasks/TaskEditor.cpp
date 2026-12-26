@@ -9,8 +9,17 @@
 #include <QDialogButtonBox>
 #include <QFormLayout>
 
-TaskEditor::TaskEditor(Id id, Database* database, QWidget* parent)
-    : StandardDialog(parent), m_id(id), m_database(database) {
+TaskEditor::TaskEditor(Id groupId, Id initiatorId, Database* database, QWidget* parent) : TaskEditor(database, parent) {
+    m_groupComboBox->setCurrentIndex(m_groupComboBox->findData(groupId.value()));
+    m_initiatorComboBox->setCurrentIndex(m_initiatorComboBox->findData(initiatorId.value()));
+}
+
+TaskEditor::TaskEditor(Id id, Database* database, QWidget* parent) : TaskEditor(database, parent) {
+    m_id = id;
+    load(id);
+}
+
+TaskEditor::TaskEditor(Database* database, QWidget* parent) : StandardDialog(parent), m_database(database) {
     setWindowTitle(tr("Task"));
 
     m_dateEdit = new QDateEdit(QDate::currentDate());
@@ -42,12 +51,8 @@ TaskEditor::TaskEditor(Id id, Database* database, QWidget* parent)
     setContentLayout(layout, false);
     resizeToWidth(800);
 
-    connect(m_groupComboBox, &QComboBox::currentIndexChanged, this, &TaskEditor::changeInitiatorGroup);
-    changeInitiatorGroup(0);
-
-    if (id.isValid()) {
-        load(id);
-    }
+    connect(m_groupComboBox, &QComboBox::currentIndexChanged, this, &TaskEditor::loadInitiators);
+    loadInitiators(0);
 }
 
 void TaskEditor::accept() {
@@ -68,12 +73,13 @@ void TaskEditor::accept() {
     StandardDialog::accept();
 }
 
-void TaskEditor::changeInitiatorGroup(int index) {
-    const auto inititators = m_database->taskInitiators();
+void TaskEditor::loadInitiators(int groupIndex) {
     m_initiatorComboBox->clear();
+    const auto inititators = m_database->taskInitiators();
+    Id groupId = m_groupComboBox->currentData().toInt();
 
     for (const auto& initiator: inititators) {
-        if (initiator.groupId.value() == m_groupComboBox->currentData().toInt()) {
+        if (initiator.groupId == groupId) {
             m_initiatorComboBox->addItem(initiator.name, initiator.id.value());
         }
     }
@@ -82,10 +88,13 @@ void TaskEditor::changeInitiatorGroup(int index) {
 }
 
 void TaskEditor::load(Id id) {
+    if (!id.isValid()) return;
+
     Task task = m_database->task(id);
     m_id = task.id;
     m_dateEdit->setDate(task.date);
     m_groupComboBox->setCurrentIndex(m_groupComboBox->findData(task.groupId.value()));
+    m_initiatorComboBox->setCurrentIndex(m_initiatorComboBox->findData(task.initiatorId.value()));
     m_nameEdit->setText(task.name);
     m_descriptionEdit->setPlainText(task.description);
     m_completedCheckBox->setChecked(task.completed);
