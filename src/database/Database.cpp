@@ -320,7 +320,7 @@ void Database::deleteTaskInitiator(Id id) const {
 
 TaskInitiator Database::taskInitiator(Id id) const {
     QSqlQuery query = exec(
-        "SELECT t.*, tg.name AS group_name "
+        "SELECT t.*, tg.name AS group "
         "FROM task_initiators AS t "
             "JOIN task_groups AS tg ON tg.id = t.group_id "
         "WHERE t.id = :id",
@@ -333,10 +333,10 @@ QList<TaskInitiator> Database::taskInitiators() const {
     QList<TaskInitiator> result;
 
     QSqlQuery query = exec(
-        "SELECT t.*, tg.name AS group_name "
+        "SELECT t.*, tg.name AS group "
         "FROM task_initiators AS t "
         "JOIN task_groups AS tg ON tg.id = t.group_id "
-        "ORDER BY group_name, t.name"
+        "ORDER BY group, t.name"
     );
 
     while (query.next()) {
@@ -378,7 +378,7 @@ void Database::deleteTask(Id id) const {
 
 Task Database::task(Id id) const {
     QSqlQuery query = exec(
-        "SELECT t.*, tg.id AS group_id, tg.name AS group_name, ti.name AS initiator "
+        "SELECT t.*, tg.id AS group_id, tg.name AS group, ti.name AS initiator "
         "FROM tasks AS t "
             "JOIN task_initiators AS ti ON ti.id = t.initiator_id "
             "JOIN task_groups AS tg ON tg.id = ti.group_id "
@@ -392,11 +392,11 @@ QList<Task> Database::tasks() const {
     QList<Task> result;
 
     QSqlQuery query = exec(
-        "SELECT t.*, tg.id AS group_id, tg.name AS group_name, ti.name AS initiator "
+        "SELECT t.*, tg.id AS group_id, tg.name AS group, ti.name AS initiator "
         "FROM tasks AS t "
             "JOIN task_initiators AS ti ON ti.id = t.initiator_id "
             "JOIN task_groups AS tg ON tg.id = ti.group_id "
-        "ORDER BY group_name, initiator, t.id"
+        "ORDER BY group, initiator, t.id"
     );
 
     while (query.next()) {
@@ -478,7 +478,7 @@ TaskInitiator Database::queryToTaskInitiator(const QSqlQuery& query) const {
     TaskInitiator result;
     result.id = query.value("id").toInt();
     result.groupId = query.value("group_id").toInt();
-    result.groupName = query.value("group_name").toString();
+    result.groupName = query.value("group").toString();
     result.name = query.value("name").toString();
 
     return result;
@@ -489,7 +489,7 @@ Task Database::queryToTask(const QSqlQuery& query) const {
     result.id = query.value("id").toInt();
     result.groupId = query.value("group_id").toInt();
     result.initiatorId = query.value("initiator_id").toInt();
-    result.groupName = query.value("group_name").toString();
+    result.groupName = query.value("group").toString();
     result.initiator = query.value("initiator").toString();
     result.date = QDate::fromString(query.value("date").toString(), DateFormat);
     result.name = query.value("name").toString();
