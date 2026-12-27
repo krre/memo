@@ -14,6 +14,7 @@ public:
 private:
     static void exportBirthdays(const QString& dirPath, Database* database);
     static void exportReminders(const QString& dirPath, Database* database);
+    static void exportTasks(const QString& dirPath, Database* database);
 
     static void compressDir(const QString& dirPath);
 };
