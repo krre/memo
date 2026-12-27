@@ -478,7 +478,7 @@ TaskInitiator Database::queryToTaskInitiator(const QSqlQuery& query) const {
     TaskInitiator result;
     result.id = query.value("id").toInt();
     result.groupId = query.value("group_id").toInt();
-    result.groupName = query.value("group").toString();
+    result.group = query.value("group").toString();
     result.name = query.value("name").toString();
 
     return result;

@@ -128,7 +128,7 @@ struct TaskGroup {
 struct TaskInitiator {
     Id id;
     Id groupId;
-    QString groupName;
+    QString group;
     QString name;
 };
 
