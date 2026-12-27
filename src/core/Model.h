@@ -139,7 +139,7 @@ struct Task {
     Id groupId;
     Id initiatorId;
     QDate date;
-    QString groupName;
+    QString group;
     QString initiator;
     QString name;
     QString description;

@@ -77,7 +77,7 @@ void Exporter::exportTasks(const QString& dirPath, Database* database) {
 
     for (const auto& task : tasks) {
         stream << task.date.toString(Task::DateFormat) << " | "
-               << task.groupName << " | "
+               << task.group << " | "
                << task.initiator << " | "
                << task.name << " | "
                << task.description << " | "

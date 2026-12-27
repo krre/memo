@@ -197,7 +197,7 @@ void Tasks::addRow(const Task& task) {
 
     m_table->setItem(lastRowIndex, int(Column::Id), new IdTableWidgetItem(task.id));
     m_table->setItem(lastRowIndex, int(Column::Date), new DateTableWidgetItem(task.date));
-    m_table->setItem(lastRowIndex, int(Column::Group), new QTableWidgetItem(task.groupName));
+    m_table->setItem(lastRowIndex, int(Column::Group), new QTableWidgetItem(task.group));
     m_table->setItem(lastRowIndex, int(Column::Initiator), new QTableWidgetItem(task.initiator));
     m_table->setItem(lastRowIndex, int(Column::Name), new QTableWidgetItem(task.name));
     m_table->setItem(lastRowIndex, int(Column::Completed), new BoolTableWidgetItem(task.completed));

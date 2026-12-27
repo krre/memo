@@ -489,7 +489,7 @@ Task Database::queryToTask(const QSqlQuery& query) const {
     result.id = query.value("id").toInt();
     result.groupId = query.value("group_id").toInt();
     result.initiatorId = query.value("initiator_id").toInt();
-    result.groupName = query.value("group").toString();
+    result.group = query.value("group").toString();
     result.initiator = query.value("initiator").toString();
     result.date = QDate::fromString(query.value("date").toString(), DateFormat);
     result.name = query.value("name").toString();
