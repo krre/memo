@@ -12,15 +12,15 @@ QHttpServerResponse NotesHandler::buildResponse() {
     QJsonArray result;
 
     for (const Note& note : database()->notes()) {
-        QJsonObject obj;
-        obj["id"] = note.id.toJson();
-        obj["parentId"] = note.parentId.toJson();
-        obj["pos"] = note.pos;
-        obj["depth"] = note.depth;
-        obj["title"] = note.title;
-        obj["note"] = note.note;
+        QJsonObject params;
+        params["id"] = note.id.toJson();
+        params["parentId"] = note.parentId.toJson();
+        params["pos"] = note.pos;
+        params["depth"] = note.depth;
+        params["title"] = note.title;
+        params["note"] = note.note;
 
-        result.append(obj);
+        result.append(params);
     }
 
     return QHttpServerResponse(result);
