@@ -52,9 +52,8 @@ void TaskGroupTable::deleteGroup() {
 void TaskGroupTable::load() {
     m_table->setRowCount(0);
     const bool isBlocked = m_table->blockSignals(true);
-    const auto groups = m_database->taskGroups();
 
-    for (const auto& group : groups) {
+    for (const auto& group : m_database->taskGroups()) {
         addRow(group);
     }
 

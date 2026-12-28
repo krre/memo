@@ -114,9 +114,7 @@ void ReminderTable::load() {
     m_table->setRowCount(0);
     m_table->setSortingEnabled(false);
 
-    const auto reminders = m_database->reminders();
-
-    for (const auto& reminder : reminders) {
+    for (const auto& reminder : m_database->reminders()) {
         addRow(reminder);
     }
 

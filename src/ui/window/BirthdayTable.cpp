@@ -110,11 +110,9 @@ void BirthdayTable::onCellChanged(int row, int column) {
 void BirthdayTable::load() {
     m_table->setRowCount(0);
     const bool isBlocked = m_table->blockSignals(true);
-
     QDate date = m_todayCheckBox->isChecked() ? QDate::currentDate() : QDate();
-    const auto birthdays = m_database->birthdays(date);
 
-    for (const auto& birthday : birthdays) {
+    for (const auto& birthday : m_database->birthdays(date)) {
         addRow(birthday);
     }
 

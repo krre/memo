@@ -25,9 +25,7 @@ TaskEditor::TaskEditor(Database* database, QWidget* parent) : StandardDialog(par
     m_dateEdit = new QDateEdit(QDate::currentDate());
     m_groupComboBox = new QComboBox;
 
-    const auto groups = database->taskGroups();
-
-    for (const auto& group: groups) {
+    for (const auto& group: database->taskGroups()) {
         m_groupComboBox->addItem(group.name, group.id.value());
     }
 
@@ -75,10 +73,9 @@ void TaskEditor::accept() {
 
 void TaskEditor::loadInitiators(int groupIndex) {
     m_initiatorComboBox->clear();
-    const auto inititators = m_database->taskInitiators();
     Id groupId = m_groupComboBox->currentData().toInt();
 
-    for (const auto& initiator: inititators) {
+    for (const auto& initiator:  m_database->taskInitiators()) {
         if (initiator.groupId == groupId) {
             m_initiatorComboBox->addItem(initiator.name, initiator.id.value());
         }

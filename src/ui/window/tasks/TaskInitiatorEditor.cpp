@@ -10,9 +10,8 @@ TaskInitiatorEditor::TaskInitiatorEditor(Id id, Database* database, QWidget* par
     setWindowTitle(tr("Task Initiator"));
 
     m_groupComboBox = new QComboBox;
-    const auto groups = database->taskGroups();
 
-    for (const auto& group : groups) {
+    for (const auto& group : database->taskGroups()) {
         m_groupComboBox->addItem(group.name, group.id.value());
     }
 

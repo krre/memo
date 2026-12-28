@@ -36,9 +36,8 @@ void Exporter::exportBirthdays(const QString& dirPath, Database* database) {
     if (!file.open(QIODevice::ReadWrite)) return;
 
     QTextStream stream(&file);
-    const auto birthdays = database->birthdays();
 
-    for (const auto& birthday : birthdays) {
+    for (const auto& birthday : database->birthdays()) {
         stream << birthday.date.toString(Birthday::DateFormat) << " | " << birthday.name << "\n";
     }
 }
@@ -51,9 +50,8 @@ void Exporter::exportReminders(const QString& dirPath, Database* database) {
 
     QTextStream stream(&file);
     stream.setPadChar(' ');
-    const auto reminders = database->reminders();
 
-    for (const auto& reminder : reminders) {
+    for (const auto& reminder : database->reminders()) {
         stream << reminder.name << " | "
                << Reminder::modeToString(reminder.mode) << " | "
                << reminder.term.toString(Reminder::TermFormat) << " | "
@@ -72,9 +70,8 @@ void Exporter::exportTasks(const QString& dirPath, Database* database) {
 
     QTextStream stream(&file);
     stream.setPadChar(' ');
-    const auto tasks = database->tasks();
 
-    for (const auto& task : tasks) {
+    for (const auto& task : database->tasks()) {
         stream << task.date.toString(Task::DateFormat) << " | "
                << task.group << " | "
                << task.initiator << " | "

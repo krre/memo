@@ -96,9 +96,8 @@ QVBoxLayout* TaskInitiatorTable::createButtons() {
 void TaskInitiatorTable::load() {
     m_table->setRowCount(0);
     const bool isBlocked = m_table->blockSignals(true);
-    const auto initiators = m_database->taskInitiators();
 
-    for (const auto& initiator : initiators) {
+    for (const auto& initiator : m_database->taskInitiators()) {
         addRow(initiator);
     }
 

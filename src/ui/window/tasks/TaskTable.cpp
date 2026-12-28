@@ -83,10 +83,9 @@ void TaskTable::loadInitiators(int groupIndex) {
     m_initiatorComboBox->clear();
     m_initiatorComboBox->addItem(tr("All initiators"), 0);
 
-    const auto initiators = m_database->taskInitiators();
     Id groupId = m_groupComboBox->itemData(groupIndex).toInt();
 
-    for (const auto& initiator : initiators) {
+    for (const auto& initiator : m_database->taskInitiators()) {
         if (groupId == 0 || groupId == initiator.groupId) {
             m_initiatorComboBox->addItem(initiator.name, initiator.id.value());
         }
@@ -96,13 +95,12 @@ void TaskTable::loadInitiators(int groupIndex) {
 void TaskTable::loadTasks(int initiatorIndex) {
     m_table->setRowCount(0);
     const bool isBlocked = m_table->blockSignals(true);
-    const auto tasks = m_database->tasks();
 
     Id groupId = m_groupComboBox->currentData().toInt();
     Id initiatorId = m_initiatorComboBox->itemData(initiatorIndex).toInt();
     CompletedFilter completedFilter = static_cast<CompletedFilter>(m_completedTaskComboBox->currentIndex());
 
-    for (const auto& task : tasks) {
+    for (const auto& task : m_database->tasks()) {
         if ((groupId == 0 || groupId == task.groupId)
             && (initiatorId == 0 || initiatorId == task.initiatorId)
             && (completedFilter == CompletedFilter::All
@@ -117,13 +115,11 @@ void TaskTable::loadTasks(int initiatorIndex) {
 }
 
 QHBoxLayout* TaskTable::createFilters() {
-    const auto groups = m_database->taskGroups();
-
     m_groupComboBox = new QComboBox;
     m_groupComboBox->addItem(tr("All groups"), 0);
     connect(m_groupComboBox, &QComboBox::currentIndexChanged, this, &TaskTable::loadInitiators);
 
-    for (const auto& group : groups) {
+    for (const auto& group : m_database->taskGroups()) {
         m_groupComboBox->addItem(group.name, group.id.value());
     }
 

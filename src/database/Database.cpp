@@ -89,7 +89,7 @@ Note Database::note(Id id) const {
     return queryToNote(query);
 }
 
-Notes Database::notes() const {
+const Notes Database::notes() const {
     Notes result;
     QSqlQuery query = exec("SELECT * FROM notes ORDER BY depth, pos");
 
@@ -139,7 +139,7 @@ void Database::deleteBirthday(Id id) const {
     exec("DELETE FROM birthdays WHERE id = :id", { { "id", id.value() } });
 }
 
-Birthdays Database::birthdays(const QDate& date) const {
+const Birthdays Database::birthdays(const QDate& date) const {
     Birthdays result;
     QVariantMap params;
     QString where;
@@ -278,7 +278,7 @@ void Database::deleteTaskGroup(Id id) const {
     exec("DELETE FROM task_groups WHERE id = :id", { { "id", id.value() } });
 }
 
-TaskGroups Database::taskGroups() const {
+const TaskGroups Database::taskGroups() const {
     TaskGroups result;
 
     QSqlQuery query = exec("SELECT * FROM task_groups");
@@ -329,7 +329,7 @@ TaskInitiator Database::taskInitiator(Id id) const {
     return queryToTaskInitiator(query);
 }
 
-TaskInitiators Database::taskInitiators() const {
+const TaskInitiators Database::taskInitiators() const {
     TaskInitiators result;
 
     QSqlQuery query = exec(
@@ -388,7 +388,7 @@ Task Database::task(Id id) const {
     return queryToTask(query);
 }
 
-Tasks Database::tasks() const {
+const Tasks Database::tasks() const {
     Tasks result;
 
     QSqlQuery query = exec(

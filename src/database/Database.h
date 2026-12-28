@@ -18,7 +18,7 @@ public:
     Id insertNote(Id parentId, int pos, int depth, const QString& title) const;
     void deleteNote(Id id) const;
     Note note(Id id) const;
-    Notes notes() const;
+    const Notes notes() const;
 
     void updateNoteValue(Id id, Note::Field field, const QVariant& value) const;
     QVariant noteValue(Id id, Note::Field field) const;
@@ -26,7 +26,7 @@ public:
     Id insertBirthday(const Birthday& birthday) const;
     void updateBirthday(const Birthday& birthday) const;
     void deleteBirthday(Id id) const;
-    Birthdays birthdays(const QDate& date = QDate()) const;
+    const Birthdays birthdays(const QDate& date = QDate()) const;
     bool isBirthdayToday() const;
 
     Id insertReminder(const Reminder& reminder) const;
@@ -39,19 +39,19 @@ public:
     Id insertTaskGroup(const QString& name) const;
     void updateTaskGroup(const TaskGroup& taskGroup) const;
     void deleteTaskGroup(Id id) const;
-    TaskGroups taskGroups() const;
+    const TaskGroups taskGroups() const;
 
     Id insertTaskInitiator(const TaskInitiator& taskInititator) const;
     void updateTaskInitiator(const TaskInitiator& taskInitiator) const;
     void deleteTaskInitiator(Id id) const;
     TaskInitiator taskInitiator(Id id) const;
-    TaskInitiators taskInitiators() const;
+    const TaskInitiators taskInitiators() const;
 
     Id insertTask(const Task& task) const;
     void updateTask(const Task& task) const;
     void deleteTask(Id id) const;
     Task task(Id id) const;
-    Tasks tasks() const;
+    const Tasks tasks() const;
 
     void updateMetaValue(Meta::Field field, const QVariant& value) const;
     QVariant metaValue(Meta::Field field) const;
