@@ -1,6 +1,7 @@
 #include "HttpServerManager.h"
 #include "database/Database.h"
 #include "core/SafeString.h"
+#include "core/Exception.h"
 #include "settings/Settings.h"
 #include "handler/NameHandler.h"
 #include "handler/NotesHandler.h"
@@ -19,8 +20,7 @@ void HttpServerManager::start(quint16 port, const SafeString& token, const SafeS
     QFile certFile(certificatePath);
 
     if (!certFile.open(QIODevice::ReadOnly)) {
-        qCritical().noquote() << "Failed to open certificate:" << certificatePath;
-        return;
+        throw Exception(QString("Failed to open certificate: %1").arg(certificatePath));
     }
 
     QSslCertificate certificate(&certFile, QSsl::Pem);
@@ -29,8 +29,7 @@ void HttpServerManager::start(quint16 port, const SafeString& token, const SafeS
     QFile keyFile(privateKeyPath);
 
     if (!keyFile.open(QIODevice::ReadOnly)) {
-        qCritical().noquote() << "Failed to open private key:" << privateKeyPath;
-        return;
+        throw Exception(QString("Failed to open private key: %1").arg(privateKeyPath));
     }
 
     QSslKey privateKey(&keyFile, QSsl::Rsa, QSsl::Pem);
@@ -79,8 +78,7 @@ void HttpServerManager::applySettings(Settings* settings) {
     QString token = settings->serverToken();
 
     if (token.isEmpty()) {
-        qCritical().noquote() << "Server token is empty";
-        return;
+        throw Exception("Server token is empty");
     }
 
     int port = settings->serverPort();
@@ -89,15 +87,13 @@ void HttpServerManager::applySettings(Settings* settings) {
         QString certificate = settings->serverCertificate();
 
         if (certificate.isEmpty()) {
-            qCritical().noquote() << "Server SSL certificate path is empty";
-            return;
+            throw Exception("Server SSL certificate path is empty");
         }
 
         QString privateKey = settings->serverPrivateKey();
 
         if (privateKey.isEmpty()) {
-            qCritical().noquote() << "Server SSL private key is empty";
-            return;
+            throw Exception("Server SSL private key is empty");
         }
 
         start(port, SafeString(token), SafeString(certificate), SafeString(privateKey));
@@ -108,8 +104,7 @@ void HttpServerManager::applySettings(Settings* settings) {
 
 void HttpServerManager::startImpl(quint16 port, const SafeString& token) {
     if (!port) {
-        qCritical().noquote() << "Server port is zero";
-        return;
+        throw Exception("Server port is zero");
     }
 
     m_httpServer->route("/name", [=, this] (const QHttpServerRequest& request, QHttpServerResponder& responder) {
@@ -121,8 +116,8 @@ void HttpServerManager::startImpl(quint16 port, const SafeString& token) {
     });
 
     if (!m_tcpServer->listen(QHostAddress::Any, port) || !m_httpServer->bind(m_tcpServer)) {
-        qCritical().noquote() << "Failed to start server on port" << port;
         stop();
+        throw Exception(QString("Failed to start server on port: %1").arg(port));
     } else {
        qInfo().noquote() << "Server started on port" << port;
     }

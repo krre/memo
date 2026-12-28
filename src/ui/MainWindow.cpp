@@ -91,11 +91,15 @@ void MainWindow::writeSettings() {
 }
 
 void MainWindow::applyHotSettings() {
-    m_trayIcon->setVisible(!m_fileSettings->applicationHideTrayIcon());
-    m_editorToolBar->setSymbolsCountVisible(m_fileSettings->editorShowSymbolsCount());
-    m_editor->applySettings(m_fileSettings);
-    m_globalHotkey->applySettings(m_fileSettings);
-    m_serverManager->applySettings(m_fileSettings);
+    try {
+        m_trayIcon->setVisible(!m_fileSettings->applicationHideTrayIcon());
+        m_editorToolBar->setSymbolsCountVisible(m_fileSettings->editorShowSymbolsCount());
+        m_editor->applySettings(m_fileSettings);
+        m_globalHotkey->applySettings(m_fileSettings);
+        m_serverManager->applySettings(m_fileSettings);
+    } catch (const Exception& e) {
+        openErrorDialog(e.error());
+    }
 }
 
 void MainWindow::setupSplitter() {
