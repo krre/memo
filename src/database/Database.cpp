@@ -329,8 +329,8 @@ TaskInitiator Database::taskInitiator(Id id) const {
     return queryToTaskInitiator(query);
 }
 
-QList<TaskInitiator> Database::taskInitiators() const {
-    QList<TaskInitiator> result;
+TaskInitiators Database::taskInitiators() const {
+    TaskInitiators result;
 
     QSqlQuery query = exec(
         "SELECT t.*, tg.name AS group "

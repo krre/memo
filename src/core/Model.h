@@ -140,6 +140,8 @@ struct TaskInitiator {
     QString name;
 };
 
+using TaskInitiators = QList<TaskInitiator>;
+
 struct Task {
     static constexpr auto DateFormat = "dd.MM.yyyy";
 

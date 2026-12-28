@@ -45,7 +45,7 @@ public:
     void updateTaskInitiator(const TaskInitiator& taskInitiator) const;
     void deleteTaskInitiator(Id id) const;
     TaskInitiator taskInitiator(Id id) const;
-    QList<TaskInitiator> taskInitiators() const;
+    TaskInitiators taskInitiators() const;
 
     Id insertTask(const Task& task) const;
     void updateTask(const Task& task) const;
