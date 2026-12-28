@@ -13,7 +13,7 @@
 #include "dialog/FindAllNotes.h"
 #include "window/BirthdayTable.h"
 #include "window/tasks/Tasks.h"
-#include "window/reminders/Reminders.h"
+#include "window/reminders/ReminderTable.h"
 #include "window/reminders/ReminderEditor.h"
 #include "outliner/Outliner.h"
 #include "database/Database.h"
@@ -419,8 +419,8 @@ void MainWindow::openTasks() {
 }
 
 void MainWindow::openReminders() {
-    auto reminders = new Reminders(m_database, m_fileSettings);
-    reminders->show();
+    auto reminderTable = new ReminderTable(m_database, m_fileSettings);
+    reminderTable->show();
 }
 
 void MainWindow::openAbout() {

@@ -8,10 +8,10 @@ class Database;
 class Reminder;
 class TableWidget;
 
-class Reminders : public StandardWindow {
+class ReminderTable : public StandardWindow {
     Q_OBJECT
 public:
-    Reminders(Database* database, Settings* settings);
+    ReminderTable(Database* database, Settings* settings);
 
 protected:
     QString settingsGroup() const override;

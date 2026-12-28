@@ -1,4 +1,4 @@
-#include "Reminders.h"
+#include "ReminderTable.h"
 #include "ReminderEditor.h"
 #include "database/Database.h"
 #include "ui/widget/TableWidget.h"
@@ -26,7 +26,7 @@ public:
 };
 
 
-Reminders::Reminders(Database* database, Settings* settings) : StandardWindow(settings), m_database(database) {
+ReminderTable::ReminderTable(Database* database, Settings* settings) : StandardWindow(settings), m_database(database) {
     setWindowTitle(tr("Reminders"));
 
     auto horizontalLayout = new QHBoxLayout;
@@ -37,11 +37,11 @@ Reminders::Reminders(Database* database, Settings* settings) : StandardWindow(se
     load();
 }
 
-QString Reminders::settingsGroup() const {
+QString ReminderTable::settingsGroup() const {
     return "Reminders";
 }
 
-void Reminders::add() {
+void ReminderTable::add() {
     ReminderEditor reminderEditor({}, m_database, this);
 
     if (reminderEditor.exec() == QDialog::Accepted) {
@@ -49,7 +49,7 @@ void Reminders::add() {
     }
 }
 
-void Reminders::edit() {
+void ReminderTable::edit() {
     Id id = m_table->item(m_table->currentRow(), int(Column::Id))->text().toInt();
     ReminderEditor reminderEditor(id, m_database, this);
 
@@ -58,7 +58,7 @@ void Reminders::edit() {
     }
 }
 
-void Reminders::deleteRemind() {
+void ReminderTable::deleteRemind() {
     if (QMessageBox::question(this, Application::Name, tr("Are you want to delete reminder?")) != QMessageBox::Yes) {
         return;
     }
@@ -72,34 +72,34 @@ void Reminders::deleteRemind() {
     m_table->setCurrentCell(-1, 0);
 }
 
-void Reminders::updateButtonsState() {
+void ReminderTable::updateButtonsState() {
     const bool isRowSelected = m_table->currentRow() >= 0;
     m_editButton->setEnabled(isRowSelected);
     m_deleteButton->setEnabled(isRowSelected);
 }
 
-TableWidget* Reminders::createTable() {
+TableWidget* ReminderTable::createTable() {
     QStringList labels = { tr("ID"), tr("Name"), tr("Mode"), tr("Term"), tr("Days left"), tr("Enabled") };
     m_table = new TableWidget(labels);
     m_table->horizontalHeader()->setSectionResizeMode(int(Column::Name), QHeaderView::ResizeMode::Stretch);
 
-    connect(m_table, &QTableWidget::currentCellChanged, this, &Reminders::updateButtonsState);
-    connect(m_table, &QTableWidget::doubleClicked, this, &Reminders::edit);
+    connect(m_table, &QTableWidget::currentCellChanged, this, &ReminderTable::updateButtonsState);
+    connect(m_table, &QTableWidget::doubleClicked, this, &ReminderTable::edit);
 
     return m_table;
 }
 
-QVBoxLayout* Reminders::createButtons() {
+QVBoxLayout* ReminderTable::createButtons() {
     auto addButton = new QPushButton(tr("Add..."));
-    connect(addButton, &QPushButton::clicked, this, &Reminders::add);
+    connect(addButton, &QPushButton::clicked, this, &ReminderTable::add);
 
     m_editButton = new QPushButton(tr("Edit..."));
     m_editButton->setEnabled(false);
-    connect(m_editButton, &QPushButton::clicked, this, &Reminders::edit);
+    connect(m_editButton, &QPushButton::clicked, this, &ReminderTable::edit);
 
     m_deleteButton = new QPushButton(tr("Delete..."));
     m_deleteButton->setEnabled(false);
-    connect(m_deleteButton, &QPushButton::clicked, this, &Reminders::deleteRemind);
+    connect(m_deleteButton, &QPushButton::clicked, this, &ReminderTable::deleteRemind);
 
     auto buttonLayout = new QVBoxLayout;
     buttonLayout->addWidget(addButton);
@@ -110,7 +110,7 @@ QVBoxLayout* Reminders::createButtons() {
     return buttonLayout;
 }
 
-void Reminders::load() {
+void ReminderTable::load() {
     m_table->setRowCount(0);
     m_table->setSortingEnabled(false);
 
@@ -125,7 +125,7 @@ void Reminders::load() {
     m_table->selectRow(0);
 }
 
-void Reminders::addRow(const Reminder& reminder) {
+void ReminderTable::addRow(const Reminder& reminder) {
     m_table->insertRow(m_table->rowCount());
     const int lastRowIndex = m_table->rowCount() - 1;
 
