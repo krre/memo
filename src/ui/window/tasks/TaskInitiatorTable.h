@@ -8,10 +8,10 @@ class Database;
 class TableWidget;
 class TaskInitiator;
 
-class TaskInitiators : public StandardWindow {
+class TaskInitiatorTable : public StandardWindow {
     Q_OBJECT
 public:
-    TaskInitiators(Database* database, Settings* settings);
+    TaskInitiatorTable(Database* database, Settings* settings);
 
 protected:
     QString settingsGroup() const override;

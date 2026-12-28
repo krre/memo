@@ -58,7 +58,7 @@ qt_add_library(common STATIC
     ui/widget/TableWidget.h ui/widget/TableWidget.cpp
     ui/window/tasks/TaskEditor.h ui/window/tasks/TaskEditor.cpp
     ui/window/tasks/TaskGroupTable.h ui/window/tasks/TaskGroupTable.cpp
-    ui/window/tasks/TaskInitiators.h ui/window/tasks/TaskInitiators.cpp
+    ui/window/tasks/TaskInitiatorTable.h ui/window/tasks/TaskInitiatorTable.cpp
     ui/window/tasks/TaskInitiatorEditor.h ui/window/tasks/TaskInitiatorEditor.cpp
 )
 

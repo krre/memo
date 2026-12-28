@@ -1,4 +1,4 @@
-#include "TaskInitiators.h"
+#include "TaskInitiatorTable.h"
 #include "TaskInitiatorEditor.h"
 #include "ui/widget/TableWidget.h"
 #include "database/Database.h"
@@ -8,7 +8,7 @@
 #include <QMessageBox>
 #include <QVBoxLayout>
 
-TaskInitiators::TaskInitiators(Database* database, Settings* settings) : StandardWindow(settings), m_database(database) {
+TaskInitiatorTable::TaskInitiatorTable(Database* database, Settings* settings) : StandardWindow(settings), m_database(database) {
     setWindowTitle(tr("Task Initiators"));
 
     auto horizontalLayout = new QHBoxLayout;
@@ -19,11 +19,11 @@ TaskInitiators::TaskInitiators(Database* database, Settings* settings) : Standar
     load();
 }
 
-QString TaskInitiators::settingsGroup() const {
+QString TaskInitiatorTable::settingsGroup() const {
     return "TaskInitiators";
 }
 
-void TaskInitiators::add() {
+void TaskInitiatorTable::add() {
     TaskInitiatorEditor taskInitiatorEditor({}, m_database, this);
 
     if (taskInitiatorEditor.exec() == QDialog::Accepted) {
@@ -31,7 +31,7 @@ void TaskInitiators::add() {
     }
 }
 
-void TaskInitiators::edit() {
+void TaskInitiatorTable::edit() {
     Id id = m_table->item(m_table->currentRow(), int(Column::Id))->text().toInt();
     TaskInitiatorEditor taskInitiatorEditor(id, m_database, this);
 
@@ -40,7 +40,7 @@ void TaskInitiators::edit() {
     }
 }
 
-void TaskInitiators::deleteInitiator() {
+void TaskInitiatorTable::deleteInitiator() {
     if (QMessageBox::question(this, Application::Name, tr("Are you want to delete initiator?")) != QMessageBox::Yes) {
         return;
     }
@@ -54,35 +54,35 @@ void TaskInitiators::deleteInitiator() {
     m_table->setCurrentCell(-1, 0);
 }
 
-void TaskInitiators::updateButtonsState() {
+void TaskInitiatorTable::updateButtonsState() {
     const bool isRowSelected = m_table->currentRow() >= 0;
     m_editButton->setEnabled(isRowSelected);
     m_deleteButton->setEnabled(isRowSelected);
 }
 
-TableWidget* TaskInitiators::createTable() {
+TableWidget* TaskInitiatorTable::createTable() {
     QStringList labels = { "Id", tr("Group"), tr("Name") };
     m_table = new TableWidget(labels);
     m_table->horizontalHeader()->setSectionResizeMode(int(Column::Name), QHeaderView::ResizeMode::Stretch);
     m_table->setColumnHidden(int(Column::Id), true);
 
-    connect(m_table, &QTableWidget::currentCellChanged, this, &TaskInitiators::updateButtonsState);
-    connect(m_table, &QTableWidget::doubleClicked, this, &TaskInitiators::edit);
+    connect(m_table, &QTableWidget::currentCellChanged, this, &TaskInitiatorTable::updateButtonsState);
+    connect(m_table, &QTableWidget::doubleClicked, this, &TaskInitiatorTable::edit);
 
     return m_table;
 }
 
-QVBoxLayout* TaskInitiators::createButtons() {
+QVBoxLayout* TaskInitiatorTable::createButtons() {
     auto addButton = new QPushButton(tr("Add..."));
-    connect(addButton, &QPushButton::clicked, this, &TaskInitiators::add);
+    connect(addButton, &QPushButton::clicked, this, &TaskInitiatorTable::add);
 
     m_editButton = new QPushButton(tr("Edit..."));
     m_editButton->setEnabled(false);
-    connect(m_editButton, &QPushButton::clicked, this, &TaskInitiators::edit);
+    connect(m_editButton, &QPushButton::clicked, this, &TaskInitiatorTable::edit);
 
     m_deleteButton = new QPushButton(tr("Delete..."));
     m_deleteButton->setEnabled(false);
-    connect(m_deleteButton, &QPushButton::clicked, this, &TaskInitiators::deleteInitiator);
+    connect(m_deleteButton, &QPushButton::clicked, this, &TaskInitiatorTable::deleteInitiator);
 
     auto buttonLayout = new QVBoxLayout;
     buttonLayout->addWidget(addButton);
@@ -93,7 +93,7 @@ QVBoxLayout* TaskInitiators::createButtons() {
     return buttonLayout;
 }
 
-void TaskInitiators::load() {
+void TaskInitiatorTable::load() {
     m_table->setRowCount(0);
     const bool isBlocked = m_table->blockSignals(true);
     const auto initiators = m_database->taskInitiators();
@@ -106,7 +106,7 @@ void TaskInitiators::load() {
     m_table->selectRow(0);
 }
 
-void TaskInitiators::addRow(const TaskInitiator& initiator) {
+void TaskInitiatorTable::addRow(const TaskInitiator& initiator) {
     m_table->insertRow(m_table->rowCount());
     const int lastRowIndex = m_table->rowCount() - 1;
 
