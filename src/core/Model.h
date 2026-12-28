@@ -155,3 +155,5 @@ struct Task {
     QString description;
     bool completed;
 };
+
+using Tasks = QList<Task>;

@@ -388,8 +388,8 @@ Task Database::task(Id id) const {
     return queryToTask(query);
 }
 
-QList<Task> Database::tasks() const {
-    QList<Task> result;
+Tasks Database::tasks() const {
+    Tasks result;
 
     QSqlQuery query = exec(
         "SELECT t.*, tg.id AS group_id, tg.name AS group, ti.name AS initiator "

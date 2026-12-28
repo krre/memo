@@ -51,7 +51,7 @@ public:
     void updateTask(const Task& task) const;
     void deleteTask(Id id) const;
     Task task(Id id) const;
-    QList<Task> tasks() const;
+    Tasks tasks() const;
 
     void updateMetaValue(Meta::Field field, const QVariant& value) const;
     QVariant metaValue(Meta::Field field) const;
