@@ -3,7 +3,7 @@
 
 class Exception : public std::exception {
 public:
-    explicit Exception(const QString& message) : m_message(message) , m_utf8(message.toUtf8()) {}
+    explicit Exception(const QString& message) : m_message(message), m_utf8(message.toUtf8()) {}
 
     QString error() const { return m_message; }
 
