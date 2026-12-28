@@ -124,6 +124,8 @@ struct Reminder {
     }
 };
 
+using Reminders = QList<Reminder>;
+
 struct TaskGroup {
     Id id;
     QString name;

@@ -213,8 +213,8 @@ Reminder Database::reminder(Id id) const {
     return queryToReminder(query);
 }
 
-const QList<Reminder> Database::reminders() const {
-    QList<Reminder> result;
+const Reminders Database::reminders() const {
+    Reminders result;
 
     QSqlQuery query = exec(QString("SELECT * FROM reminders"));
 

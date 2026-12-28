@@ -33,7 +33,7 @@ public:
     void updateReminder(const Reminder& reminder) const;
     void deleteReminder(Id id) const;
     Reminder reminder(Id id) const;
-    const QList<Reminder> reminders() const;
+    const Reminders reminders() const;
     const QSet<Id> remindersToday() const;
 
     Id insertTaskGroup(const QString& name) const;
