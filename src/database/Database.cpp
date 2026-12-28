@@ -139,8 +139,8 @@ void Database::deleteBirthday(Id id) const {
     exec("DELETE FROM birthdays WHERE id = :id", { { "id", id.value() } });
 }
 
-QList<Birthday> Database::birthdays(const QDate& date) const {
-    QList<Birthday> result;
+Birthdays Database::birthdays(const QDate& date) const {
+    Birthdays result;
     QVariantMap params;
     QString where;
 

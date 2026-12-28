@@ -73,6 +73,8 @@ struct Birthday {
     QString name;
 };
 
+using Birthdays = QList<Birthday>;
+
 struct Reminder {
     enum class Mode {
         Once,

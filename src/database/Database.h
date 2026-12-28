@@ -26,7 +26,7 @@ public:
     Id insertBirthday(const Birthday& birthday) const;
     void updateBirthday(const Birthday& birthday) const;
     void deleteBirthday(Id id) const;
-    QList<Birthday> birthdays(const QDate& date = QDate()) const;
+    Birthdays birthdays(const QDate& date = QDate()) const;
     bool isBirthdayToday() const;
 
     Id insertReminder(const Reminder& reminder) const;
