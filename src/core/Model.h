@@ -58,6 +58,8 @@ struct Note {
     }
 };
 
+using Notes = QList<Note>;
+
 struct FindNote {
     Id id;
     QString title;

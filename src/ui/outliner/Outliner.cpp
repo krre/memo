@@ -34,7 +34,7 @@ Outliner::Outliner(Database* database) : m_database(database) {
 
 void Outliner::build() {
     clear();
-    QList<Note> notes = m_database->notes();
+    Notes notes = m_database->notes();
 
     for (const Note& note : std::as_const(notes)) {
         auto parentItem = m_model->root()->find(note.parentId);

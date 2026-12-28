@@ -89,8 +89,8 @@ Note Database::note(Id id) const {
     return queryToNote(query);
 }
 
-QList<Note> Database::notes() const {
-    QList<Note> result;
+Notes Database::notes() const {
+    Notes result;
     QSqlQuery query = exec("SELECT * FROM notes ORDER BY depth, pos");
 
     while (query.next()) {

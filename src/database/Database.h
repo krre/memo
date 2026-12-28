@@ -18,7 +18,7 @@ public:
     Id insertNote(Id parentId, int pos, int depth, const QString& title) const;
     void deleteNote(Id id) const;
     Note note(Id id) const;
-    QList<Note> notes() const;
+    Notes notes() const;
 
     void updateNoteValue(Id id, Note::Field field, const QVariant& value) const;
     QVariant noteValue(Id id, Note::Field field) const;
