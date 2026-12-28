@@ -1,4 +1,4 @@
-#include "TaskGroups.h"
+#include "TaskGroupTable.h"
 #include "database/Database.h"
 #include "ui/widget/TableWidget.h"
 #include "core/Application.h"
@@ -7,7 +7,7 @@
 #include <QMessageBox>
 #include <QHBoxLayout>
 
-TaskGroups::TaskGroups(Database* database, Settings* settings) : StandardWindow(settings), m_database(database) {
+TaskGroupTable::TaskGroupTable(Database* database, Settings* settings) : StandardWindow(settings), m_database(database) {
     setWindowTitle(tr("Task Groups"));
 
     auto horizontalLayout = new QHBoxLayout;
@@ -18,11 +18,11 @@ TaskGroups::TaskGroups(Database* database, Settings* settings) : StandardWindow(
     load();
 }
 
-QString TaskGroups::settingsGroup() const {
+QString TaskGroupTable::settingsGroup() const {
     return "TaskGroups";
 }
 
-void TaskGroups::add() {
+void TaskGroupTable::add() {
     QString name = tr("New group");
     Id id = m_database->insertTaskGroup(name);
 
@@ -31,11 +31,11 @@ void TaskGroups::add() {
     m_table->blockSignals(isBlocked);
 }
 
-void TaskGroups::edit() {
+void TaskGroupTable::edit() {
     m_table->editItem(m_table->item(m_table->currentIndex().row(), m_table->currentIndex().column()));
 }
 
-void TaskGroups::deleteGroup() {
+void TaskGroupTable::deleteGroup() {
     if (QMessageBox::question(this, Application::Name, tr("Are you want to delete task group?")) != QMessageBox::Yes) {
         return;
     }
@@ -49,7 +49,7 @@ void TaskGroups::deleteGroup() {
     m_table->setCurrentCell(-1, 0);
 }
 
-void TaskGroups::load() {
+void TaskGroupTable::load() {
     m_table->setRowCount(0);
     const bool isBlocked = m_table->blockSignals(true);
     const auto groups = m_database->taskGroups();
@@ -62,13 +62,13 @@ void TaskGroups::load() {
     m_table->selectRow(0);
 }
 
-void TaskGroups::updateButtonsState() {
+void TaskGroupTable::updateButtonsState() {
     const bool isRowSelected = m_table->currentRow() >= 0;
     m_editButton->setEnabled(isRowSelected);
     m_deleteButton->setEnabled(isRowSelected);
 }
 
-void TaskGroups::onCellChanged(int row, int column) {
+void TaskGroupTable::onCellChanged(int row, int column) {
     Q_UNUSED(column)
 
     TaskGroup group;
@@ -78,7 +78,7 @@ void TaskGroups::onCellChanged(int row, int column) {
     m_database->updateTaskGroup(group);
 }
 
-TableWidget* TaskGroups::createTable() {
+TableWidget* TaskGroupTable::createTable() {
     QStringList labels = { tr("Id"), tr("Name") };
 
     m_table = new TableWidget(labels);
@@ -87,23 +87,23 @@ TableWidget* TaskGroups::createTable() {
     m_table->horizontalHeader()->setSectionResizeMode(int(Column::Name), QHeaderView::ResizeMode::Stretch);
     m_table->setColumnHidden(int(Column::Id), true);
 
-    connect(m_table, &QTableWidget::currentCellChanged, this, &TaskGroups::updateButtonsState);
-    connect(m_table, &QTableWidget::cellChanged, this, &TaskGroups::onCellChanged);
+    connect(m_table, &QTableWidget::currentCellChanged, this, &TaskGroupTable::updateButtonsState);
+    connect(m_table, &QTableWidget::cellChanged, this, &TaskGroupTable::onCellChanged);
 
     return m_table;
 }
 
-QVBoxLayout* TaskGroups::createButtons() {
+QVBoxLayout* TaskGroupTable::createButtons() {
     auto addButton = new QPushButton(tr("Add"));
-    connect(addButton, &QPushButton::clicked, this, &TaskGroups::add);
+    connect(addButton, &QPushButton::clicked, this, &TaskGroupTable::add);
 
     m_editButton = new QPushButton(tr("Edit"));
     m_editButton->setEnabled(false);
-    connect(m_editButton, &QPushButton::clicked, this, &TaskGroups::edit);
+    connect(m_editButton, &QPushButton::clicked, this, &TaskGroupTable::edit);
 
     m_deleteButton = new QPushButton(tr("Delete..."));
     m_deleteButton->setEnabled(false);
-    connect(m_deleteButton, &QPushButton::clicked, this, &TaskGroups::deleteGroup);
+    connect(m_deleteButton, &QPushButton::clicked, this, &TaskGroupTable::deleteGroup);
 
     auto buttonLayout = new QVBoxLayout;
     buttonLayout->addWidget(addButton);
@@ -114,7 +114,7 @@ QVBoxLayout* TaskGroups::createButtons() {
     return buttonLayout;
 }
 
-void TaskGroups::addRow(const TaskGroup& group) {
+void TaskGroupTable::addRow(const TaskGroup& group) {
     m_table->insertRow(m_table->rowCount());
     const int lastRowIndex = m_table->rowCount() - 1;
 

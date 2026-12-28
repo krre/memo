@@ -25,7 +25,7 @@ private slots:
     void edit();
     void deleteTask();
 
-    void openGroups();
+    void openGroupTable();
     void openInitiators();
 
     void updateButtonsState();
