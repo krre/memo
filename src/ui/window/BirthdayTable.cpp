@@ -1,4 +1,4 @@
-#include "Birthdays.h"
+#include "BirthdayTable.h"
 #include "database/Database.h"
 #include "ui/widget/TableWidget.h"
 #include "core/Application.h"
@@ -39,7 +39,7 @@ void DateDelegate::updateEditorGeometry(QWidget* editor, const QStyleOptionViewI
     editor->setGeometry(option.rect);
 }
 
-Birthdays::Birthdays(Database* database, Settings* settings) : StandardWindow(settings), m_database(database) {
+BirthdayTable::BirthdayTable(Database* database, Settings* settings) : StandardWindow(settings), m_database(database) {
     setWindowTitle(tr("Birthdays"));
 
     auto horizontalLayout = new QHBoxLayout;
@@ -50,16 +50,16 @@ Birthdays::Birthdays(Database* database, Settings* settings) : StandardWindow(se
     load();
 }
 
-void Birthdays::showToday() {
+void BirthdayTable::showToday() {
     m_todayCheckBox->setChecked(true);
     load();
 }
 
-QString Birthdays::settingsGroup() const {
+QString BirthdayTable::settingsGroup() const {
     return "Birthdays";
 }
 
-void Birthdays::add() {
+void BirthdayTable::add() {
     Birthday birthday;
     birthday.date = QDate::currentDate();
 
@@ -70,11 +70,11 @@ void Birthdays::add() {
     m_table->blockSignals(isBlocked);
 }
 
-void Birthdays::edit() {
+void BirthdayTable::edit() {
     m_table->editItem(m_table->item(m_table->currentIndex().row(), m_table->currentIndex().column()));
 }
 
-void Birthdays::deleteBirthday() {
+void BirthdayTable::deleteBirthday() {
     if (QMessageBox::question(this, Application::Name, tr("Are you want to delete birthday?")) != QMessageBox::Yes) {
         return;
     }
@@ -88,13 +88,13 @@ void Birthdays::deleteBirthday() {
     m_table->setCurrentCell(-1, 0);
 }
 
-void Birthdays::updateButtonsState() {
+void BirthdayTable::updateButtonsState() {
     const bool isRowSelected = m_table->currentRow() >= 0;
     m_editButton->setEnabled(isRowSelected);
     m_deleteButton->setEnabled(isRowSelected);
 }
 
-void Birthdays::onCellChanged(int row, int column) {
+void BirthdayTable::onCellChanged(int row, int column) {
     Q_UNUSED(column)
 
     Birthday birthday;
@@ -107,7 +107,7 @@ void Birthdays::onCellChanged(int row, int column) {
     m_table->item(row, int(Column::DaysLeft))->setText(QString::number(daysToBirthday(birthday.date)));
 }
 
-void Birthdays::load() {
+void BirthdayTable::load() {
     m_table->setRowCount(0);
     const bool isBlocked = m_table->blockSignals(true);
 
@@ -121,7 +121,7 @@ void Birthdays::load() {
     m_table->blockSignals(isBlocked);
 }
 
-void Birthdays::addRow(const Birthday& birthday) {
+void BirthdayTable::addRow(const Birthday& birthday) {
     m_table->insertRow(m_table->rowCount());
     const int lastRowIndex = m_table->rowCount() - 1;
 
@@ -132,7 +132,7 @@ void Birthdays::addRow(const Birthday& birthday) {
     m_table->setItem(lastRowIndex, int(Column::DaysLeft), new ReadOnlyTableWidgetItem(QString::number(daysToBirthday(birthday.date))));
 }
 
-int Birthdays::age(const QDate& birthday) {
+int BirthdayTable::age(const QDate& birthday) {
     QDate today = QDate::currentDate();
     QDate birthdayThisYear(today.year(), birthday.month(), birthday.day());
 
@@ -151,7 +151,7 @@ int Birthdays::age(const QDate& birthday) {
     return result;
 }
 
-TableWidget* Birthdays::createTable() {
+TableWidget* BirthdayTable::createTable() {
     QStringList labels = { "Id", tr("Date"), tr("Name"), tr("Age"), tr("Days left") };
 
     m_table = new TableWidget(labels);
@@ -163,26 +163,26 @@ TableWidget* Birthdays::createTable() {
     auto dateDelegate = new DateDelegate(m_table);
     m_table->setItemDelegateForColumn(int(Column::Date), dateDelegate);
 
-    connect(m_table, &QTableWidget::currentCellChanged, this, &Birthdays::updateButtonsState);
-    connect(m_table, &QTableWidget::cellChanged, this, &Birthdays::onCellChanged);
+    connect(m_table, &QTableWidget::currentCellChanged, this, &BirthdayTable::updateButtonsState);
+    connect(m_table, &QTableWidget::cellChanged, this, &BirthdayTable::onCellChanged);
 
     return m_table;
 }
 
-QVBoxLayout* Birthdays::createButtons() {
+QVBoxLayout* BirthdayTable::createButtons() {
     auto addButton = new QPushButton(tr("Add"));
-    connect(addButton, &QPushButton::clicked, this, &Birthdays::add);
+    connect(addButton, &QPushButton::clicked, this, &BirthdayTable::add);
 
     m_editButton = new QPushButton(tr("Edit"));
     m_editButton->setEnabled(false);
-    connect(m_editButton, &QPushButton::clicked, this, &Birthdays::edit);
+    connect(m_editButton, &QPushButton::clicked, this, &BirthdayTable::edit);
 
     m_deleteButton = new QPushButton(tr("Delete..."));
     m_deleteButton->setEnabled(false);
-    connect(m_deleteButton, &QPushButton::clicked, this, &Birthdays::deleteBirthday);
+    connect(m_deleteButton, &QPushButton::clicked, this, &BirthdayTable::deleteBirthday);
 
     m_todayCheckBox = new QCheckBox(tr("Today"));
-    connect(m_todayCheckBox, &QCheckBox::clicked, this, &Birthdays::load);
+    connect(m_todayCheckBox, &QCheckBox::clicked, this, &BirthdayTable::load);
 
     auto buttonLayout = new QVBoxLayout;
     buttonLayout->addWidget(addButton);
@@ -194,7 +194,7 @@ QVBoxLayout* Birthdays::createButtons() {
     return buttonLayout;
 }
 
-int Birthdays::daysToBirthday(const QDate& date) const {
+int BirthdayTable::daysToBirthday(const QDate& date) const {
     QDate today = QDate::currentDate();
     int years = today.year() - date.year();
     QDate next = date.addYears(years);

@@ -50,7 +50,7 @@ qt_add_library(common STATIC
     ui/outliner/Outliner.h ui/outliner/Outliner.cpp
     ui/outliner/TreeItem.h ui/outliner/TreeItem.cpp
     ui/outliner/TreeModel.h ui/outliner/TreeModel.cpp
-    ui/window/Birthdays.h ui/window/Birthdays.cpp
+    ui/window/BirthdayTable.h ui/window/BirthdayTable.cpp
     ui/window/StandardWindow.h ui/window/StandardWindow.cpp
     ui/window/reminders/ReminderEditor.h ui/window/reminders/ReminderEditor.cpp
     ui/window/reminders/Reminders.h ui/window/reminders/Reminders.cpp

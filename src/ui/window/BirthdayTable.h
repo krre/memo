@@ -21,10 +21,10 @@ public:
     void updateEditorGeometry(QWidget* editor, const QStyleOptionViewItem& option, const QModelIndex& index) const override;
 };
 
-class Birthdays : public StandardWindow {
+class BirthdayTable : public StandardWindow {
     Q_OBJECT
 public:
-    Birthdays(Database* database, Settings* settings);
+    BirthdayTable(Database* database, Settings* settings);
     void showToday();
 
 protected:

@@ -11,7 +11,7 @@
 #include "settings/FileSettings.h"
 #include "dialog/Preferences.h"
 #include "dialog/FindAllNotes.h"
-#include "window/Birthdays.h"
+#include "window/BirthdayTable.h"
 #include "window/tasks/Tasks.h"
 #include "window/reminders/Reminders.h"
 #include "window/reminders/ReminderEditor.h"
@@ -403,14 +403,14 @@ void MainWindow::openPreferences() {
 }
 
 void MainWindow::openBirthdays(bool today) {
-    auto birthdays = new Birthdays(m_database, m_fileSettings);
+    auto birthdayTable = new BirthdayTable(m_database, m_fileSettings);
 
     if (today) {
-        birthdays->showToday();
+        birthdayTable->showToday();
     }
 
-    birthdays->show();
-    birthdays->activateWindow();
+    birthdayTable->show();
+    birthdayTable->activateWindow();
 }
 
 void MainWindow::openTasks() {
