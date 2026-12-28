@@ -42,9 +42,9 @@ private slots:
     void findInAllNotes();
 
     void openPreferences();
-    void openBirthdays(bool today = false);
-    void openTasks();
-    void openReminders();
+    void openBirthdayTable(bool today = false);
+    void openTaskTable();
+    void openReminderTable();
     void openAbout();
 
     void onEditorFocusLost();

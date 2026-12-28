@@ -54,7 +54,7 @@ qt_add_library(common STATIC
     ui/window/StandardWindow.h ui/window/StandardWindow.cpp
     ui/window/reminders/ReminderEditor.h ui/window/reminders/ReminderEditor.cpp
     ui/window/reminders/ReminderTable.h ui/window/reminders/ReminderTable.cpp
-    ui/window/tasks/Tasks.h ui/window/tasks/Tasks.cpp
+    ui/window/tasks/TaskTable.h ui/window/tasks/TaskTable.cpp
     ui/widget/TableWidget.h ui/widget/TableWidget.cpp
     ui/window/tasks/TaskEditor.h ui/window/tasks/TaskEditor.cpp
     ui/window/tasks/TaskGroupTable.h ui/window/tasks/TaskGroupTable.cpp

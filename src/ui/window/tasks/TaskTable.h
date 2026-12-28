@@ -12,10 +12,10 @@ class Database;
 class TableWidget;
 class Task;
 
-class Tasks : public StandardWindow {
+class TaskTable : public StandardWindow {
     Q_OBJECT
 public:
-    Tasks(Database* database, Settings* settings);
+    TaskTable(Database* database, Settings* settings);
 
 protected:
     QString settingsGroup() const override;

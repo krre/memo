@@ -1,4 +1,4 @@
-#include "Tasks.h"
+#include "TaskTable.h"
 #include "TaskEditor.h"
 #include "TaskGroupTable.h"
 #include "TaskInitiatorTable.h"
@@ -11,7 +11,7 @@
 #include <QMessageBox>
 #include <QVBoxLayout>
 
-Tasks::Tasks(Database* database, Settings* settings) : StandardWindow(settings), m_database(database) {
+TaskTable::TaskTable(Database* database, Settings* settings) : StandardWindow(settings), m_database(database) {
     setWindowTitle(tr("Tasks"));
 
     m_table = createTable();
@@ -28,11 +28,11 @@ Tasks::Tasks(Database* database, Settings* settings) : StandardWindow(settings),
     loadInitiators(0);
 }
 
-QString Tasks::settingsGroup() const {
+QString TaskTable::settingsGroup() const {
     return "Tasks";
 }
 
-void Tasks::add() {
+void TaskTable::add() {
     TaskEditor taskEditor(m_groupComboBox->currentData().toInt(), m_initiatorComboBox->currentData().toInt(), m_database, this);
 
     if (taskEditor.exec() == QDialog::Accepted) {
@@ -40,7 +40,7 @@ void Tasks::add() {
     }
 }
 
-void Tasks::edit() {
+void TaskTable::edit() {
     Id id = m_table->item(m_table->currentRow(), int(Column::Id))->text().toInt();
     TaskEditor taskEditor(id, m_database, this);
 
@@ -49,7 +49,7 @@ void Tasks::edit() {
     }
 }
 
-void Tasks::deleteTask() {
+void TaskTable::deleteTask() {
     if (QMessageBox::question(this, Application::Name, tr("Are you want to delete task?")) != QMessageBox::Yes) {
         return;
     }
@@ -63,23 +63,23 @@ void Tasks::deleteTask() {
     m_table->setCurrentCell(-1, 0);
 }
 
-void Tasks::openGroupTable() {
+void TaskTable::openGroupTable() {
     auto groupTable = new TaskGroupTable(m_database, settings());
     groupTable->show();
 }
 
-void Tasks::openInitiatorTable() {
+void TaskTable::openInitiatorTable() {
     auto initiatorTable = new TaskInitiatorTable(m_database, settings());
     initiatorTable->show();
 }
 
-void Tasks::updateButtonsState() {
+void TaskTable::updateButtonsState() {
     const bool isRowSelected = m_table->currentRow() >= 0;
     m_editButton->setEnabled(isRowSelected);
     m_deleteButton->setEnabled(isRowSelected);
 }
 
-void Tasks::loadInitiators(int groupIndex) {
+void TaskTable::loadInitiators(int groupIndex) {
     m_initiatorComboBox->clear();
     m_initiatorComboBox->addItem(tr("All initiators"), 0);
 
@@ -93,7 +93,7 @@ void Tasks::loadInitiators(int groupIndex) {
     }
 }
 
-void Tasks::loadTasks(int initiatorIndex) {
+void TaskTable::loadTasks(int initiatorIndex) {
     m_table->setRowCount(0);
     const bool isBlocked = m_table->blockSignals(true);
     const auto tasks = m_database->tasks();
@@ -116,12 +116,12 @@ void Tasks::loadTasks(int initiatorIndex) {
     m_table->selectRow(0);
 }
 
-QHBoxLayout* Tasks::createFilters() {
+QHBoxLayout* TaskTable::createFilters() {
     const auto groups = m_database->taskGroups();
 
     m_groupComboBox = new QComboBox;
     m_groupComboBox->addItem(tr("All groups"), 0);
-    connect(m_groupComboBox, &QComboBox::currentIndexChanged, this, &Tasks::loadInitiators);
+    connect(m_groupComboBox, &QComboBox::currentIndexChanged, this, &TaskTable::loadInitiators);
 
     for (const auto& group : groups) {
         m_groupComboBox->addItem(group.name, group.id.value());
@@ -129,7 +129,7 @@ QHBoxLayout* Tasks::createFilters() {
 
     m_initiatorComboBox = new QComboBox;
     m_initiatorComboBox->setSizeAdjustPolicy(QComboBox::AdjustToContents);
-    connect(m_initiatorComboBox, &QComboBox::currentIndexChanged, this, &Tasks::loadTasks);
+    connect(m_initiatorComboBox, &QComboBox::currentIndexChanged, this, &TaskTable::loadTasks);
 
     m_completedTaskComboBox = new QComboBox;
     m_completedTaskComboBox->addItem(tr("All tasks"));
@@ -150,35 +150,35 @@ QHBoxLayout* Tasks::createFilters() {
     return filterLayout;
 }
 
-TableWidget* Tasks::createTable() {
+TableWidget* TaskTable::createTable() {
     QStringList labels = { "Id", tr("Date"), tr("Group"), tr("Initiator"), tr("Name"), tr("Completed") };
     auto table = new TableWidget(labels);
     table->horizontalHeader()->setSectionResizeMode(int(Column::Name), QHeaderView::ResizeMode::Stretch);
     table->setColumnHidden(int(Column::Id), true);
 
-    connect(table, &QTableWidget::currentCellChanged, this, &Tasks::updateButtonsState);
-    connect(table, &QTableWidget::doubleClicked, this, &Tasks::edit);
+    connect(table, &QTableWidget::currentCellChanged, this, &TaskTable::updateButtonsState);
+    connect(table, &QTableWidget::doubleClicked, this, &TaskTable::edit);
 
     return table;
 }
 
-QVBoxLayout* Tasks::createButtons() {
+QVBoxLayout* TaskTable::createButtons() {
     auto addButton = new QPushButton(tr("Add..."));
-    connect(addButton, &QPushButton::clicked, this, &Tasks::add);
+    connect(addButton, &QPushButton::clicked, this, &TaskTable::add);
 
     m_editButton = new QPushButton(tr("Edit..."));
     m_editButton->setEnabled(false);
-    connect(m_editButton, &QPushButton::clicked, this, &Tasks::edit);
+    connect(m_editButton, &QPushButton::clicked, this, &TaskTable::edit);
 
     m_deleteButton = new QPushButton(tr("Delete..."));
     m_deleteButton->setEnabled(false);
-    connect(m_deleteButton, &QPushButton::clicked, this, &Tasks::deleteTask);
+    connect(m_deleteButton, &QPushButton::clicked, this, &TaskTable::deleteTask);
 
     auto groupsButton = new QPushButton(tr("Groups..."));
-    connect(groupsButton, &QPushButton::clicked, this, &Tasks::openGroupTable);
+    connect(groupsButton, &QPushButton::clicked, this, &TaskTable::openGroupTable);
 
     auto initiatorsButton = new QPushButton(tr("Initiators..."));
-    connect(initiatorsButton, &QPushButton::clicked, this, &Tasks::openInitiatorTable);
+    connect(initiatorsButton, &QPushButton::clicked, this, &TaskTable::openInitiatorTable);
 
     auto buttonLayout = new QVBoxLayout;
     buttonLayout->addWidget(addButton);
@@ -191,7 +191,7 @@ QVBoxLayout* Tasks::createButtons() {
     return buttonLayout;
 }
 
-void Tasks::addRow(const Task& task) {
+void TaskTable::addRow(const Task& task) {
     m_table->insertRow(m_table->rowCount());
     const int lastRowIndex = m_table->rowCount() - 1;
 

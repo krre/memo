@@ -12,7 +12,7 @@
 #include "dialog/Preferences.h"
 #include "dialog/FindAllNotes.h"
 #include "window/BirthdayTable.h"
-#include "window/tasks/Tasks.h"
+#include "window/tasks/TaskTable.h"
 #include "window/reminders/ReminderTable.h"
 #include "window/reminders/ReminderEditor.h"
 #include "outliner/Outliner.h"
@@ -212,9 +212,9 @@ void MainWindow::createActions() {
     connect(this, &MainWindow::noteEditChanged, findAction, &QAction::setEnabled);
 
     auto eventsMenu = menuBar()->addMenu(tr("Events"));
-    eventsMenu->addAction(tr("Birthdays..."), Qt::CTRL | Qt::Key_B, this, &MainWindow::openBirthdays);
-    eventsMenu->addAction(tr("Reminders..."), Qt::CTRL | Qt::Key_R, this, &MainWindow::openReminders);
-    eventsMenu->addAction(tr("Tasks..."), Qt::CTRL | Qt::Key_T, this, &MainWindow::openTasks);
+    eventsMenu->addAction(tr("Birthdays..."), Qt::CTRL | Qt::Key_B, this, &MainWindow::openBirthdayTable);
+    eventsMenu->addAction(tr("Reminders..."), Qt::CTRL | Qt::Key_R, this, &MainWindow::openReminderTable);
+    eventsMenu->addAction(tr("Tasks..."), Qt::CTRL | Qt::Key_T, this, &MainWindow::openTaskTable);
 
     eventsMenu->menuAction()->setVisible(false);
     connect(this, &MainWindow::noteOpenChanged, eventsMenu->menuAction(), &QAction::setVisible);
@@ -236,7 +236,7 @@ void MainWindow::load(const QString& filePath) {
         m_navigation->clear();
 
         if (m_fileSettings->birthdaysRemind() && m_database->isBirthdayToday()) {
-            openBirthdays(true);
+            openBirthdayTable(true);
         }
 
         for (Id id : m_database->remindersToday()) {
@@ -402,7 +402,7 @@ void MainWindow::openPreferences() {
     }
 }
 
-void MainWindow::openBirthdays(bool today) {
+void MainWindow::openBirthdayTable(bool today) {
     auto birthdayTable = new BirthdayTable(m_database, m_fileSettings);
 
     if (today) {
@@ -413,12 +413,12 @@ void MainWindow::openBirthdays(bool today) {
     birthdayTable->activateWindow();
 }
 
-void MainWindow::openTasks() {
-    auto tasks = new Tasks(m_database, m_fileSettings);
-    tasks->show();
+void MainWindow::openTaskTable() {
+    auto taskTable = new TaskTable(m_database, m_fileSettings);
+    taskTable->show();
 }
 
-void MainWindow::openReminders() {
+void MainWindow::openReminderTable() {
     auto reminderTable = new ReminderTable(m_database, m_fileSettings);
     reminderTable->show();
 }
