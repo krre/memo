@@ -39,7 +39,7 @@ public:
     Id insertTaskGroup(const QString& name) const;
     void updateTaskGroup(const TaskGroup& taskGroup) const;
     void deleteTaskGroup(Id id) const;
-    QList<TaskGroup> taskGroups() const;
+    TaskGroups taskGroups() const;
 
     Id insertTaskInitiator(const TaskInitiator& taskInititator) const;
     void updateTaskInitiator(const TaskInitiator& taskInitiator) const;

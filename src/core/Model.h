@@ -131,6 +131,8 @@ struct TaskGroup {
     QString name;
 };
 
+using TaskGroups = QList<TaskGroup>;
+
 struct TaskInitiator {
     Id id;
     Id groupId;

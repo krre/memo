@@ -278,8 +278,8 @@ void Database::deleteTaskGroup(Id id) const {
     exec("DELETE FROM task_groups WHERE id = :id", { { "id", id.value() } });
 }
 
-QList<TaskGroup> Database::taskGroups() const {
-    QList<TaskGroup> result;
+TaskGroups Database::taskGroups() const {
+    TaskGroups result;
 
     QSqlQuery query = exec("SELECT * FROM task_groups");
 
