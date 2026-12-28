@@ -11,7 +11,7 @@
 #include "settings/FileSettings.h"
 #include "dialog/Preferences.h"
 #include "dialog/FindAllNotes.h"
-#include "window/BirthdayTable.h"
+#include "window/birthdays/BirthdayTable.h"
 #include "window/tasks/TaskTable.h"
 #include "window/reminders/ReminderTable.h"
 #include "window/reminders/ReminderEditor.h"
