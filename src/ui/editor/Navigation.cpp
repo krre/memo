@@ -5,8 +5,8 @@ Navigation::Navigation(QObject* parent) : QObject(parent) {
 }
 
 void Navigation::go(Id id) {
-    if (navigation) {
-        navigation = false;
+    if (m_navigation) {
+        m_navigation = false;
         return;
     }
 
@@ -30,7 +30,7 @@ void Navigation::go(Id id) {
 
 void Navigation::back() {
     if (m_position > 0) {
-        navigation = true;
+        m_navigation = true;
         emit navigate(m_history[--m_position]);
         emit forwardAvailable(true);
     }
@@ -42,7 +42,7 @@ void Navigation::back() {
 
 void Navigation::forward() {
     if (m_position < m_history.count() - 1) {
-        navigation = true;
+        m_navigation = true;
         emit navigate(m_history[++m_position]);
         emit backAvailable(true);
     }

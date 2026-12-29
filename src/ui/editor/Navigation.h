@@ -25,5 +25,5 @@ public slots:
 private:
     QList<Id> m_history;
     int m_position = -1;
-    bool navigation = false;
+    bool m_navigation = false;
 };
