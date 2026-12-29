@@ -64,7 +64,7 @@ private:
     void setupSplitter();
     void createActions();
 
-    void setCurrentFile(const QString& filePath = QString());
+    void setCurrentFile(const QString& filePath = {});
 
     void openErrorDialog(const QString& message);
     QString dateFileName(const QString& name);

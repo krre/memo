@@ -1,6 +1,5 @@
 #pragma once
 #include "core/Model.h"
-#include <QVariantMap>
 #include <QSqlDatabase>
 
 class Database : public QObject {
@@ -13,7 +12,7 @@ public:
     void close();
     bool isOpen() const;
 
-    QSqlQuery exec(const QString& sql, const QVariantMap& params = QVariantMap()) const;
+    QSqlQuery exec(const QString& sql, const QVariantMap& params = {}) const;
 
     Id insertNote(Id parentId, int pos, int depth, const QString& title) const;
     void deleteNote(Id id) const;
@@ -26,7 +25,7 @@ public:
     Id insertBirthday(const Birthday& birthday) const;
     void updateBirthday(const Birthday& birthday) const;
     void deleteBirthday(Id id) const;
-    const Birthdays birthdays(const QDate& date = QDate()) const;
+    const Birthdays birthdays(const QDate& date = {}) const;
     bool isBirthdayToday() const;
 
     Id insertReminder(const Reminder& reminder) const;
