@@ -27,6 +27,7 @@ private slots:
 
     void openGroupTable();
     void openInitiatorTable();
+    void openDetail();
 
     void updateButtonsState();
 

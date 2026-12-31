@@ -2,6 +2,7 @@
 #include "TaskEditor.h"
 #include "TaskGroupTable.h"
 #include "TaskInitiatorTable.h"
+#include "TaskDetailList.h"
 #include "ui/widget/TableWidget.h"
 #include "database/Database.h"
 #include "core/Application.h"
@@ -71,6 +72,11 @@ void TaskTable::openGroupTable() {
 void TaskTable::openInitiatorTable() {
     auto initiatorTable = new TaskInitiatorTable(m_database, settings());
     initiatorTable->show();
+}
+
+void TaskTable::openDetail() {
+    auto detailList = new TaskDetailList(m_database, settings());
+    detailList->show();
 }
 
 void TaskTable::updateButtonsState() {
@@ -176,12 +182,16 @@ QVBoxLayout* TaskTable::createButtons() {
     auto initiatorsButton = new QPushButton(tr("Initiators..."));
     connect(initiatorsButton, &QPushButton::clicked, this, &TaskTable::openInitiatorTable);
 
+    auto detailButton = new QPushButton(tr("Detail..."));
+    connect(detailButton, &QPushButton::clicked, this, &TaskTable::openDetail);
+
     auto buttonLayout = new QVBoxLayout;
     buttonLayout->addWidget(addButton);
     buttonLayout->addWidget(m_editButton);
     buttonLayout->addWidget(m_deleteButton);
     buttonLayout->addWidget(groupsButton);
     buttonLayout->addWidget(initiatorsButton);
+    buttonLayout->addWidget(detailButton);
     buttonLayout->addStretch();
 
     return buttonLayout;
