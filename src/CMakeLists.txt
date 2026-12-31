@@ -61,6 +61,7 @@ qt_add_library(common STATIC
     ui/window/tasks/TaskInitiatorTable.h ui/window/tasks/TaskInitiatorTable.cpp
     ui/window/tasks/TaskInitiatorEditor.h ui/window/tasks/TaskInitiatorEditor.cpp
     ui/window/tasks/TaskDetailList.h ui/window/tasks/TaskDetailList.cpp
+    ui/window/tasks/TaskTypes.h
 )
 
 # For visibility in IDE (e.g., Qt Creator)

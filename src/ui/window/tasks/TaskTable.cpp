@@ -3,6 +3,7 @@
 #include "TaskGroupTable.h"
 #include "TaskInitiatorTable.h"
 #include "TaskDetailList.h"
+#include "TaskTypes.h"
 #include "ui/widget/TableWidget.h"
 #include "database/Database.h"
 #include "core/Application.h"
@@ -75,7 +76,11 @@ void TaskTable::openInitiatorTable() {
 }
 
 void TaskTable::openDetail() {
-    auto detailList = new TaskDetailList(m_database, settings());
+    Id groupId = m_groupComboBox->currentData().toUInt();
+    Id initiatorId = m_initiatorComboBox->currentData().toUInt();
+    auto completedFilter = static_cast<CompletedFilter>(m_completedTaskComboBox->currentIndex());
+
+    auto detailList = new TaskDetailList(groupId, initiatorId, completedFilter, m_database, settings());
     detailList->show();
 }
 
@@ -107,11 +112,7 @@ void TaskTable::loadTasks(int initiatorIndex) {
     CompletedFilter completedFilter = static_cast<CompletedFilter>(m_completedTaskComboBox->currentIndex());
 
     for (const auto& task : m_database->tasks()) {
-        if ((groupId == 0 || groupId == task.groupId)
-            && (initiatorId == 0 || initiatorId == task.initiatorId)
-            && (completedFilter == CompletedFilter::All
-                || (completedFilter == CompletedFilter::Uncompleted && !task.completed)
-                || (completedFilter == CompletedFilter::Completed && task.completed))) {
+        if (testTask(groupId, initiatorId, completedFilter, task)) {
             addRow(task);
         }
     }

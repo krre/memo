@@ -43,12 +43,6 @@ private:
         Completed
     };
 
-    enum class CompletedFilter {
-        All,
-        Uncompleted,
-        Completed
-    };
-
     QHBoxLayout* createFilters();
     TableWidget* createTable();
     QVBoxLayout* createButtons();
