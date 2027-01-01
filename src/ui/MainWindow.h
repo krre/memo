@@ -45,6 +45,7 @@ private slots:
     void openBirthdayTable(bool today = false);
     void openTaskTable();
     void openReminderTable();
+    void openPasswordGenerator();
     void openAbout();
 
     void onEditorFocusLost();

@@ -62,6 +62,7 @@ qt_add_library(common STATIC
     ui/window/task/TaskInitiatorTable.h ui/window/task/TaskInitiatorTable.cpp
     ui/window/task/TaskTable.h ui/window/task/TaskTable.cpp
     ui/window/task/TaskTypes.h
+    ui/window/PasswordGenerator.h ui/window/PasswordGenerator.cpp
 )
 
 # For visibility in IDE (e.g., Qt Creator)

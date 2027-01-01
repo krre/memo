@@ -15,6 +15,7 @@
 #include "window/task/TaskTable.h"
 #include "window/reminder/ReminderTable.h"
 #include "window/reminder/ReminderEditor.h"
+#include "window/PasswordGenerator.h"
 #include "outliner/Outliner.h"
 #include "database/Database.h"
 #include "hotkey/GlobalHotkey.h"
@@ -223,6 +224,9 @@ void MainWindow::createActions() {
     eventsMenu->menuAction()->setVisible(false);
     connect(this, &MainWindow::noteOpenChanged, eventsMenu->menuAction(), &QAction::setVisible);
 
+    auto toolsMenu = menuBar()->addMenu(tr("Tools"));
+    toolsMenu->addAction(tr("Password Generator..."), this, &MainWindow::openPasswordGenerator);
+
     auto helpMenu = menuBar()->addMenu(tr("Help"));
     helpMenu->addAction(tr("Open download page"), this, [] { QDesktopServices::openUrl(QUrl(Application::ReleasesUrl)); });
     helpMenu->addSeparator();
@@ -425,6 +429,11 @@ void MainWindow::openTaskTable() {
 void MainWindow::openReminderTable() {
     auto reminderTable = new ReminderTable(m_database, m_fileSettings);
     reminderTable->show();
+}
+
+void MainWindow::openPasswordGenerator() {
+    auto passwordGenerator = new PasswordGenerator(m_fileSettings);
+    passwordGenerator->show();
 }
 
 void MainWindow::openAbout() {
