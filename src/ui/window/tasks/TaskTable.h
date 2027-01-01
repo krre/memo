@@ -59,4 +59,5 @@ private:
 
     QPushButton* m_editButton = nullptr;
     QPushButton* m_deleteButton = nullptr;
+    QPushButton* m_detailButton = nullptr;
 };

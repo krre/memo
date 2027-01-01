@@ -88,6 +88,7 @@ void TaskTable::updateButtonsState() {
     const bool isRowSelected = m_table->currentRow() >= 0;
     m_editButton->setEnabled(isRowSelected);
     m_deleteButton->setEnabled(isRowSelected);
+    m_detailButton->setEnabled(isRowSelected);
 }
 
 void TaskTable::loadInitiators(int groupIndex) {
@@ -183,8 +184,8 @@ QVBoxLayout* TaskTable::createButtons() {
     auto initiatorsButton = new QPushButton(tr("Initiators..."));
     connect(initiatorsButton, &QPushButton::clicked, this, &TaskTable::openInitiatorTable);
 
-    auto detailButton = new QPushButton(tr("Detail..."));
-    connect(detailButton, &QPushButton::clicked, this, &TaskTable::openDetail);
+    m_detailButton = new QPushButton(tr("Detail..."));
+    connect(m_detailButton, &QPushButton::clicked, this, &TaskTable::openDetail);
 
     auto buttonLayout = new QVBoxLayout;
     buttonLayout->addWidget(addButton);
@@ -192,7 +193,7 @@ QVBoxLayout* TaskTable::createButtons() {
     buttonLayout->addWidget(m_deleteButton);
     buttonLayout->addWidget(groupsButton);
     buttonLayout->addWidget(initiatorsButton);
-    buttonLayout->addWidget(detailButton);
+    buttonLayout->addWidget(m_detailButton);
     buttonLayout->addStretch();
 
     return buttonLayout;
