@@ -24,12 +24,16 @@ void StandardWindow::readSettings(Settings* settings) {
     if (!geometry.isEmpty()) {
         restoreGeometry(geometry);
     } else {
-        resize(800, 400);
+        resize(initialSize());
     }
 }
 
 void StandardWindow::writeSettings(Settings* settings) {
     settings->setWindowGeometry(settingsGroup(), saveGeometry());
+}
+
+QSize StandardWindow::initialSize() const {
+    return QSize(800, 600);
 }
 
 Settings* StandardWindow::settings() const {

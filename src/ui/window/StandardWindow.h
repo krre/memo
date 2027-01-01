@@ -16,6 +16,8 @@ protected:
     virtual void readSettings(Settings* settings);
     virtual void writeSettings(Settings* settings);
 
+    virtual QSize initialSize() const;
+
     Settings* settings() const;
 
 private:
