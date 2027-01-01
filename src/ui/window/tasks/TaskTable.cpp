@@ -81,6 +81,7 @@ void TaskTable::openDetail() {
     auto completedFilter = static_cast<CompletedFilter>(m_completedTaskComboBox->currentIndex());
 
     auto detailList = new TaskDetailList(groupId, initiatorId, completedFilter, m_database, settings());
+    connect(detailList, &TaskDetailList::dataChanged, this, [this] { loadTasks(m_initiatorComboBox->currentIndex()); });
     detailList->show();
 }
 

@@ -677,17 +677,32 @@ Copyright © %7, Владимир Зарыпов</translation>
 <context>
     <name>TaskDetailList</name>
     <message>
-        <location filename="../src/ui/window/tasks/TaskDetailList.cpp" line="7"/>
+        <location filename="../src/ui/window/tasks/TaskDetailList.cpp" line="12"/>
         <source>Tasks Detail</source>
         <translation>Задачи детально</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/TaskDetailList.cpp" line="16"/>
+        <location filename="../src/ui/window/tasks/TaskDetailList.cpp" line="35"/>
+        <source>Edit...</source>
+        <translation>Изменить...</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/tasks/TaskDetailList.cpp" line="36"/>
+        <source>Delete...</source>
+        <translation>Удалить...</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/tasks/TaskDetailList.cpp" line="49"/>
+        <source>Are you want to delete task?</source>
+        <translation>Вы желаете удалить задачу?</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/window/tasks/TaskDetailList.cpp" line="65"/>
         <source>Completed</source>
         <translation>Завершено</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/TaskDetailList.cpp" line="16"/>
+        <location filename="../src/ui/window/tasks/TaskDetailList.cpp" line="65"/>
         <source>Uncompleted</source>
         <translation>Незавершено</translation>
     </message>
@@ -842,78 +857,78 @@ Copyright © %7, Владимир Зарыпов</translation>
         <translation>Вы желаете удалить задачу?</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/TaskTable.cpp" line="95"/>
+        <location filename="../src/ui/window/tasks/TaskTable.cpp" line="96"/>
         <source>All initiators</source>
         <translation>Все инициаторы</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/TaskTable.cpp" line="126"/>
+        <location filename="../src/ui/window/tasks/TaskTable.cpp" line="127"/>
         <source>All groups</source>
         <translation>Все группы</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/TaskTable.cpp" line="138"/>
+        <location filename="../src/ui/window/tasks/TaskTable.cpp" line="139"/>
         <source>All tasks</source>
         <translation>Все задачи</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/TaskTable.cpp" line="139"/>
+        <location filename="../src/ui/window/tasks/TaskTable.cpp" line="140"/>
         <source>Uncompleted</source>
         <translation>Незавершено</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/TaskTable.cpp" line="140"/>
-        <location filename="../src/ui/window/tasks/TaskTable.cpp" line="157"/>
+        <location filename="../src/ui/window/tasks/TaskTable.cpp" line="141"/>
+        <location filename="../src/ui/window/tasks/TaskTable.cpp" line="158"/>
         <source>Completed</source>
         <translation>Завершено</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/TaskTable.cpp" line="157"/>
+        <location filename="../src/ui/window/tasks/TaskTable.cpp" line="158"/>
         <source>Date</source>
         <translation>Дата</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/TaskTable.cpp" line="157"/>
+        <location filename="../src/ui/window/tasks/TaskTable.cpp" line="158"/>
         <source>Group</source>
         <translation>Группа</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/TaskTable.cpp" line="157"/>
+        <location filename="../src/ui/window/tasks/TaskTable.cpp" line="158"/>
         <source>Initiator</source>
         <translation>Инициатор</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/TaskTable.cpp" line="157"/>
+        <location filename="../src/ui/window/tasks/TaskTable.cpp" line="158"/>
         <source>Name</source>
         <translation>Имя</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/TaskTable.cpp" line="169"/>
+        <location filename="../src/ui/window/tasks/TaskTable.cpp" line="170"/>
         <source>Add...</source>
         <translation>Добавить...</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/TaskTable.cpp" line="172"/>
+        <location filename="../src/ui/window/tasks/TaskTable.cpp" line="173"/>
         <source>Edit...</source>
         <translation>Изменить...</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/TaskTable.cpp" line="176"/>
+        <location filename="../src/ui/window/tasks/TaskTable.cpp" line="177"/>
         <source>Delete...</source>
         <translation>Удалить...</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/TaskTable.cpp" line="180"/>
+        <location filename="../src/ui/window/tasks/TaskTable.cpp" line="181"/>
         <source>Groups...</source>
         <translation>Группы...</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/TaskTable.cpp" line="183"/>
+        <location filename="../src/ui/window/tasks/TaskTable.cpp" line="184"/>
         <source>Initiators...</source>
         <translation>Инициаторы...</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/tasks/TaskTable.cpp" line="186"/>
+        <location filename="../src/ui/window/tasks/TaskTable.cpp" line="187"/>
         <source>Detail...</source>
         <translation>Детально...</translation>
     </message>
