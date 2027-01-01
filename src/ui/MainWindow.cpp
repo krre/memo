@@ -228,7 +228,7 @@ void MainWindow::createActions() {
     toolsMenu->addAction(tr("Password Generator..."), this, &MainWindow::openPasswordGenerator);
 
     auto helpMenu = menuBar()->addMenu(tr("Help"));
-    helpMenu->addAction(tr("Open download page"), this, [] { QDesktopServices::openUrl(QUrl(Application::ReleasesUrl)); });
+    helpMenu->addAction(tr("Open Download Page"), this, [] { QDesktopServices::openUrl(QUrl(Application::ReleasesUrl)); });
     helpMenu->addSeparator();
     helpMenu->addAction(tr("About %1...").arg(Application::Name), this, &MainWindow::openAbout);
 }

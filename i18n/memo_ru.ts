@@ -177,9 +177,8 @@
         <translation>Справка</translation>
     </message>
     <message>
-        <location filename="../src/ui/MainWindow.cpp" line="231"/>
         <source>Open download page</source>
-        <translation>Открыть страницу загрузки</translation>
+        <translation type="vanished">Открыть страницу загрузки</translation>
     </message>
     <message>
         <location filename="../src/ui/MainWindow.cpp" line="233"/>
@@ -313,6 +312,11 @@
         <translation>Генератор паролей...</translation>
     </message>
     <message>
+        <location filename="../src/ui/MainWindow.cpp" line="231"/>
+        <source>Open Download Page</source>
+        <translation>Открыть страницу загрузки</translation>
+    </message>
+    <message>
         <location filename="../src/ui/MainWindow.cpp" line="441"/>
         <source>&lt;h3&gt;%1 %2&lt;/h3&gt;
 Outliner&lt;br&gt;&lt;br&gt;
@@ -422,32 +426,32 @@ Copyright © %7, Владимир Зарыпов</translation>
 <context>
     <name>PasswordGenerator</name>
     <message>
-        <location filename="../src/ui/window/PasswordGenerator.cpp" line="10"/>
+        <location filename="../src/ui/window/PasswordGenerator.cpp" line="13"/>
         <source>Password Generator</source>
         <translation>Генератор паролей</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/PasswordGenerator.cpp" line="15"/>
+        <location filename="../src/ui/window/PasswordGenerator.cpp" line="18"/>
         <source>Copy</source>
         <translation>Копировать</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/PasswordGenerator.cpp" line="25"/>
+        <location filename="../src/ui/window/PasswordGenerator.cpp" line="29"/>
         <source>Special symbols</source>
         <translation>Специальные символы</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/PasswordGenerator.cpp" line="27"/>
+        <location filename="../src/ui/window/PasswordGenerator.cpp" line="31"/>
         <source>Generate</source>
         <translation>Генерировать</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/PasswordGenerator.cpp" line="36"/>
+        <location filename="../src/ui/window/PasswordGenerator.cpp" line="40"/>
         <source>Password:</source>
         <translation>Пароль:</translation>
     </message>
     <message>
-        <location filename="../src/ui/window/PasswordGenerator.cpp" line="37"/>
+        <location filename="../src/ui/window/PasswordGenerator.cpp" line="41"/>
         <source>Length:</source>
         <translation>Длина:</translation>
     </message>
