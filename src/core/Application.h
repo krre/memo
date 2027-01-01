@@ -9,7 +9,7 @@ public:
     static constexpr auto Version = PROJECT_VERSION;
     inline static const auto Url = QStringLiteral("https://github.com/krre/memo");
     inline static const auto ReleasesUrl = Url + QStringLiteral("/releases");
-    static constexpr auto Years = "2019-2026";
+    static constexpr auto Years = "2019-2027";
     static constexpr auto BuildDate = __DATE__;
     static constexpr auto BuildTime = __TIME__;
 
