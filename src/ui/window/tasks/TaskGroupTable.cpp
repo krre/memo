@@ -36,7 +36,7 @@ void TaskGroupTable::edit() {
 }
 
 void TaskGroupTable::deleteGroup() {
-    if (QMessageBox::question(this, Application::Name, tr("Are you want to delete task group?")) != QMessageBox::Yes) {
+    if (Application::question(tr("Are you want to delete task group?"), this) != QMessageBox::Yes) {
         return;
     }
 

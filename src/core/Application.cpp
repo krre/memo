@@ -29,6 +29,26 @@ Application::Application(int& argc, char* argv[]) : QApplication(argc, argv) {
     installTranslators();
 }
 
+QMessageBox::StandardButton Application::critical(const QString& text, QWidget* parent) {
+    return QMessageBox::critical(parent, Name, text);
+}
+
+QMessageBox::StandardButton Application::information(const QString& text, QWidget* parent) {
+    return QMessageBox::information(parent, Name, text);
+}
+
+QMessageBox::StandardButton Application::question(const QString& text, QWidget* parent) {
+    return QMessageBox::question(parent, Name, text);
+}
+
+QMessageBox::StandardButton Application::warning(const QString& text, QWidget* parent) {
+    return QMessageBox::warning(parent, Name, text);
+}
+
+QMessageBox::StandardButton Application::deleteTaskQuestion(QWidget* parent) {
+    return question(QObject::tr("Are you want to delete task?"), parent);
+}
+
 void Application::installTranslators() {
     auto qtTranslator = new QTranslator(this);
 

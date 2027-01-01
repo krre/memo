@@ -52,7 +52,7 @@ void TaskTable::edit() {
 }
 
 void TaskTable::deleteTask() {
-    if (QMessageBox::question(this, Application::Name, tr("Are you want to delete task?")) != QMessageBox::Yes) {
+    if (Application::deleteTaskQuestion(this) != QMessageBox::Yes) {
         return;
     }
 

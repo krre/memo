@@ -308,7 +308,7 @@ void MainWindow::saveNote(Id id) {
 }
 
 void MainWindow::openErrorDialog(const QString& message) {
-    QMessageBox::critical(this, Application::Name, message, QMessageBox::Ok);
+    Application::critical(message, this);
 }
 
 QString MainWindow::dateFileName(const QString& name) {

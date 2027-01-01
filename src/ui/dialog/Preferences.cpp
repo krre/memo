@@ -34,7 +34,7 @@ void Preferences::accept() {
 
     if (m_settings->applicationLanguage() != language) {
         m_settings->setApplicationLanguage(language);
-        QMessageBox::information(this, Application::Name, tr("You must restart application"));
+        Application::information(tr("You must restart application"), this);
     }
 
     m_settings->setApplicationMinimizeOnStartup(m_minimizeCheckBox->isChecked());

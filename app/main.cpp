@@ -7,7 +7,7 @@ int main(int argc, char* argv[]) {
     Application app(argc, argv);
 
     if (!QSystemTrayIcon::isSystemTrayAvailable()) {
-        QMessageBox::critical(nullptr, Application::Name, QObject::tr("Absent any system tray on this system"));
+        Application::critical(QObject::tr("Absent any system tray on this system"), nullptr);
         return EXIT_FAILURE;
     }
 

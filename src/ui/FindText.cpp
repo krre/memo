@@ -29,7 +29,7 @@ void FindText::find() {
     m_editor->setTextCursor(cursor);
 
     if (!m_editor->find(m_text)) {
-        QMessageBox::warning(m_dialogParent, Application::Name, tr("Text not found"));
+        Application::warning(tr("Text not found"), m_dialogParent);
         m_editor->setTextCursor(savedCursor);
         setNavigationAvailable(false);
         return;

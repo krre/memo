@@ -111,8 +111,7 @@ void Outliner::addNote() {
 void Outliner::removeNotes() {
     QModelIndex index = selectionModel()->currentIndex();
 
-    if (QMessageBox::question(this, Application::Name,
-                              tr("Remove %1?").arg(m_model->data(index).toString())) == QMessageBox::No) return;
+    if (Application::question(tr("Remove %1?").arg(m_model->data(index).toString()), this) == QMessageBox::No) return;
 
     auto item = m_model->item(index);
     Ids ids = m_model->childIds(item);

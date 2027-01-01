@@ -59,7 +59,7 @@ void ReminderTable::edit() {
 }
 
 void ReminderTable::deleteRemind() {
-    if (QMessageBox::question(this, Application::Name, tr("Are you want to delete reminder?")) != QMessageBox::Yes) {
+    if (Application::question(tr("Are you want to delete reminder?"), this) != QMessageBox::Yes) {
         return;
     }
 

@@ -41,7 +41,7 @@ void TaskInitiatorTable::edit() {
 }
 
 void TaskInitiatorTable::deleteInitiator() {
-    if (QMessageBox::question(this, Application::Name, tr("Are you want to delete initiator?")) != QMessageBox::Yes) {
+    if (Application::question(tr("Are you want to delete initiator?"), this) != QMessageBox::Yes) {
         return;
     }
 
