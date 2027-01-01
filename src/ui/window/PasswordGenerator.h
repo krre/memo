@@ -18,6 +18,10 @@ private slots:
     void generate();
 
 private:
+    QChar generateLetter() const;
+    QChar generateDigit() const;
+    QChar generateSpecialSymbol() const;
+
     QLineEdit* m_passwordLineEdit = nullptr;
     QSpinBox* m_lengthSpinBox = nullptr;
     QCheckBox* m_symbolsCheckBox = nullptr;

@@ -5,6 +5,9 @@
 #include <QCheckBox>
 #include <QFormLayout>
 #include <QHBoxLayout>
+#include <QRandomGenerator>
+#include <QGuiApplication>
+#include <QClipboard>
 
 PasswordGenerator::PasswordGenerator(Settings* settings) : StandardWindow(settings) {
     setWindowTitle(tr("Password Generator"));
@@ -13,6 +16,7 @@ PasswordGenerator::PasswordGenerator(Settings* settings) : StandardWindow(settin
     m_passwordLineEdit->setReadOnly(true);
 
     auto copyButton = new QPushButton(tr("Copy"));
+    connect(copyButton, &QPushButton::clicked, this, [this] { QGuiApplication::clipboard()->setText(m_passwordLineEdit->text()); });
 
     auto passwordLayout = new QHBoxLayout;
     passwordLayout->addWidget(m_passwordLineEdit);
@@ -39,6 +43,7 @@ PasswordGenerator::PasswordGenerator(Settings* settings) : StandardWindow(settin
     formLayout->itemAt(formLayout->indexOf(generateButton))->setAlignment(Qt::AlignCenter);
 
     setLayout(formLayout);
+    generate();
 }
 
 QString PasswordGenerator::settingsGroup() const {
@@ -50,5 +55,42 @@ QSize PasswordGenerator::initialSize() const {
 }
 
 void PasswordGenerator::generate() {
+    // First symbol always letter
+    QString password = generateLetter();
+    auto generator = QRandomGenerator::system();
+    const int symbolTypeCount = 2 + (m_symbolsCheckBox->isChecked() ? 1 : 0);
 
+    for (int i = 0; i < m_lengthSpinBox->value() - 1; ++i) {
+        const int type = generator->bounded(symbolTypeCount);
+
+        switch (type) {
+            case 0:
+                password += generateLetter();
+                break;
+            case 1:
+                password += generateDigit();
+                break;
+            case 2:
+                password += generateSpecialSymbol();
+                break;
+            default:
+                break;
+        }
+    }
+
+    m_passwordLineEdit->setText(password);
+}
+
+QChar PasswordGenerator::generateLetter() const {
+    const int n = QRandomGenerator::system()->bounded(52);
+    return QChar(n < 26 ? 'A' + n : 'a' + (n - 26));
+}
+
+QChar PasswordGenerator::generateDigit() const {
+    return QChar('0' + QRandomGenerator::system()->bounded(10));
+}
+
+QChar PasswordGenerator::generateSpecialSymbol() const {
+    const QString specials = "!@#$%^&*()-_=+[]{}?";
+    return specials.at(QRandomGenerator::system()->bounded(specials.size()));
 }
