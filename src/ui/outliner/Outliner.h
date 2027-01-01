@@ -2,8 +2,6 @@
 #include <QTreeView>
 #include "core/Id.h"
 
-class QMenu;
-class QAction;
 class TreeModel;
 class Database;
 
