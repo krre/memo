@@ -37,7 +37,6 @@ qt_add_library(common STATIC
     ui/MainWindow.h ui/MainWindow.cpp
     ui/RecentFilesMenu.h ui/RecentFilesMenu.cpp
     ui/TrayIcon.h ui/TrayIcon.cpp
-    ui/widget/BrowseLayout.cpp ui/widget/BrowseLayout.h
     ui/dialog/FindAllNotes.h ui/dialog/FindAllNotes.cpp
     ui/dialog/Preferences.h ui/dialog/Preferences.cpp
     ui/dialog/StandardDialog.h ui/dialog/StandardDialog.cpp
@@ -50,18 +49,19 @@ qt_add_library(common STATIC
     ui/outliner/Outliner.h ui/outliner/Outliner.cpp
     ui/outliner/TreeItem.h ui/outliner/TreeItem.cpp
     ui/outliner/TreeModel.h ui/outliner/TreeModel.cpp
-    ui/window/birthdays/BirthdayTable.h ui/window/birthdays/BirthdayTable.cpp
-    ui/window/StandardWindow.h ui/window/StandardWindow.cpp
-    ui/window/reminders/ReminderEditor.h ui/window/reminders/ReminderEditor.cpp
-    ui/window/reminders/ReminderTable.h ui/window/reminders/ReminderTable.cpp
-    ui/window/tasks/TaskTable.h ui/window/tasks/TaskTable.cpp
+    ui/widget/BrowseLayout.cpp ui/widget/BrowseLayout.h
     ui/widget/TableWidget.h ui/widget/TableWidget.cpp
-    ui/window/tasks/TaskEditor.h ui/window/tasks/TaskEditor.cpp
-    ui/window/tasks/TaskGroupTable.h ui/window/tasks/TaskGroupTable.cpp
-    ui/window/tasks/TaskInitiatorTable.h ui/window/tasks/TaskInitiatorTable.cpp
-    ui/window/tasks/TaskInitiatorEditor.h ui/window/tasks/TaskInitiatorEditor.cpp
-    ui/window/tasks/TaskDetailList.h ui/window/tasks/TaskDetailList.cpp
-    ui/window/tasks/TaskTypes.h
+    ui/window/StandardWindow.h ui/window/StandardWindow.cpp
+    ui/window/birthday/BirthdayTable.h ui/window/birthday/BirthdayTable.cpp
+    ui/window/reminder/ReminderEditor.h ui/window/reminder/ReminderEditor.cpp
+    ui/window/reminder/ReminderTable.h ui/window/reminder/ReminderTable.cpp
+    ui/window/task/TaskDetailList.h ui/window/task/TaskDetailList.cpp
+    ui/window/task/TaskEditor.h ui/window/task/TaskEditor.cpp
+    ui/window/task/TaskGroupTable.h ui/window/task/TaskGroupTable.cpp
+    ui/window/task/TaskInitiatorEditor.h ui/window/task/TaskInitiatorEditor.cpp
+    ui/window/task/TaskInitiatorTable.h ui/window/task/TaskInitiatorTable.cpp
+    ui/window/task/TaskTable.h ui/window/task/TaskTable.cpp
+    ui/window/task/TaskTypes.h
 )
 
 # For visibility in IDE (e.g., Qt Creator)
